@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="santuario">
+<head><meta name="publicado-para-ver" content="05/12/2026 14:53 (Brasília), GitHub Pages, commit ec6b13f">
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://raw.githubusercontent.com https://api.github.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Minha estadia · app do hóspede</title>
+  <meta name="description" content="A estadia no seu celular: pré-check-in, chave digital, romaria, pedidos, conta e check-out.">
+  <meta name="theme-color" content="#14120f">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/cinzel-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="apple-touch-icon" href="assets/img/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Consagrado">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/noir.css">
+  <link rel="stylesheet" href="assets/css/noir-motion.css">
+  <link rel="stylesheet" href="assets/css/noir-guest.css">
+  <script src="assets/js/shell.js" defer></script>
+  <script src="assets/js/vendor/qrcode.js" defer></script>
+  <script src="assets/js/demo-store.js" defer></script>
+  <script src="assets/js/fullscreen.js" defer></script>
+  <script src="assets/js/motion.js" defer></script>
+  <script src="assets/js/guest.js" defer></script>
+</head>
+<body data-chrome="guest" data-app="guest" data-demo="true">
+  <div class="demo-bar-slot" aria-hidden="true"></div>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <main class="app-stage" id="conteudo">
+    <h1 class="sr-only" data-guest-page-title>Minha estadia</h1>
+    <div class="container app-stage__inner">
+      <div class="app-copy">
+        <p class="app-kicker">Aplicativo do hóspede · link real</p>
+        <h2 class="app-copy__title">A estadia no bolso. Literalmente.</h2>
+        <p class="lede">Abra este link no celular e simule a estadia: pré-check-in, chave digital, chegada da romaria, pedidos, conta e check-out. O mesmo link abre a estadia certa para cada reserva.</p>
+        <div class="app-features">
+          <div class="app-feature"><span class="app-feature__num">01</span><div><strong>Chegada sem fila</strong><span>O hóspede completa os dados antes de chegar. A recepção recebe a ficha pronta no PMS.</span></div></div>
+          <div class="app-feature"><span class="app-feature__num">02</span><div><strong>Chave digital e chave manual</strong><span>A abertura da porta é simulada no celular; a chave de metal fica registrada na recepção, com QR e sensor simulado.</span></div></div>
+          <div class="app-feature"><span class="app-feature__num">03</span><div><strong>A romaria no mapa</strong><span>O hóspede vê o ônibus, o motorista e a chegada. A recepção vê o mesmo dado.</span></div></div>
+          <div class="app-feature"><span class="app-feature__num">04</span><div><strong>Pedido vira tarefa</strong><span>Toalha, limpeza ou manutenção entram na governança com prazo e responsável.</span></div></div>
+        </div>
+        <div class="app-qr-block">
+          <div class="app-qr" id="app-qr" role="img" aria-label="QR code para abrir o app no celular"></div>
+          <div>
+            <strong>Abra no celular</strong>
+            <p class="small">Aponte a câmera para o QR code. O link abre a estadia de <span data-guest-first>Marina</span> neste aparelho.</p>
+            <a class="app-link" id="app-link" href="app.html">Abrir em nova aba</a>
+          </div>
+        </div>
+        <div class="app-actions">
+          <a class="btn btn--light" href="site.html" data-app-link="site">Ver o site do hotel</a>
+          <a class="btn btn--on-dark" href="site.html#grupos">Romarias e grupos</a>
+        </div>
+        <p class="small mt-4 app-disclaimer">Demonstração funcional. Nenhuma porta real é aberta, nenhuma cobrança é feita e nenhum dado sai deste navegador.</p>
+      </div>
+
+      <div class="phone-wrap">
+        <div class="phone" aria-label="Aplicativo do hóspede">
+          <div class="phone__screen">
+            <header class="app-head">
+              <div class="app-head__brand"><span aria-hidden="true" data-brand-mark>C</span><span data-brand-name>Consagrado</span></div>
+              <div class="app-head__room"><span class="app-demo">DEMO</span><strong data-guest-room>304</strong>quarto</div>
+            </header>
+
+            <div class="app-body">
+              <section class="app-screen is-active" id="screen-stay" data-app-screen="stay">
+                <h2 class="app-greeting">Olá, <span data-guest-first>Marina</span>.</h2>
+                <p class="app-sub"><span data-guest-dates>11 a 13 de dezembro</span> · <span data-guest-room-type>Deluxe Queen</span> · <span data-guest-room-status>Hospedado</span></p>
+                <div class="app-hero">
+                  <img id="app-hero-image" src="assets/img/consagrado-deluxe.jpg" alt="Acomodação do Hotel Consagrado">
+                  <div class="app-hero__overlay"><strong data-brand-name>Hotel Consagrado</strong><span data-brand-tagline>A fé chega. O descanso começa aqui.</span></div>
+                </div>
+
+                <button class="app-group-card" type="button" id="stay-group-card" data-go-tab="romaria" hidden>
+                  <span class="app-group-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 17V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10"></path><path d="M4 13h16M7 17v2M17 17v2M7 9h3M14 9h3"></path></svg>
+                  </span>
+                  <span class="app-group-card__body"><small>Sua romaria</small><strong data-group-name>Romaria de Taubaté</strong><span data-group-status>No hotel · chegou às 14:20</span></span>
+                  <span data-group-eta class="app-group-card__eta">Ver</span>
+                </button>
+
+                <div class="app-card key-card">
+                  <div class="app-card__head"><span>Chave digital</span><span data-key-status>Ativa</span></div>
+                  <div class="key-card__row">
+                    <div><span class="key-card__label">Quarto</span><span class="key-card__room" data-guest-room>304</span></div>
+                    <button class="key-button" type="button" id="key-button">Abrir porta</button>
+                  </div>
+                  <div class="key-card__manual">
+                    <span><strong>Chave manual</strong><small data-manual-key-status>Com você · devolver na recepção</small></span>
+                    <button class="key-qr-button" type="button" id="key-qr-button">Mostrar QR</button>
+                  </div>
+                </div>
+
+                <div class="app-card app-precheckin" id="precheckin-card" hidden>
+                  <div class="app-card__head"><span>Pré-check-in</span><span>Falta 1 passo</span></div>
+                  <p class="app-note">Confirme o documento para a recepção agilizar sua chegada e liberar a chave.</p>
+                  <label class="app-field"><span>Documento fictício (não use dados reais)</span><input id="precheckin-doc" type="text" inputmode="numeric" placeholder="000.000.000-00"></label>
+                  <button class="app-primary" type="button" id="precheckin-button">Concluir pré-check-in</button>
+                </div>
+
+                <div class="app-card">
+                  <div class="app-card__head"><span>Seus pedidos</span><span id="requests-count">1 em rota</span></div>
+                  <div class="app-list" id="requests-list"></div>
+                </div>
+
+                <div class="app-card app-sanctuary">
+                  <div class="app-card__head"><span>Perto de você</span><span>200 m</span></div>
+                  <p class="app-note">O Santuário Nacional fica a cerca de 3 minutos a pé. A recepção confirma os horários das missas do dia.</p>
+                  <div class="app-actions-row">
+                    <a class="app-link" href="https://www.google.com/maps/search/?api=1&query=Bas%C3%ADlica+de+Aparecida" target="_blank" rel="noopener">Abrir no mapa</a>
+                    <span class="app-note">Café da manhã · 6h30 às 10h</span>
+                  </div>
+                </div>
+
+                <div class="app-card">
+                  <div class="app-card__head"><span>Próximo passo</span><span>Check-out</span></div>
+                  <p class="app-note">Seu check-out está previsto para <strong data-guest-checkout>13 dez</strong>. Você pode solicitar agora e ver a fatura simulada nesta demonstração.</p>
+                  <button class="app-primary" type="button" data-go-tab="checkout">Ver check-out</button>
+                </div>
+
+                <button class="app-install" type="button" id="install-app" hidden>Instalar o app na tela de início</button>
+              </section>
+
+              <section class="app-screen" id="screen-romaria" data-app-screen="romaria">
+                <h2 class="app-greeting">Sua romaria.</h2>
+                <p class="app-sub">O mesmo dado que a recepção vê na chegada.</p>
+                <div id="group-empty" class="app-card" hidden>
+                  <div class="app-card__head"><span>Sua chegada</span><span>Consagrado</span></div>
+                  <p class="app-note">Você está com reserva direta. A recepção acompanha sua chegada e libera a chave no check-in.</p>
+                  <a class="app-link" id="hotel-map-link" href="https://www.google.com/maps/search/?api=1&query=Rua+Monte+Carmelo+164+A+Aparecida+SP" target="_blank" rel="noopener">Como chegar ao hotel</a>
+                </div>
+                <div id="group-content" hidden>
+                  <div class="app-card app-bus-card">
+                    <div class="app-card__head"><span data-group-name>Romaria de Taubaté</span><span data-group-status>No hotel</span></div>
+                    <div class="app-bus-eta"><strong data-group-eta>Chegou</strong><span data-group-eta-label>Ônibus 1 · 14:20</span></div>
+                    <div class="app-bus-progress"><span data-group-progress style="width:100%"></span></div>
+                    <div class="app-list mt-3">
+                      <div class="app-list__row"><span>Motorista</span><span data-group-driver>José Carlos</span></div>
+                      <div class="app-list__row"><span>Ônibus</span><span data-group-plate>FGH-2A19</span></div>
+                      <div class="app-list__row"><span>Origem</span><span data-group-origin>Taubaté, SP · 42 km</span></div>
+                      <div class="app-list__row"><span>Sua parada</span><span>Hotel Consagrado</span></div>
+                    </div>
+                    <div class="app-actions-row">
+                      <a class="app-link" id="driver-call" href="tel:+5512988881010">Ligar para o motorista</a>
+                      <a class="app-link" id="reception-whatsapp" href="https://wa.me/5512991640872" target="_blank" rel="noopener">Falar com a recepção</a>
+                    </div>
+                    <a class="app-link" id="group-map-link" href="https://www.google.com/maps/search/?api=1&query=Rua+Monte+Carmelo+164+A+Aparecida+SP" target="_blank" rel="noopener">Abrir a chegada no mapa</a>
+                  </div>
+                  <div class="app-card">
+                    <div class="app-card__head"><span>Seu grupo</span><span data-group-pax>86 pessoas</span></div>
+                    <div class="app-list" id="group-passengers"></div>
+                  </div>
+                  <div class="app-card">
+                    <div class="app-card__head"><span>Na chegada</span><span>Recepção</span></div>
+                    <p class="app-note">Quando o ônibus chegar, a recepção faz o check-in do grupo e libera as chaves. A chave digital aparece na aba Estadia.</p>
+                    <a class="app-link app-romaria-whatsapp" href="https://wa.me/5512991640872" target="_blank" rel="noopener">Avisar a recepção que estou chegando</a>
+                  </div>
+                </div>
+
+                <div class="app-card app-guide" id="app-guide">
+                  <div class="app-card__head"><span>Guia da romaria</span><span data-guide-floor>—</span></div>
+                  <div class="app-list">
+                    <div class="app-list__row"><span>Seu quarto</span><span data-guide-room>—</span></div>
+                    <div class="app-list__row"><span>Com</span><span data-guide-roommates>—</span></div>
+                    <div class="app-list__row"><span>Família</span><span data-guide-family>—</span></div>
+                  </div>
+                  <div class="app-card__head mt-3"><span>Agenda</span><span>Demonstração</span></div>
+                  <div class="app-list" id="guide-schedule"></div>
+                  <p class="app-note">Ponto de encontro: recepção do hotel. A recepção confirma os horários das missas e a saída do ônibus.</p>
+                </div>
+              </section>
+
+              <section class="app-screen" id="screen-services" data-app-screen="services">
+                <h2 class="app-greeting">O que você precisa?</h2>
+                <p class="app-sub">O pedido entra na governança e aparece na recepção.</p>
+                <div class="service-grid mt-3" id="service-grid"></div>
+                <div class="app-card">
+                  <div class="app-card__head"><span>Pedidos desta estadia</span><span id="services-count">1</span></div>
+                  <div class="app-list" id="services-list"></div>
+                </div>
+              </section>
+
+              <section class="app-screen" id="screen-bill" data-app-screen="bill">
+                <h2 class="app-greeting">Sua conta.</h2>
+                <p class="app-sub">Tudo o que entrou no folio até agora.</p>
+                <div class="app-card">
+                  <div class="app-card__head"><span>Consumos</span><span data-guest-code>CG-304</span></div>
+                  <div class="app-list" id="folio-list"></div>
+                  <div class="app-total"><span>Total</span><span id="folio-total">R$ 0</span></div>
+                  <div class="app-list mt-3"><div class="app-list__row"><span>Depósito já pago</span><span id="folio-deposit">R$ 0</span></div><div class="app-list__row"><span>Saldo</span><span id="folio-balance">R$ 0</span></div></div>
+                  <button class="app-primary" type="button" id="pay-button">Pagar saldo com Pix</button>
+                  <p class="app-note">Pagamento simulado. Em produção, o Pix é confirmado pelo gateway e aparece na sua conta.</p>
+                </div>
+                <div class="app-card">
+                  <div class="app-card__head"><span>Adicionar à estadia</span><span>Upsell</span></div>
+                  <div class="upsell-list" id="upsell-list"></div>
+                </div>
+                <p class="app-note">Ambiente de demonstração. Nenhuma cobrança real é feita.</p>
+              </section>
+
+              <section class="app-screen" id="screen-checkout" data-app-screen="checkout">
+                <div id="checkout-content">
+                  <h2 class="app-greeting">Check-out sem fila.</h2>
+                  <p class="app-sub">Confira o resumo e solicite o fechamento.</p>
+                  <div class="app-card">
+                    <div class="app-card__head"><span>Resumo</span><span data-guest-dates>11 a 13 de dezembro</span></div>
+                    <div class="app-list"><div class="app-list__row"><span>Quarto</span><span data-guest-room>304</span></div><div class="app-list__row"><span>Status do quarto</span><span data-guest-room-status>Hospedado</span></div><div class="app-list__row"><span>Saldo</span><span id="checkout-balance">R$ 0</span></div><div class="app-list__row"><span>Chave digital</span><span>Expira no check-out</span></div><div class="app-list__row"><span>Chave manual</span><span>Devolver na recepção</span></div></div>
+                    <button class="app-primary" type="button" id="checkout-button">Solicitar check-out</button>
+                    <p class="app-note">A recepção recebe a solicitação. A chave manual só é baixada após a leitura do QR no balcão.</p>
+                  </div>
+                </div>
+                <div class="checkout-success hidden" id="checkout-success">
+                  <div class="checkout-success__mark" aria-hidden="true">✓</div>
+                  <h2>Check-out solicitado.</h2>
+                  <p>Sua fatura simulada fica disponível nesta demonstração. A chave digital expira automaticamente. A recepção faz a vistoria, o quarto segue para limpeza ou manutenção e só é liberado após a aprovação final.</p>
+                  <button class="app-primary" type="button" data-go-tab="stay">Voltar à estadia</button>
+                </div>
+              </section>
+            </div>
+
+            <nav class="app-tabs" aria-label="Navegação do app">
+              <button class="app-tab" type="button" data-app-tab="stay" aria-current="page">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 11 12 3l9 8"></path><path d="M5 10v10h14V10"></path></svg>
+                Estadia
+              </button>
+              <button class="app-tab" type="button" data-app-tab="romaria">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 17V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10"></path><path d="M4 13h16M7 17v2M17 17v2M7 9h3M14 9h3"></path></svg>
+                Guia
+              </button>
+              <button class="app-tab" type="button" data-app-tab="services">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 20h16M6 20V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v12"></path><path d="M9 10h6M9 14h6"></path></svg>
+                Serviços
+              </button>
+              <button class="app-tab" type="button" data-app-tab="bill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2V3Z"></path><path d="M9 8h6M9 12h6"></path></svg>
+                Conta
+              </button>
+              <button class="app-tab" type="button" data-app-tab="checkout">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M14 3h5v18h-5"></path><path d="M3 12h11M10 8l4 4-4 4"></path></svg>
+                Check-out
+              </button>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="guest-qr-dialog" aria-labelledby="guest-qr-title">
+    <div class="dialog-card guest-qr-card">
+      <div class="dialog-head">
+        <div>
+          <p class="section-head__note">Chave manual</p>
+          <h2 id="guest-qr-title">Apresente na recepção</h2>
+        </div>
+        <button class="dialog-close" type="button" data-close-guest-qr aria-label="Fechar QR">×</button>
+      </div>
+      <div class="guest-qr-body">
+        <div class="guest-qr" id="guest-qr" role="img" aria-label="QR code da chave"></div>
+        <p class="guest-qr-code" data-guest-code>CG-304</p>
+        <p class="small">Este código identifica sua estadia e sua chave manual. A recepção escaneia para registrar a devolução — sem digitar nada.</p>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

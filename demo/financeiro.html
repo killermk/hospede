@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="santuario">
+<head><meta name="publicado-para-ver" content="05/12/2026 14:53 (Brasília), GitHub Pages, commit ec6b13f">
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://raw.githubusercontent.com https://api.github.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Financeiro · Operação do hotel</title>
+  <meta name="description" content="Back office do hotel: despesas, pedidos, notas fiscais, lançamentos, fornecedores e aprovações da Diretoria.">
+  <meta name="theme-color" content="#14120f">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/cinzel-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/noir.css">
+  <link rel="stylesheet" href="assets/css/noir-motion.css">
+  <link rel="stylesheet" href="assets/css/noir-pms.css">
+  <link rel="stylesheet" href="assets/css/noir-finance.css">
+  <script src="assets/js/shell.js" defer></script>
+  <script src="assets/js/demo-store.js" defer></script>
+  <script src="assets/js/fullscreen.js" defer></script>
+  <script src="assets/js/motion.js" defer></script>
+  <script src="assets/js/finance.js" defer></script>
+</head>
+<body data-chrome="ops" data-role="recepcao" data-demo="true">
+  <div class="demo-bar-slot" aria-hidden="true"></div>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <main class="fin-page" id="conteudo">
+    <div class="container">
+      <header class="fin-head">
+        <div>
+          <p class="pms-top__eyebrow">Diretoria · back office</p>
+          <h1>Financeiro</h1>
+          <p class="fin-sub">Despesas, pedidos, notas, lançamentos e fornecedores no mesmo lugar. A compra nasce na Manutenção, passa pela aprovação da Diretoria e termina paga, com rastro.</p>
+        </div>
+        <div class="fin-head__actions">
+          <a class="pms-btn" id="fin-directoria-link" href="diretoria.html?tenant=consagrado&role=diretoria">Diretoria</a>
+          <a class="pms-btn" href="manutencao.html?tenant=consagrado">Manutenção</a>
+          <button class="pms-btn pms-btn--primary" type="button" id="fin-export">Exportar CSV</button>
+        </div>
+      </header>
+
+      <div class="fin-context">
+        <span><strong id="fin-period">—</strong> · competência</span>
+        <span class="fin-lock" id="fin-lock">Diretoria</span>
+        <span class="fin-note">Acesso de demonstração. Em produção, exige login e permissão.</span>
+        <span id="fin-updated">—</span>
+      </div>
+
+      <nav class="fin-tabs" role="tablist" aria-label="Seções do financeiro">
+        <button class="fin-tab" type="button" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" data-fin-tab="overview">Visão geral</button>
+        <button class="fin-tab" type="button" role="tab" id="tab-incomes" aria-controls="panel-incomes" aria-selected="false" data-fin-tab="incomes">Entradas</button>
+        <button class="fin-tab" type="button" role="tab" id="tab-expenses" aria-controls="panel-expenses" aria-selected="false" data-fin-tab="expenses">Despesas</button>
+        <button class="fin-tab" type="button" role="tab" id="tab-orders" aria-controls="panel-orders" aria-selected="false" data-fin-tab="orders">Pedidos</button>
+        <button class="fin-tab" type="button" role="tab" id="tab-invoices" aria-controls="panel-invoices" aria-selected="false" data-fin-tab="invoices">Notas</button>
+        <button class="fin-tab" type="button" role="tab" id="tab-ledger" aria-controls="panel-ledger" aria-selected="false" data-fin-tab="ledger">Lançamentos</button>
+        <button class="fin-tab" type="button" role="tab" id="tab-suppliers" aria-controls="panel-suppliers" aria-selected="false" data-fin-tab="suppliers">Fornecedores</button>
+        <button class="fin-tab" type="button" role="tab" id="tab-master" aria-controls="panel-master" aria-selected="false" data-fin-tab="master">Cadastros</button>
+      </nav>
+
+      <div id="fin-feedback" class="fin-feedback" role="status" aria-live="polite"></div>
+
+      <section class="fin-panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" data-fin-panel="overview">
+        <div id="fin-stats" class="fin-stats"></div>
+
+        <div class="fin-grid">
+          <section class="fin-card" aria-labelledby="budget-title">
+            <div class="fin-card__head"><h2 id="budget-title">Orçamento por categoria</h2><span>Orçado x realizado</span></div>
+            <div id="fin-budget" class="fin-budget" tabindex="0" role="region" aria-label="Orçamento por categoria"></div>
+          </section>
+          <section class="fin-card" aria-labelledby="approvals-title">
+            <div class="fin-card__head"><h2 id="approvals-title">Na mesa da Diretoria</h2><span id="fin-approvals-count">—</span></div>
+            <div id="fin-approvals" class="fin-approvals"></div>
+          </section>
+        </div>
+
+        <div class="fin-grid">
+          <section class="fin-card" aria-labelledby="cash-title">
+            <div class="fin-card__head"><h2 id="cash-title">Fluxo de caixa</h2><span>Mês corrente</span></div>
+            <div id="fin-cash" class="fin-cash"></div>
+          </section>
+          <section class="fin-card" aria-labelledby="recent-title">
+            <div class="fin-card__head"><h2 id="recent-title">Últimos lançamentos</h2><span id="fin-recent-count">—</span></div>
+            <div id="fin-recent" class="fin-recent" tabindex="0" role="region" aria-label="Movimento recente"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="fin-panel" id="panel-incomes" role="tabpanel" aria-labelledby="tab-incomes" data-fin-panel="incomes" hidden>
+        <div id="income-stats" class="fin-stats fin-stats--compact"></div>
+        <div class="fin-toolbar">
+          <div class="fin-filters">
+            <label class="fin-field fin-field--inline"><span>Status</span><select class="select" id="income-status"><option value="">Todas</option><option value="previsto">Previsto</option><option value="recebido">Recebido</option><option value="atrasado">Atrasado</option></select></label>
+            <label class="fin-field fin-field--inline"><span>Origem</span><select class="select" id="income-source"><option value="">Todas</option><option value="Reservas">Reservas</option><option value="Romaria">Romaria</option><option value="Eventos">Eventos</option><option value="Outros">Outros</option></select></label>
+          </div>
+          <button class="pms-btn pms-btn--primary" type="button" id="new-income">Nova entrada</button>
+        </div>
+        <p class="fin-summary" id="income-summary"></p>
+        <div class="fin-table-wrap" tabindex="0" role="region" aria-label="Tabela financeira">
+          <table class="fin-table">
+            <thead><tr><th>Entrada</th><th>Origem</th><th>Referência</th><th>Previsto</th><th>Recebido</th><th class="fin-num">Valor</th><th>Status</th><th>Ações</th></tr></thead>
+            <tbody id="income-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="fin-panel" id="panel-expenses" role="tabpanel" aria-labelledby="tab-expenses" data-fin-panel="expenses" hidden>
+        <div class="fin-toolbar">
+          <div class="fin-filters">
+            <label class="fin-field fin-field--inline"><span>Status</span><select class="select" id="expense-status"><option value="">Todos</option><option value="aguardando">Aguardando</option><option value="aprovado">Aprovado</option><option value="atrasado">Atrasado</option><option value="pago">Pago</option></select></label>
+            <label class="fin-field fin-field--inline"><span>Categoria</span><select class="select" id="expense-category"><option value="">Todas</option></select></label>
+          </div>
+          <button class="pms-btn pms-btn--primary" type="button" id="new-expense">Nova despesa</button>
+        </div>
+        <p class="fin-summary" id="expense-summary"></p>
+        <div class="fin-table-wrap" tabindex="0" role="region" aria-label="Tabela financeira">
+          <table class="fin-table">
+            <thead><tr><th>Despesa</th><th>Fornecedor</th><th>Categoria</th><th>Centro de custo</th><th>Vencimento</th><th class="fin-num">Valor</th><th>Status</th><th>Ações</th></tr></thead>
+            <tbody id="expense-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="fin-panel" id="panel-orders" role="tabpanel" aria-labelledby="tab-orders" data-fin-panel="orders" hidden>
+        <div class="fin-toolbar">
+          <div class="fin-filters">
+            <label class="fin-field fin-field--inline"><span>Status</span><select class="select" id="order-status"><option value="">Todos</option><option value="aguardando">Aguardando</option><option value="aprovado">Aprovado</option><option value="recebido">Recebido</option><option value="faturado">Faturado</option><option value="pago">Pago</option></select></label>
+            <label class="fin-field fin-field--inline"><span>Origem</span><select class="select" id="order-source"><option value="">Todas</option><option value="manutencao">Manutenção</option><option value="compras">Compras</option></select></label>
+          </div>
+          <button class="pms-btn pms-btn--primary" type="button" id="new-order">Novo pedido</button>
+        </div>
+        <p class="fin-summary" id="order-summary"></p>
+        <div class="fin-table-wrap" tabindex="0" role="region" aria-label="Tabela financeira">
+          <table class="fin-table">
+            <thead><tr><th>Pedido</th><th>Fornecedor</th><th>Descrição</th><th>Origem</th><th>Entrega</th><th class="fin-num">Valor</th><th>Status</th><th>Ações</th></tr></thead>
+            <tbody id="order-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="fin-panel" id="panel-invoices" role="tabpanel" aria-labelledby="tab-invoices" data-fin-panel="invoices" hidden>
+        <div class="fin-toolbar">
+          <div class="fin-filters">
+            <label class="fin-field fin-field--inline"><span>Status</span><select class="select" id="invoice-status"><option value="">Todas</option><option value="lançada">Lançada</option><option value="conferida">Conferida</option><option value="paga">Paga</option></select></label>
+          </div>
+          <button class="pms-btn pms-btn--primary" type="button" id="new-invoice">Registrar nota</button>
+        </div>
+        <p class="fin-summary" id="invoice-summary"></p>
+        <div class="fin-table-wrap" tabindex="0" role="region" aria-label="Tabela financeira">
+          <table class="fin-table">
+            <thead><tr><th>Nota</th><th>Fornecedor</th><th>Pedido</th><th>Emissão</th><th>Vencimento</th><th class="fin-num">Valor</th><th>Status</th><th>Ações</th></tr></thead>
+            <tbody id="invoice-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="fin-panel" id="panel-ledger" role="tabpanel" aria-labelledby="tab-ledger" data-fin-panel="ledger" hidden>
+        <div id="ledger-stats" class="fin-stats fin-stats--compact"></div>
+        <div class="fin-toolbar">
+          <div class="fin-filters">
+            <label class="fin-field fin-field--inline"><span>Conta</span><select class="select" id="ledger-account"><option value="">Todas</option></select></label>
+          </div>
+          <button class="pms-btn pms-btn--primary" type="button" id="new-ledger">Novo lançamento</button>
+        </div>
+        <div class="fin-table-wrap" tabindex="0" role="region" aria-label="Tabela financeira">
+          <table class="fin-table fin-table--ledger">
+            <thead><tr><th>Data</th><th>Descrição</th><th>Débito</th><th>Crédito</th><th class="fin-num">Valor</th><th>Origem</th></tr></thead>
+            <tbody id="ledger-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="fin-panel" id="panel-suppliers" role="tabpanel" aria-labelledby="tab-suppliers" data-fin-panel="suppliers" hidden>
+        <div class="fin-toolbar">
+          <div class="fin-filters">
+            <label class="fin-field fin-field--inline"><span>Categoria</span><select class="select" id="supplier-category"><option value="">Todas</option></select></label>
+            <label class="fin-field fin-field--inline"><span>Status</span><select class="select" id="supplier-status"><option value="">Todos</option><option value="ativo">Ativo</option><option value="prospect">Prospect</option><option value="inativo">Inativo</option></select></label>
+          </div>
+          <button class="pms-btn pms-btn--primary" type="button" id="new-supplier">Novo fornecedor</button>
+        </div>
+        <p class="fin-summary" id="supplier-summary"></p>
+        <div id="supplier-grid" class="fin-suppliers"></div>
+      </section>
+      <section class="fin-panel" id="panel-master" role="tabpanel" aria-labelledby="tab-master" data-fin-panel="master" hidden>
+        <p class="fin-summary"><strong>Cadastros auxiliares.</strong> Categorias alimentam o orçamento e as despesas; centros de custo classificam pedidos e notas. Alterações valem para toda a operação.</p>
+        <div class="fin-master-grid">
+          <section class="fin-master" aria-labelledby="fin-category-title">
+            <div class="fin-master__head"><h3 id="fin-category-title">Categorias</h3><span>Plano de contas</span></div>
+            <form class="fin-master__new" data-master-add="category">
+              <input class="input" name="name" maxlength="40" placeholder="Nova categoria" aria-label="Nova categoria" required>
+              <button class="pms-btn" type="submit">Adicionar</button>
+            </form>
+            <div class="fin-master__list" id="fin-category-list"></div>
+          </section>
+          <section class="fin-master" aria-labelledby="fin-center-title">
+            <div class="fin-master__head"><h3 id="fin-center-title">Centros de custo</h3><span>Rateio</span></div>
+            <form class="fin-master__new" data-master-add="center">
+              <input class="input" name="name" maxlength="40" placeholder="Novo centro de custo" aria-label="Novo centro de custo" required>
+              <button class="pms-btn" type="submit">Adicionar</button>
+            </form>
+            <div class="fin-master__list" id="fin-center-list"></div>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog class="fin-dialog" id="income-dialog" aria-labelledby="income-dialog-title">
+    <form method="dialog" class="fin-form" id="income-form">
+      <div class="fin-dialog__head"><h2 id="income-dialog-title">Nova entrada</h2><button class="fin-close" type="button" data-close-dialog aria-label="Fechar">×</button></div>
+      <div class="fin-form__grid">
+        <label class="fin-field fin-field--wide"><span>Descrição</span><input class="input" name="description" required maxlength="90" placeholder="Ex.: Sinal da romaria"></label>
+        <label class="fin-field"><span>Origem</span><select class="select" name="source"><option>Reservas</option><option>Romaria</option><option>Eventos</option><option>Outros</option></select></label>
+        <label class="fin-field"><span>Referência</span><input class="input" name="reference" maxlength="30" placeholder="Reserva, grupo ou evento"></label>
+        <label class="fin-field"><span>Valor (R$)</span><input class="input" name="amount" type="number" min="0.01" step="0.01" required placeholder="0,00"></label>
+        <label class="fin-field"><span>Previsto para</span><input class="input" name="due" type="date" required></label>
+        <label class="fin-field"><span>Forma</span><select class="select" name="method"><option>Pix</option><option>Boleto</option><option>Cartão</option><option>Transferência</option><option>Dinheiro</option></select></label>
+      </div>
+      <div class="fin-dialog__foot"><button class="pms-btn" type="button" data-close-dialog>Cancelar</button><button class="pms-btn pms-btn--primary" type="submit">Registrar entrada</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="fin-dialog" id="expense-dialog" aria-labelledby="expense-dialog-title">
+    <form method="dialog" class="fin-form" id="expense-form">
+      <div class="fin-dialog__head"><h2 id="expense-dialog-title">Nova despesa</h2><button class="fin-close" type="button" data-close-dialog aria-label="Fechar">×</button></div>
+      <div class="fin-form__grid">
+        <label class="fin-field fin-field--wide"><span>Descrição</span><input class="input" name="description" required maxlength="90" placeholder="Ex.: Lavagem extra do enxoval"></label>
+        <label class="fin-field"><span>Fornecedor</span><select class="select" name="supplierId" id="expense-supplier"></select></label>
+        <label class="fin-field"><span>Categoria</span><select class="select" name="category" id="expense-category-input"></select></label>
+        <label class="fin-field"><span>Centro de custo</span><select class="select" name="costCenter" id="expense-cost-center"></select></label>
+        <label class="fin-field"><span>Valor (R$)</span><input class="input" name="amount" type="number" min="0.01" step="0.01" required placeholder="0,00"></label>
+        <label class="fin-field"><span>Vencimento</span><input class="input" name="due" type="date" required></label>
+        <label class="fin-field"><span>Forma de pagamento</span><select class="select" name="method"><option>Boleto</option><option>Pix</option><option>Transferência</option><option>Débito automático</option><option>Cartão corporativo</option></select></label>
+        <label class="fin-field"><span>Status inicial</span><select class="select" name="status"><option value="aguardando">Aguardando aprovação</option></select></label>
+        <label class="fin-field fin-field--wide"><span>Observação</span><input class="input" name="note" maxlength="120" placeholder="Opcional"></label>
+      </div>
+      <div class="fin-dialog__foot"><button class="pms-btn" type="button" data-close-dialog>Cancelar</button><button class="pms-btn pms-btn--primary" type="submit">Salvar despesa</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="fin-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
+    <form method="dialog" class="fin-form" id="order-form">
+      <div class="fin-dialog__head"><h2 id="order-dialog-title">Novo pedido</h2><button class="fin-close" type="button" data-close-dialog aria-label="Fechar">×</button></div>
+      <div class="fin-form__grid">
+        <label class="fin-field fin-field--wide"><span>Descrição</span><input class="input" name="description" required maxlength="90" placeholder="Ex.: Reposição de enxoval"></label>
+        <label class="fin-field"><span>Fornecedor</span><select class="select" name="supplierId" id="order-supplier" required></select></label>
+        <label class="fin-field"><span>Categoria</span><select class="select" name="category" id="order-category"></select></label>
+        <label class="fin-field"><span>Centro de custo</span><select class="select" name="costCenter" id="order-cost-center"></select></label>
+        <label class="fin-field"><span>Valor (R$)</span><input class="input" name="amount" type="number" min="0.01" step="0.01" required placeholder="0,00"></label>
+        <label class="fin-field"><span>Entrega prevista</span><input class="input" name="delivery" type="date"></label>
+        <label class="fin-field"><span>Observação</span><input class="input" name="note" maxlength="120" placeholder="Opcional"></label>
+      </div>
+      <div class="fin-dialog__foot"><button class="pms-btn" type="button" data-close-dialog>Cancelar</button><button class="pms-btn pms-btn--primary" type="submit">Registrar pedido</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="fin-dialog" id="invoice-dialog" aria-labelledby="invoice-dialog-title">
+    <form method="dialog" class="fin-form" id="invoice-form">
+      <div class="fin-dialog__head"><h2 id="invoice-dialog-title">Registrar nota</h2><button class="fin-close" type="button" data-close-dialog aria-label="Fechar">×</button></div>
+      <div class="fin-form__grid">
+        <label class="fin-field fin-field--wide"><span>Pedido vinculado</span><select class="select" name="poId" id="invoice-po"></select></label>
+        <label class="fin-field"><span>Número da nota</span><input class="input" name="number" maxlength="20" placeholder="Ex.: 4421"></label>
+        <label class="fin-field"><span>Valor (R$)</span><input class="input" name="amount" type="number" min="0.01" step="0.01" placeholder="Usa o valor do pedido"></label>
+        <label class="fin-field"><span>Emissão</span><input class="input" name="issued" type="date"></label>
+        <label class="fin-field"><span>Vencimento</span><input class="input" name="due" type="date" required></label>
+        <label class="fin-field fin-field--wide"><span>Arquivo simulado</span><input class="input" name="file" maxlength="70" placeholder="nf-4421-fornecedor.pdf"></label>
+      </div>
+      <p class="fin-hint">A nota marca o pedido como faturado. O pagamento gera o lançamento no caixa. Nenhum arquivo sai do navegador.</p>
+      <div class="fin-dialog__foot"><button class="pms-btn" type="button" data-close-dialog>Cancelar</button><button class="pms-btn pms-btn--primary" type="submit">Registrar nota</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="fin-dialog" id="ledger-dialog" aria-labelledby="ledger-dialog-title">
+    <form method="dialog" class="fin-form" id="ledger-form">
+      <div class="fin-dialog__head"><h2 id="ledger-dialog-title">Novo lançamento</h2><button class="fin-close" type="button" data-close-dialog aria-label="Fechar">×</button></div>
+      <div class="fin-form__grid">
+        <label class="fin-field fin-field--wide"><span>Descrição</span><input class="input" name="description" required maxlength="90" placeholder="Ex.: Ajuste de caixa"></label>
+        <label class="fin-field"><span>Data</span><input class="input" name="date" type="date" required></label>
+        <label class="fin-field"><span>Valor (R$)</span><input class="input" name="amount" type="number" min="0.01" step="0.01" required placeholder="0,00"></label>
+        <label class="fin-field"><span>Conta débito</span><select class="select" name="debit" id="ledger-debit"></select></label>
+        <label class="fin-field"><span>Conta crédito</span><select class="select" name="credit" id="ledger-credit"></select></label>
+      </div>
+      <div class="fin-dialog__foot"><button class="pms-btn" type="button" data-close-dialog>Cancelar</button><button class="pms-btn pms-btn--primary" type="submit">Lançar</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="fin-dialog" id="supplier-dialog" aria-labelledby="supplier-dialog-title">
+    <form method="dialog" class="fin-form" id="supplier-form">
+      <div class="fin-dialog__head"><h2 id="supplier-dialog-title">Novo fornecedor</h2><button class="fin-close" type="button" data-close-dialog aria-label="Fechar">×</button></div>
+      <div class="fin-form__grid">
+        <label class="fin-field fin-field--wide"><span>Nome</span><input class="input" name="name" required maxlength="60" placeholder="Razão social ou nome fantasia"></label>
+        <label class="fin-field"><span>Categoria</span><input class="input" name="category" maxlength="40" list="supplier-categories" placeholder="Ex.: Lavanderia"><datalist id="supplier-categories"></datalist></label>
+        <label class="fin-field"><span>Contato</span><input class="input" name="contact" maxlength="40" placeholder="Nome do contato"></label>
+        <label class="fin-field"><span>Telefone</span><input class="input" name="phone" maxlength="20" placeholder="(12) 0000-0000"></label>
+        <label class="fin-field"><span>WhatsApp</span><input class="input" name="whatsapp" maxlength="20" placeholder="5512900000000"></label>
+        <label class="fin-field fin-field--wide"><span>E-mail</span><input class="input" name="email" type="email" maxlength="60" placeholder="contato@fornecedor.demo"></label>
+        <label class="fin-field fin-field--wide"><span>Observação</span><input class="input" name="note" maxlength="120" placeholder="Opcional"></label>
+      </div>
+      <div class="fin-dialog__foot"><button class="pms-btn" type="button" data-close-dialog>Cancelar</button><button class="pms-btn pms-btn--primary" type="submit">Cadastrar</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="fin-dialog fin-dialog--view" id="invoice-view" aria-labelledby="invoice-view-title">
+    <div class="fin-dialog__head"><h2 id="invoice-view-title">Nota fiscal</h2><button class="fin-close" type="button" data-close-dialog aria-label="Fechar">×</button></div>
+    <div id="invoice-view-body"></div>
+    <div class="fin-dialog__foot"><button class="pms-btn" type="button" data-close-dialog>Fechar</button><button class="pms-btn pms-btn--primary" type="button" id="invoice-download">Baixar comprovante</button></div>
+  </dialog>
+</body>
+</html>

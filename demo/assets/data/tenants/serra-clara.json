@@ -1,0 +1,499 @@
+{
+  "slug": "serra-clara",
+  "demo": true,
+  "status": "published",
+  "vertical": "hotel",
+  "theme": "serra",
+  "brand": {
+    "name": "Serra Clara",
+    "descriptor": "Pousada de serra · Tiradentes",
+    "tagline": "O tempo desacelera aqui.",
+    "logo": "Serra Clara",
+    "accent": "#7B8B5A",
+    "accent2": "#3D4A3A",
+    "whatsapp": "5532999990000",
+    "whatsappLabel": "(32) 99999-0000",
+    "email": "reservas@serraclara.demo",
+    "phone": "(32) 3355-0000",
+    "instagram": "@serraclara",
+    "address": "Estrada da Serra, km 8",
+    "city": "Tiradentes",
+    "state": "MG",
+    "cep": "36325-000",
+    "lat": -21.11,
+    "lng": -44.178
+  },
+  "hero": {
+    "image": "assets/img/serra-hero.jpg",
+    "kicker": "Tiradentes, MG",
+    "title": "O tempo desacelera aqui.",
+    "subtitle": "12 chalés entre araucárias e trilhas, a oito quilômetros do centro histórico de Tiradentes.",
+    "cta": "Reservar agora"
+  },
+  "about": {
+    "title": "Uma pousada para não fazer nada, com cuidado.",
+    "text": "A Serra Clara é uma pousada de 12 chalés entre araucárias e trilhas. O café da manhã é servido na varanda, o fogo acende ao anoitecer e o silêncio é parte do serviço. A oito quilômetros do centro de Tiradentes, longe o suficiente para dormir, perto o suficiente para jantar fora.",
+    "stats": [
+      {
+        "value": "12",
+        "label": "chalés"
+      },
+      {
+        "value": "8 km",
+        "label": "do centro"
+      },
+      {
+        "value": "4,8",
+        "label": "avaliação dos hóspedes"
+      }
+    ],
+    "images": [
+      "assets/img/serra-breakfast.jpg",
+      "assets/img/serra-trail.jpg"
+    ]
+  },
+  "rooms": [
+    {
+      "id": "chale-serra",
+      "name": "Chalé Serra",
+      "description": "Lareira, varanda e vista para a mata. Café da manhã na porta ao amanhecer.",
+      "price": 580,
+      "capacity": 2,
+      "size": 30,
+      "bed": "Cama queen",
+      "image": "assets/img/room-05.jpg",
+      "amenities": [
+        "Lareira",
+        "Varanda",
+        "Vista mata",
+        "Café da manhã"
+      ],
+      "available": 3
+    },
+    {
+      "id": "suite-jardim",
+      "name": "Suíte Jardim",
+      "description": "Jardim privativo, banheira e uma cama king. Silêncio absoluto à noite.",
+      "price": 480,
+      "capacity": 2,
+      "size": 26,
+      "bed": "Cama king",
+      "image": "assets/img/room-04.jpg",
+      "amenities": [
+        "Jardim privativo",
+        "Banheira",
+        "Café da manhã",
+        "Aquecimento"
+      ],
+      "available": 2
+    },
+    {
+      "id": "chale-familia",
+      "name": "Chalé Família",
+      "description": "Dois ambientes, lareira e varanda. Espaço para quatro pessoas.",
+      "price": 760,
+      "capacity": 4,
+      "size": 42,
+      "bed": "Cama queen + 2 solteiro",
+      "image": "assets/img/serra-suite.jpg",
+      "amenities": [
+        "2 ambientes",
+        "Lareira",
+        "Varanda",
+        "Café da manhã"
+      ],
+      "available": 1
+    }
+  ],
+  "experiences": [
+    {
+      "title": "Café da manhã na varanda",
+      "text": "Pão caseiro, queijos da região e café coado, entregues no chalé às 8h.",
+      "image": "assets/img/serra-breakfast.jpg",
+      "tag": "Manhã"
+    },
+    {
+      "title": "Trilha da Serra",
+      "text": "Caminhada guiada de 6 km por mata nativa, com banho de cachoeira no caminho.",
+      "image": "assets/img/serra-trail.jpg",
+      "tag": "Ar livre"
+    },
+    {
+      "title": "Noite de estrelas",
+      "text": "Observação do céu com telescópio e chocolate quente na fogueira.",
+      "image": "assets/img/serra-hero.jpg",
+      "tag": "Noite"
+    }
+  ],
+  "dining": [
+    {
+      "title": "Mesa da Serra",
+      "text": "Jantar de três tempos com ingredientes da região, servido às 19h30.",
+      "image": "assets/img/serra-breakfast.jpg",
+      "hours": "19h30 às 22h"
+    }
+  ],
+  "reviews": [
+    {
+      "name": "Helena P.",
+      "origin": "Belo Horizonte",
+      "text": "Dormi com a janela aberta e acordei com o som da mata.",
+      "rating": 5
+    },
+    {
+      "name": "André L.",
+      "origin": "Rio de Janeiro",
+      "text": "A lareira e o café da manhã na varanda valem a viagem.",
+      "rating": 5
+    },
+    {
+      "name": "Marina C.",
+      "origin": "São Paulo",
+      "text": "Voltei para fazer a trilha e ficar mais um dia.",
+      "rating": 4
+    }
+  ],
+  "policies": {
+    "checkin": "14h",
+    "checkout": "12h",
+    "cancel": "Cancelamento gratuito até 5 dias antes da chegada.",
+    "pets": "Pets de até 15 kg são bem-vindos mediante taxa.",
+    "children": "Crianças são bem-vindas; berço sob solicitação."
+  },
+  "seo": {
+    "title": "Serra Clara · Pousada em Tiradentes",
+    "description": "12 chalés entre araucárias e trilhas, a oito quilômetros do centro de Tiradentes."
+  },
+  "pms": {
+    "occupancy": 66,
+    "adr": 580,
+    "revpar": 383,
+    "arrivals": 4,
+    "departures": 3,
+    "inHouse": 9,
+    "rooms": [
+      {
+        "number": "01",
+        "type": "Chalé Serra",
+        "status": "ocupado",
+        "guest": "Helena Prado",
+        "until": "14/12"
+      },
+      {
+        "number": "02",
+        "type": "Suíte Jardim",
+        "status": "livre",
+        "guest": "",
+        "until": ""
+      },
+      {
+        "number": "03",
+        "type": "Chalé Família",
+        "status": "limpeza",
+        "guest": "",
+        "until": ""
+      },
+      {
+        "number": "04",
+        "type": "Chalé Serra",
+        "status": "ocupado",
+        "guest": "André Lins",
+        "until": "13/12"
+      },
+      {
+        "number": "05",
+        "type": "Suíte Jardim",
+        "status": "livre",
+        "guest": "",
+        "until": ""
+      },
+      {
+        "number": "06",
+        "type": "Chalé Serra",
+        "status": "manutencao",
+        "guest": "",
+        "until": ""
+      },
+      {
+        "number": "07",
+        "type": "Chalé Família",
+        "status": "ocupado",
+        "guest": "Família Prado",
+        "until": "15/12"
+      },
+      {
+        "number": "08",
+        "type": "Suíte Jardim",
+        "status": "livre",
+        "guest": "",
+        "until": ""
+      },
+      {
+        "number": "09",
+        "type": "Chalé Serra",
+        "status": "limpeza",
+        "guest": "",
+        "until": ""
+      },
+      {
+        "number": "10",
+        "type": "Chalé Família",
+        "status": "livre",
+        "guest": "",
+        "until": ""
+      },
+      {
+        "number": "11",
+        "type": "Suíte Jardim",
+        "status": "ocupado",
+        "guest": "Marina C.",
+        "until": "12/12"
+      },
+      {
+        "number": "12",
+        "type": "Chalé Serra",
+        "status": "livre",
+        "guest": "",
+        "until": ""
+      }
+    ],
+    "arrivalsList": [
+      {
+        "name": "Helena Prado",
+        "room": "01",
+        "time": "14:00",
+        "pax": 2,
+        "channel": "Direto",
+        "balance": 0
+      },
+      {
+        "name": "André Lins",
+        "room": "04",
+        "time": "15:00",
+        "pax": 2,
+        "channel": "Booking.com",
+        "balance": 0
+      },
+      {
+        "name": "Família Prado",
+        "room": "07",
+        "time": "16:00",
+        "pax": 4,
+        "channel": "Direto",
+        "balance": 760
+      },
+      {
+        "name": "Marina C.",
+        "room": "11",
+        "time": "17:30",
+        "pax": 2,
+        "channel": "Airbnb",
+        "balance": 0
+      }
+    ],
+    "departuresList": [
+      {
+        "name": "Helena Prado",
+        "room": "01",
+        "time": "11:30",
+        "status": "Aguardando",
+        "balance": 0
+      },
+      {
+        "name": "André Lins",
+        "room": "04",
+        "time": "12:00",
+        "status": "Aguardando",
+        "balance": 0
+      },
+      {
+        "name": "Marina C.",
+        "room": "11",
+        "time": "12:00",
+        "status": "Aguardando",
+        "balance": 0
+      }
+    ],
+    "housekeeping": [
+      {
+        "room": "03",
+        "task": "Limpeza completa",
+        "status": "Em andamento",
+        "priority": "média",
+        "assignee": "Joana"
+      },
+      {
+        "room": "09",
+        "task": "Lareira",
+        "status": "Pendente",
+        "priority": "alta",
+        "assignee": "Pedro"
+      },
+      {
+        "room": "06",
+        "task": "Manutenção do aquecedor",
+        "status": "Em andamento",
+        "priority": "alta",
+        "assignee": "Pedro"
+      },
+      {
+        "room": "01",
+        "task": "Amenities",
+        "status": "Concluída",
+        "priority": "baixa",
+        "assignee": "Joana"
+      },
+      {
+        "room": "11",
+        "task": "Inspeção",
+        "status": "Pendente",
+        "priority": "baixa",
+        "assignee": "Joana"
+      }
+    ],
+    "channels": [
+      {
+        "name": "Direto",
+        "value": 52
+      },
+      {
+        "name": "Booking.com",
+        "value": 24
+      },
+      {
+        "name": "Airbnb",
+        "value": 14
+      },
+      {
+        "name": "Expedia",
+        "value": 6
+      },
+      {
+        "name": "Outros",
+        "value": 4
+      }
+    ],
+    "alerts": [
+      {
+        "type": "info",
+        "title": "FNRH em dia",
+        "text": "9 hóspedes transmitidos, nenhuma pendência."
+      },
+      {
+        "type": "warning",
+        "title": "Lareira do chalé 09",
+        "text": "Solicitação de manutenção aberta às 9h."
+      },
+      {
+        "type": "info",
+        "title": "Pix conciliado",
+        "text": "R$ 760 recebidos e vinculados à reserva da família Prado."
+      }
+    ],
+    "rates": [
+      {
+        "date": "12/12",
+        "weekday": "Sex",
+        "rate": 480,
+        "occupancy": 58
+      },
+      {
+        "date": "13/12",
+        "weekday": "Sáb",
+        "rate": 680,
+        "occupancy": 83
+      },
+      {
+        "date": "14/12",
+        "weekday": "Dom",
+        "rate": 520,
+        "occupancy": 66
+      },
+      {
+        "date": "15/12",
+        "weekday": "Seg",
+        "rate": 460,
+        "occupancy": 50
+      },
+      {
+        "date": "16/12",
+        "weekday": "Ter",
+        "rate": 440,
+        "occupancy": 42
+      },
+      {
+        "date": "17/12",
+        "weekday": "Qua",
+        "rate": 450,
+        "occupancy": 46
+      },
+      {
+        "date": "18/12",
+        "weekday": "Qui",
+        "rate": 480,
+        "occupancy": 54
+      }
+    ],
+    "fnrh": {
+      "sent": 9,
+      "pending": 0
+    }
+  },
+  "guest": {
+    "name": "Helena Prado",
+    "firstName": "Helena",
+    "room": "01",
+    "roomType": "Chalé Serra",
+    "checkin": "12 dez",
+    "checkout": "14 dez",
+    "nights": 2,
+    "balance": 760,
+    "deposit": 0,
+    "keyCode": "0102",
+    "requests": [
+      {
+        "label": "Lenha extra",
+        "status": "Entregue"
+      }
+    ],
+    "folio": [
+      {
+        "label": "Diária · 12/12",
+        "value": 580
+      },
+      {
+        "label": "Jantar · 12/12",
+        "value": 180
+      },
+      {
+        "label": "Trilha guiada",
+        "value": 120
+      }
+    ],
+    "upsells": [
+      {
+        "title": "Late check-out",
+        "text": "Saída às 15h.",
+        "price": 120
+      },
+      {
+        "title": "Café na varanda",
+        "text": "Serviço às 8h.",
+        "price": 70
+      },
+      {
+        "title": "Massagem",
+        "text": "60 min no chalé.",
+        "price": 220
+      }
+    ]
+  },
+  "ai": {
+    "greeting": "Olá, Helena. Sou a Clara, concierge digital da Serra Clara. Posso pedir lenha, reservar a trilha ou consultar sua conta. Como posso ajudar?",
+    "suggestions": [
+      "Quero fazer a trilha amanhã.",
+      "Pode trazer mais lenha para o chalé 01?",
+      "Qual o horário do jantar?"
+    ]
+  }
+}

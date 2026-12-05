@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="praia">
+<head><meta name="publicado-para-ver" content="05/12/2026 14:53 (Brasília), GitHub Pages, commit ec6b13f">
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://raw.githubusercontent.com https://api.github.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio white-label · Hóspede Demo</title>
+  <meta name="description" content="Crie, edite, pré-visualize e publique um hotel white-label no Studio Hóspede.">
+  <meta name="theme-color" content="#101711">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/cinzel-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/noir.css">
+  <link rel="stylesheet" href="assets/css/noir-motion.css">
+  <link rel="stylesheet" href="assets/css/noir-studio.css">
+  <script src="assets/js/shell.js" defer></script>
+  <script src="assets/js/fullscreen.js" defer></script>
+  <script src="assets/js/motion.js" defer></script>
+  <script src="assets/js/studio.js" defer></script>
+</head>
+<body data-demo="true">
+  <div class="demo-bar-slot" aria-hidden="true"></div>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <main class="studio-page" id="conteudo">
+    <div class="container">
+      <div class="studio-head">
+        <div>
+          <p class="section-head__note">Ateliê de marcas</p>
+          <h1 class="mt-2">Studio Hóspede</h1>
+          <p>Crie, edite e publique um hotel white-label. O layout é o mesmo; o cliente é configuração.</p>
+        </div>
+        <div class="studio-actions">
+          <a class="btn btn--ghost btn--small" href="index.html">Abrir vitrine</a>
+          <button class="btn btn--small" type="button" id="new-client">Novo cliente</button>
+        </div>
+      </div>
+
+      <div class="studio-layout">
+        <aside class="studio-card client-list" aria-label="Clientes do Studio">
+          <h2>Clientes</h2>
+          <div id="client-list"></div>
+          <p class="small mt-3">Rascunhos ficam neste navegador até você publicar. O link de prévia funciona sem servidor.</p>
+        </aside>
+
+        <div class="studio-grid">
+          <form class="studio-form" id="tenant-form" novalidate>
+            <div class="form-card">
+              <h2>Identidade</h2>
+              <div class="form-grid">
+                <div class="field"><label for="f-name">Nome do hotel</label><input class="input" id="f-name" required></div>
+                <div class="field"><label for="f-slug">Slug do link</label><input class="input" id="f-slug" required pattern="[a-z0-9-]+"></div>
+                <div class="field"><label for="f-descriptor">Assinatura curta</label><input class="input" id="f-descriptor"></div>
+                <div class="field"><label for="f-tagline">Frase da marca</label><input class="input" id="f-tagline"></div>
+                <div class="field"><label for="f-theme">Tema</label><select class="select" id="f-theme"><option value="praia">Praia</option><option value="cidade">Cidade</option><option value="serra">Serra</option><option value="santuario">Santuário</option></select></div>
+                <div class="field"><label for="f-accent">Cor de destaque</label><input class="input" id="f-accent" type="color" style="padding:.25rem;height:44px;"></div>
+                <div class="field is-full"><label for="f-hero-image">Imagem de capa</label><select class="select" id="f-hero-image"></select></div>
+              </div>
+            </div>
+
+            <div class="form-card">
+              <h2>Contato e endereço</h2>
+              <div class="form-grid">
+                <div class="field"><label for="f-city">Cidade</label><input class="input" id="f-city"></div>
+                <div class="field"><label for="f-state">UF</label><input class="input" id="f-state" maxlength="2"></div>
+                <div class="field is-full"><label for="f-address">Endereço</label><input class="input" id="f-address"></div>
+                <div class="field"><label for="f-phone">Telefone</label><input class="input" id="f-phone"></div>
+                <div class="field"><label for="f-whatsapp">WhatsApp (só números)</label><input class="input" id="f-whatsapp"></div>
+                <div class="field is-full"><label for="f-email">E-mail</label><input class="input" id="f-email" type="email"></div>
+              </div>
+            </div>
+
+            <div class="form-card">
+              <h2>Conteúdo</h2>
+              <div class="form-grid">
+                <div class="field is-full"><label for="f-hero-title">Título da capa</label><input class="input" id="f-hero-title"></div>
+                <div class="field is-full"><label for="f-hero-subtitle">Subtítulo da capa</label><textarea class="textarea" id="f-hero-subtitle"></textarea></div>
+                <div class="field is-full"><label for="f-about-title">Título da apresentação</label><input class="input" id="f-about-title"></div>
+                <div class="field is-full"><label for="f-about-text">Texto da apresentação</label><textarea class="textarea" id="f-about-text"></textarea></div>
+              </div>
+            </div>
+
+            <div class="form-card">
+              <h2>Quartos</h2>
+              <div id="rooms-editor"></div>
+              <p class="small mt-2">O preço é por noite. A disponibilidade e a reserva usam estes dados.</p>
+            </div>
+
+            <div class="form-card">
+              <h2>Publicação</h2>
+              <div class="form-grid">
+                <div class="field"><label for="f-status">Status</label><select class="select" id="f-status"><option value="draft">Rascunho</option><option value="published">Publicado</option></select></div>
+                <div class="field"><label for="f-seo">Título SEO</label><input class="input" id="f-seo"></div>
+              </div>
+              <div class="form-actions">
+                <button class="btn btn--small" type="button" id="save-draft">Salvar rascunho</button>
+                <a class="btn btn--small btn--ghost" id="preview-link" href="#" target="_blank" rel="noopener">Abrir prévia</a>
+                <button class="btn btn--small btn--ghost" type="button" id="duplicate-client">Duplicar</button>
+                <button class="btn btn--small btn--ghost" type="button" id="export-json">Exportar JSON</button>
+              </div>
+              <p class="small mt-2" id="studio-msg" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+
+          <div class="studio-preview">
+            <div class="preview-card" aria-label="Prévia do cliente">
+              <div class="preview-card__hero" id="preview-hero">
+                <div class="preview-card__brand"><strong id="preview-name">Casa Maré</strong><span id="preview-descriptor">Hotel boutique · Paraty</span></div>
+              </div>
+              <div class="preview-card__body">
+                <div class="preview-meta"><span id="preview-theme">praia</span><span id="preview-city">Paraty, RJ</span><span id="preview-rooms-count">3 quartos</span></div>
+                <p class="mt-2" id="preview-tagline">O mar começa no seu quarto.</p>
+                <div class="preview-rooms" id="preview-rooms"></div>
+              </div>
+            </div>
+
+            <div class="publish-card">
+              <h2>Publicar no GitHub</h2>
+              <p>O Studio grava o JSON em <code>killermk/hospede-demos</code> e atualiza o índice. O site lê esse índice; se a rede falhar, usa o fallback local.</p>
+              <details class="token-details mt-2">
+                <summary>Como criar o token</summary>
+                <p class="token-help">Crie um token fine-grained no GitHub com acesso apenas a <strong>killermk/hospede-demos</strong> e permissão <strong>Contents: Read and write</strong>. O token fica só neste navegador.</p>
+              </details>
+              <div class="field mt-3"><label for="gh-token">Token do GitHub</label><input class="input" id="gh-token" type="password" placeholder="github_pat_..." autocomplete="off"></div>
+              <p class="small mt-2">O token fica apenas nesta sessão; não é salvo no navegador.</p>
+              <button class="btn btn--small btn--block mt-3" type="button" id="publish-client">Publicar cliente</button>
+              <p class="small mt-2" id="publish-status" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

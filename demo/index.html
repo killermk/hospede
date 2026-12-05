@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="santuario">
+<head><meta name="publicado-para-ver" content="05/12/2026 14:53 (Brasília), GitHub Pages, commit ec6b13f">
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://raw.githubusercontent.com https://api.github.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hotel Consagrado · uma operação inteira em um só sistema</title>
+  <meta name="description" content="Apresentação do ecossistema do Hotel Consagrado: site, reservas, PMS, chaves, romarias, manutenção, diretoria e concierge com IA.">
+  <meta name="theme-color" content="#14120f">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/cinzel-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/noir.css">
+  <link rel="stylesheet" href="assets/css/noir-motion.css">
+  <link rel="stylesheet" href="assets/css/noir-landing.css">
+  <script src="assets/js/shell.js" defer></script>
+  <script src="assets/js/demo-store.js" defer></script>
+  <script src="assets/js/fullscreen.js" defer></script>
+  <script src="assets/js/motion.js" defer></script>
+  <script src="assets/js/landing.js" defer></script>
+</head>
+<body data-demo="true">
+  <div class="demo-bar-slot" aria-hidden="true"></div>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <main id="conteudo">
+    <section class="hero" id="hero" style="background-image:url('assets/img/consagrado-hero.jpg')">
+      <div class="container hero__top">
+        <a class="hero__brand" href="index.html" aria-label="Hotel Consagrado, apresentação">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3.5 18.5h17M4.5 8.5 8 12l4-7 4 7 3.5-3.5L18 18.5H6L4.5 8.5Z"></path><circle cx="12" cy="15" r="1"></circle></svg>
+          <span data-landing-hotel>Hotel Consagrado</span>
+        </a>
+        <span class="hero__edition">Apresentação · 2026</span>
+      </div>
+
+      <div class="container hero__inner">
+        <div data-reveal>
+          <p class="hero__kicker"><span data-landing-hotel>Hotel Consagrado</span> · <span data-landing-location>Aparecida, SP</span></p>
+          <h1>O hotel <em>inteiro</em>, em um só sistema.</h1>
+          <p class="lede">Do site e da reserva ao PMS, chaves, romarias, manutenção e diretoria. A mesma operação, o mesmo dado, para <span data-landing-rooms>80</span> quartos.</p>
+          <div class="hero__actions">
+            <a class="btn btn--light" href="site.html?tenant=consagrado" data-module-link="site">Abrir o site do hotel</a>
+            <a class="btn btn--on-dark" href="pms.html?tenant=consagrado" data-module-link="pms">Entrar na operação</a>
+          </div>
+          <p class="hero__hint">Demonstração funcional · dados sintéticos · nenhuma reserva ou cobrança real.</p>
+        </div>
+
+        <aside class="hero__board" aria-label="Operação ao vivo do hotel" data-reveal>
+          <div class="hero__board-head">
+            <span>Hoje no hotel · 06:00</span>
+            <span data-landing-hotel>Hotel Consagrado</span>
+          </div>
+          <div class="hero__metrics">
+            <div class="hero__metric"><strong data-landing-occupancy>85%</strong><span>ocupação</span></div>
+            <div class="hero__metric"><strong data-landing-arrivals>14</strong><span>chegadas</span></div>
+            <div class="hero__metric"><strong data-landing-groups>3</strong><span>romarias</span></div>
+          </div>
+          <div class="hero__rooms hero__rooms--dense" data-live-rooms aria-hidden="true"></div>
+          <div class="hero__board-foot"><span>Mapa de <span data-landing-rooms>80</span> quartos</span><span data-live-updated>Atualizado agora</span></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="modulos">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-head__note">O ecossistema<br>Uma conta, onze frentes</p>
+          <div>
+            <h2>O hóspede, a recepção e a dona no mesmo dado.</h2>
+            <p class="lede mt-3">Cada módulo abre em tela cheia 1:1. O que muda é o papel de quem entra — e o que cada um pode ver.</p>
+          </div>
+        </div>
+        <div class="module-grid">
+          <a class="module-card" href="site.html?tenant=consagrado" data-module-link="site">
+            <span class="module-card__num">01</span>
+            <span class="module-card__tag">Hóspede</span>
+            <h3>Site e reservas</h3>
+            <p>Reserva direta, grupos e QR que abre a estadia no celular.</p>
+            <span class="module-card__open">Abrir 1:1 <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="module-card" href="app.html?tenant=consagrado" data-module-link="app">
+            <span class="module-card__num">02</span>
+            <span class="module-card__tag">Hóspede</span>
+            <h3>App do hóspede</h3>
+            <p>Pré-check-in, chave digital, romaria, pedidos, conta e check-out.</p>
+            <span class="module-card__open">Abrir 1:1 <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="module-card" href="pms.html?tenant=consagrado" data-module-link="pms">
+            <span class="module-card__num">03</span>
+            <span class="module-card__tag">Equipe</span>
+            <h3>PMS e recepção</h3>
+            <p>80 quartos, chegadas, mapa, governança, tarifas e FNRH.</p>
+            <span class="module-card__open">Abrir 1:1 <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="module-card" href="chaves.html?tenant=consagrado" data-module-link="chaves">
+            <span class="module-card__num">04</span>
+            <span class="module-card__tag">Equipe</span>
+            <h3>Chaves</h3>
+            <p>Manual com QR, digital no app e sensor UHF no quadro da recepção.</p>
+            <span class="module-card__open">Abrir 1:1 <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="module-card" href="romarias.html?tenant=consagrado" data-module-link="romarias">
+            <span class="module-card__num">05</span>
+            <span class="module-card__tag">Equipe · Motorista</span>
+            <h3>Romarias</h3>
+            <p>Ônibus no mapa, ETA, motorista, manifesto e check-in de grupo.</p>
+            <span class="module-card__open">Abrir 1:1 <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="module-card" href="rooming.html?tenant=consagrado" data-module-link="rooming">
+            <span class="module-card__num">06</span>
+            <span class="module-card__tag">Equipe</span>
+            <h3>Rooming list</h3>
+            <p>Lista por família e necessidade, leitura de arquivo e guia no app.</p>
+            <span class="module-card__open">Abrir 1:1 <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="module-card" href="manutencao.html?tenant=consagrado" data-module-link="manutencao">
+            <span class="module-card__num">07</span>
+            <span class="module-card__tag">Equipe · Fornecedor</span>
+            <h3>Manutenção</h3>
+            <p>Chamado, orçamento com fornecedor de exemplo, compra e reparo.</p>
+            <span class="module-card__open">Abrir 1:1 <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="module-card" href="financeiro.html?tenant=consagrado" data-module-link="financeiro">
+            <span class="module-card__num">08</span>
+            <span class="module-card__tag">Diretoria</span>
+            <h3>Financeiro</h3>
+            <p>Despesas, pedidos, notas, lançamentos e fornecedores com aprovação.</p>
+            <span class="module-card__open">Abrir 1:1 <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="module-card" href="diretoria.html?tenant=consagrado&role=diretoria" data-module-link="diretoria">
+            <span class="module-card__num">09</span>
+            <span class="module-card__tag">Diretoria</span>
+            <h3>Diretoria</h3>
+            <p>Camila vê ocupação, romarias, manutenção e aprova o que importa.</p>
+            <span class="module-card__open">Abrir 1:1 <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="module-card" href="ai.html?tenant=consagrado" data-module-link="ai">
+            <span class="module-card__num">10</span>
+            <span class="module-card__tag">Equipe</span>
+            <h3>Concierge com IA</h3>
+            <p>Leitura por papel, escrita em dois passos e trilha de auditoria.</p>
+            <span class="module-card__open">Abrir 1:1 <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="module-card" href="studio.html?tenant=consagrado" data-module-link="studio">
+            <span class="module-card__num">11</span>
+            <span class="module-card__tag">White-label</span>
+            <h3>Studio</h3>
+            <p>Novo cliente, marca, quartos e publicação sem fork do código.</p>
+            <span class="module-card__open">Abrir 1:1 <span aria-hidden="true">↗</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--deep" id="conexao">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-head__note section-head__note--light">Prova de conexão<br>O mesmo dado, seis vezes</p>
+          <div>
+            <h2>A reserva não fica no site. Ela aparece no quarto.</h2>
+            <p class="lede mt-3">Faça uma reserva no site, abra o app, faça o check-in no PMS, peça uma toalha e acompanhe a tarefa na governança. O evento muda de módulo, mas o dado é o mesmo.</p>
+          </div>
+        </div>
+        <div class="flow" aria-label="Fluxo do hóspede entre os módulos">
+          <a class="flow__step" href="site.html?tenant=consagrado" data-module-link="site"><span>01</span><strong>Site</strong><small>Reserva</small></a>
+          <span class="flow__arrow" aria-hidden="true">→</span>
+          <a class="flow__step" href="pms.html?tenant=consagrado" data-module-link="pms"><span>02</span><strong>PMS</strong><small>Chegada</small></a>
+          <span class="flow__arrow" aria-hidden="true">→</span>
+          <a class="flow__step" href="app.html?tenant=consagrado" data-module-link="app"><span>03</span><strong>App</strong><small>Chave</small></a>
+          <span class="flow__arrow" aria-hidden="true">→</span>
+          <a class="flow__step" href="chaves.html?tenant=consagrado" data-module-link="chaves"><span>04</span><strong>Chaves</strong><small>Devolução</small></a>
+          <span class="flow__arrow" aria-hidden="true">→</span>
+          <a class="flow__step" href="manutencao.html?tenant=consagrado" data-module-link="manutencao"><span>05</span><strong>Manutenção</strong><small>Reparo</small></a>
+          <span class="flow__arrow" aria-hidden="true">→</span>
+          <a class="flow__step" href="diretoria.html?tenant=consagrado&role=diretoria" data-module-link="diretoria"><span>06</span><strong>Diretoria</strong><small>Aprovação</small></a>
+        </div>
+        <div class="flow-events" id="live-events" aria-live="polite"></div>
+        <div class="flow__cta">
+          <a class="btn btn--light" href="site.html?tenant=consagrado" data-module-link="site">Fazer uma reserva de teste</a>
+          <a class="btn btn--on-dark" href="pms.html?tenant=consagrado" data-module-link="pms">Ver a operação</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="dores">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-head__note">As dores de um hotel<br>de romaria</p>
+          <div>
+            <h2>O que trava a operação, resolvido no fluxo.</h2>
+            <p class="lede mt-3">Não é um módulo isolado. É a reserva, a chave, o ônibus, o reparo e a aprovação conversando no mesmo lugar.</p>
+          </div>
+        </div>
+        <div class="pain-grid">
+          <article class="pain-card">
+            <span class="pain-card__num">01</span>
+            <h3>86 pessoas descem do ônibus.</h3>
+            <p>A recepção vê o grupo, o motorista e o ETA. O check-in do grupo libera 44 quartos e as chaves de uma vez.</p>
+            <a href="romarias.html?tenant=consagrado" data-module-link="romarias">Ver romarias ↗</a>
+          </article>
+          <article class="pain-card">
+            <span class="pain-card__num">02</span>
+            <h3>A chave manual não voltou.</h3>
+            <p>O QR no balcão registra a devolução; o quadro UHF sabe que a chave saiu e não voltou. A recepção vê o atraso antes do fechamento.</p>
+            <a href="chaves.html?tenant=consagrado" data-module-link="chaves">Ver chaves ↗</a>
+          </article>
+          <article class="pain-card">
+            <span class="pain-card__num">03</span>
+            <h3>O ar do 304 quebrou.</h3>
+            <p>O chamado vira orçamento com um fornecedor de exemplo, a diretoria aprova e a FC Engenharia conclui. O quarto só volta a vender no fim.</p>
+            <a href="manutencao.html?tenant=consagrado" data-module-link="manutencao">Ver manutenção ↗</a>
+          </article>
+          <article class="pain-card">
+            <span class="pain-card__num">04</span>
+            <h3>Camila não quer planilha.</h3>
+            <p>Ocupação, romarias, chaves em atraso e compras pendentes em uma tela. Aprovar uma compra já cria a ordem de serviço.</p>
+            <a href="diretoria.html?tenant=consagrado&role=diretoria" data-module-link="diretoria">Ver diretoria ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--surface" id="white-label">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-head__note">A mesma base<br>Outros clientes</p>
+          <div>
+            <h2>O Consagrado é o foco. A base é de todos.</h2>
+            <p class="lede mt-3">Troque o hotel no topo: o layout, as permissões e as regras permanecem. O cliente é configuração, não fork.</p>
+          </div>
+        </div>
+        <div class="hotel-grid hotel-grid--compact" id="hotel-grid"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container closing">
+        <div>
+          <h2>O próximo cliente não precisa de outro sistema.</h2>
+          <p class="lede mt-3">A mesma base, o mesmo inventário e a mesma permissão. O que muda é a marca e o pacote de módulos.</p>
+        </div>
+        <div class="cluster">
+          <a class="btn" href="site.html?tenant=consagrado" data-module-link="site">Abrir o Consagrado</a>
+          <a class="btn btn--ghost" href="studio.html?tenant=consagrado" data-module-link="studio">Criar um cliente</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="demo-footer">
+    <div class="container">
+      <div class="demo-footer__grid">
+        <div>
+          <strong class="footer-brand">Consagrado</strong>
+          <p class="small mt-2">Apresentação do ecossistema do Hotel Consagrado. Dados sintéticos, nenhuma operação real.</p>
+        </div>
+        <div>
+          <h3>Demonstração</h3>
+          <ul>
+            <li><a href="site.html?tenant=consagrado">Site e reservas</a></li>
+            <li><a href="app.html?tenant=consagrado">App do hóspede</a></li>
+            <li><a href="pms.html?tenant=consagrado">PMS e recepção</a></li>
+            <li><a href="romarias.html?tenant=consagrado">Romarias</a></li>
+            <li><a href="rooming.html?tenant=consagrado">Rooming list</a></li>
+            <li><a href="manutencao.html?tenant=consagrado">Manutenção</a></li>
+            <li><a href="financeiro.html?tenant=consagrado">Financeiro</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Projeto</h3>
+          <ul>
+            <li><a href="../index.html">Dossiê de pesquisa</a></li>
+            <li><a href="https://github.com/killermk/hospede" target="_blank" rel="noopener">Repositório do site</a></li>
+            <li><a href="https://github.com/killermk/hospede-demos" target="_blank" rel="noopener">Dados dos demos</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="site-demo-note small">A operação desta demonstração usa 80 quartos, número informado pelo proprietário e ainda a validar. A ficha pública do hotel informa 20 quartos.</p>
+      <div class="demo-footer__bottom">
+        <span>© <span data-year>2026</span> Consagrado · apresentação.</span>
+        <span>Demonstração não oficial · fotos ilustrativas · Basílica por Wikimedia Commons</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

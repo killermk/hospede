@@ -1,0 +1,51 @@
+[
+  {
+    "slug": "consagrado",
+    "name": "Hotel Consagrado",
+    "descriptor": "Hotel em Aparecida · a 200 m do Santuário",
+    "city": "Aparecida",
+    "state": "SP",
+    "theme": "santuario",
+    "accent": "#C9A35A",
+    "hero": "assets/img/consagrado-deluxe.jpg",
+    "status": "published",
+    "tagline": "A fé chega. O descanso começa aqui.",
+    "featured": true
+  },
+  {
+    "slug": "casa-mare",
+    "name": "Casa Maré",
+    "descriptor": "Hotel boutique · Paraty",
+    "city": "Paraty",
+    "state": "RJ",
+    "theme": "praia",
+    "accent": "#D96B4F",
+    "hero": "assets/img/casa-mare-hero.jpg",
+    "status": "published",
+    "tagline": "O mar começa no seu quarto."
+  },
+  {
+    "slug": "hotel-aurora",
+    "name": "Hotel Aurora",
+    "descriptor": "Hotel urbano · São Paulo",
+    "city": "São Paulo",
+    "state": "SP",
+    "theme": "cidade",
+    "accent": "#B8863B",
+    "hero": "assets/img/aurora-hero.jpg",
+    "status": "published",
+    "tagline": "A cidade no seu ritmo."
+  },
+  {
+    "slug": "serra-clara",
+    "name": "Serra Clara",
+    "descriptor": "Pousada de serra · Tiradentes",
+    "city": "Tiradentes",
+    "state": "MG",
+    "theme": "serra",
+    "accent": "#7B8B5A",
+    "hero": "assets/img/serra-hero.jpg",
+    "status": "published",
+    "tagline": "O tempo desacelera aqui."
+  }
+]

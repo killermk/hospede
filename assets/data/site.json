@@ -1,0 +1,21 @@
+{
+  "brand": "Hóspede",
+  "descriptor": "Ecossistema hoteleiro",
+  "phase": "Fase 0, pesquisa e definição",
+  "status": "Pesquisa aberta",
+  "updated": "2026-11-28",
+  "updatedLabel": "28 nov 2026",
+  "windowStart": "2026-10-29",
+  "windowEnd": "2026-11-28",
+  "windowLabel": "29 out a 28 nov 2026",
+  "publicUrl": "https://killermk.github.io/hospede/",
+  "repoUrl": "https://github.com/killermk/hospede",
+  "notice": "Nome de trabalho. A marca definitiva é uma decisão em aberto.",
+  "counts": {
+    "fronts": 7,
+    "radar": 18,
+    "vendors": 43,
+    "sources": 56,
+    "decisions": 10
+  }
+}

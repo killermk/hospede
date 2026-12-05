@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="santuario">
+<head><meta name="publicado-para-ver" content="05/12/2026 14:53 (Brasília), GitHub Pages, commit ec6b13f">
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://raw.githubusercontent.com https://api.github.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manutenção · Operação Consagrado</title>
+  <meta name="description" content="FC Engenharia no Hotel Consagrado: chamados, orçamentos, compras, fornecedores e aprovação da diretoria.">
+  <meta name="theme-color" content="#14120f">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/cinzel-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/noir.css">
+  <link rel="stylesheet" href="assets/css/noir-motion.css">
+  <link rel="stylesheet" href="assets/css/noir-pms.css">
+  <link rel="stylesheet" href="assets/css/noir-manutencao.css">
+  <script src="assets/js/shell.js" defer></script>
+  <script src="assets/js/demo-store.js" defer></script>
+  <script src="assets/js/fullscreen.js" defer></script>
+  <script src="assets/js/motion.js" defer></script>
+  <script src="assets/js/manutencao.js" defer></script>
+</head>
+<body data-chrome="ops" data-role="manutencao" data-demo="true">
+  <div class="demo-bar-slot" aria-hidden="true"></div>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <main class="eng-page" id="conteudo">
+    <div class="container">
+      <header class="eng-head">
+        <div>
+          <p class="pms-top__eyebrow">Manutenção · múltiplas empresas</p>
+          <h1>Manutenção</h1>
+          <p class="eng-sub">Chamados, prioridades e execução. Orçamentos e compras ficam com a diretoria; o fornecedor vê apenas o seu orçamento. O quarto só volta a vender quando o reparo é concluído.</p>
+        </div>
+        <div class="eng-actions">
+          <button class="pms-btn pms-btn--primary" type="button" id="new-ticket">Abrir chamado</button>
+          <a class="pms-btn" id="finance-link" href="financeiro.html?tenant=consagrado" hidden>Financeiro</a>
+          <a class="pms-btn" id="chamados-link" href="pms.html?tenant=consagrado&panel=tickets">Chamados</a>
+          <a class="pms-btn" href="pms.html?tenant=consagrado">Painel</a>
+        </div>
+      </header>
+
+      <div class="role-switch" role="group" aria-label="Visão da manutenção">
+        <button type="button" data-eng-view="manutencao" aria-pressed="true">Manutenção</button>
+        <button type="button" data-eng-view="diretoria" aria-pressed="false">Diretoria</button>
+        <button type="button" data-eng-view="fornecedor" aria-pressed="false">Fornecedor</button>
+      </div>
+
+      <div class="eng-stats" id="eng-stats"></div>
+
+      <div class="eng-layout" id="eng-internal">
+        <section class="eng-panel">
+          <div class="eng-panel__head"><h2>Chamados</h2><span id="ticket-count"></span></div>
+          <div class="eng-filters" id="eng-filters"></div>
+          <div class="ticket-list" id="ticket-list"></div>
+        </section>
+
+        <aside class="eng-panel" aria-labelledby="detail-title">
+          <div class="eng-panel__head"><h2 id="detail-title">Chamado</h2><span id="detail-code">—</span></div>
+          <div id="ticket-detail" class="ticket-detail"><p class="eng-hint">Selecione um chamado.</p></div>
+        </aside>
+      </div>
+
+      <section id="supplier-view" class="supplier-view" hidden>
+        <div class="supplier-profile" id="supplier-profile"></div>
+        <div class="supplier-switch-row">
+          <label class="supplier-switch"><span>Demonstrar outro fornecedor</span><select class="select" id="supplier-switch"></select></label>
+          <span class="small" id="supplier-switch-note"></span>
+        </div>
+        <div class="eng-layout">
+          <section class="eng-panel">
+            <div class="eng-panel__head"><h2>Solicitações de orçamento</h2><span id="supplier-requests-count"></span></div>
+            <div id="supplier-requests" class="supplier-requests"></div>
+          </section>
+          <section class="eng-panel">
+            <div class="eng-panel__head"><h2>Enviar orçamento</h2><span id="supplier-quote-code">—</span></div>
+            <form id="supplier-quote-form" class="supplier-quote-form">
+              <div class="field"><label for="quote-ticket">Chamado</label><select class="select" id="quote-ticket"></select></div>
+              <div class="quote-items-head"><span>Itens do orçamento</span><button class="pms-btn" type="button" id="add-quote-item">Adicionar item</button></div>
+              <div class="quote-items" id="quote-items"></div>
+              <div class="quote-summary">
+                <div><span>Subtotal</span><strong id="quote-subtotal">R$ 0</strong></div>
+                <div><label for="quote-freight">Frete</label><input class="input" id="quote-freight" type="number" min="0" step="0.01" value="0" inputmode="decimal"></div>
+                <div><label for="quote-discount">Desconto</label><input class="input" id="quote-discount" type="number" min="0" step="0.01" value="0" inputmode="decimal"></div>
+                <div class="quote-summary__total"><span>Total</span><strong id="quote-total">R$ 0</strong></div>
+              </div>
+              <div class="eng-form-grid">
+                <div class="field"><label for="quote-lead">Prazo de entrega</label><input class="input" id="quote-lead" placeholder="1 dia útil"></div>
+                <div class="field"><label for="quote-valid">Validade</label><input class="input" id="quote-valid" type="date"></div>
+                <div class="field"><label for="quote-payment">Condição de pagamento</label><input class="input" id="quote-payment" placeholder="Pix, boleto 28 dias..."></div>
+                <div class="field"><label for="quote-delivery">Entrega</label><input class="input" id="quote-delivery" placeholder="Aparecida, 24h"></div>
+                <div class="field"><label for="quote-warranty">Garantia</label><input class="input" id="quote-warranty" placeholder="90 dias"></div>
+              </div>
+              <div class="field"><label for="quote-notes">Observações</label><textarea class="textarea" id="quote-notes" placeholder="Material disponível, condição de pagamento, substituições..."></textarea></div>
+              <div class="eng-form-actions"><button class="btn" type="submit">Enviar orçamento</button><span class="small" id="supplier-quote-feedback" role="status" aria-live="polite"></span></div>
+            </form>
+          </section>
+        </div>
+
+        <section class="eng-panel supplier-catalog">
+          <div class="eng-panel__head"><h2>Catálogo de produtos</h2><span id="catalog-count"></span></div>
+          <div class="supplier-catalog__toolbar">
+            <input class="input" id="catalog-search" placeholder="Buscar por nome, SKU ou código de barras" aria-label="Buscar produto">
+            <button class="pms-btn pms-btn--primary" type="button" id="scan-product">Escanear produto</button>
+            <button class="pms-btn" type="button" id="new-product">Novo produto</button>
+          </div>
+          <p class="eng-hint">Primeira leitura: o código preenche o cadastro. Nas próximas, o mesmo código abre o produto para atualizar preço e estoque, sem duplicar.</p>
+          <div id="product-list" class="product-list"></div>
+        </section>
+      </section>
+
+      <div class="eng-layout eng-layout--bottom" id="eng-bottom">
+        <section class="eng-panel">
+          <div class="eng-panel__head"><h2>Ordens de compra</h2><span id="po-count"></span></div>
+          <div id="purchase-orders" class="po-list"></div>
+        </section>
+        <section class="eng-panel">
+          <div class="eng-panel__head"><h2>Fornecedores</h2><span>Cadastro e portal</span></div>
+          <div class="eng-supplier-toolbar"><button class="pms-btn pms-btn--primary" type="button" id="new-eng-supplier">Novo fornecedor</button></div>
+          <div id="supplier-list" class="supplier-list"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="ticket-dialog" aria-labelledby="ticket-dialog-title">
+    <div class="dialog-card eng-dialog">
+      <div class="dialog-head"><div><p class="pms-top__eyebrow">Manutenção</p><h2 id="ticket-dialog-title">Abrir chamado</h2></div><button class="dialog-close" type="button" data-close-ticket aria-label="Fechar">×</button></div>
+      <form id="ticket-form" class="ticket-form">
+        <div class="eng-form-grid">
+          <div class="field"><label for="ticket-area">Quarto ou área</label><input class="input" id="ticket-area" placeholder="304 ou elevador social" required></div>
+          <div class="field"><label for="ticket-priority">Prioridade</label><select class="select" id="ticket-priority"><option value="crítica">Crítica</option><option value="alta" selected>Alta</option><option value="média">Média</option><option value="baixa">Baixa</option></select></div>
+        </div>
+        <div class="field"><label for="ticket-title">Título</label><input class="input" id="ticket-title" placeholder="Ar-condicionado não gela" required></div>
+        <div class="field"><label for="ticket-description">Descrição</label><textarea class="textarea" id="ticket-description" placeholder="O que está acontecendo, desde quando e qual o impacto no quarto."></textarea></div>
+        <div class="eng-form-actions"><button class="btn" type="submit">Registrar chamado</button></div>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="product-dialog" aria-labelledby="product-dialog-title">
+    <form class="dialog-card eng-dialog" id="product-form">
+      <div class="dialog-head">
+        <div><p class="pms-top__eyebrow">Catálogo</p><h2 id="product-dialog-title">Produto</h2></div>
+        <button class="dialog-close" type="button" data-close-product aria-label="Fechar">×</button>
+      </div>
+      <input type="hidden" id="product-id">
+      <div class="eng-form-grid">
+        <div class="field"><label for="product-barcode">Código de barras / GTIN</label><input class="input" id="product-barcode" maxlength="32" placeholder="7891234500015"></div>
+        <div class="field"><label for="product-sku">SKU</label><input class="input" id="product-sku" maxlength="32" placeholder="CB-EL-001"></div>
+      </div>
+      <div class="field"><label for="product-name">Nome do produto</label><input class="input" id="product-name" maxlength="90" required></div>
+      <div class="eng-form-grid">
+        <div class="field"><label for="product-category">Categoria</label><input class="input" id="product-category" maxlength="40" placeholder="Elétrica"></div>
+        <div class="field"><label for="product-unit">Unidade</label><input class="input" id="product-unit" maxlength="12" placeholder="un, rolo, lata"></div>
+        <div class="field"><label for="product-price">Preço</label><input class="input" id="product-price" type="number" min="0" step="0.01" inputmode="decimal"></div>
+        <div class="field"><label for="product-stock">Estoque</label><input class="input" id="product-stock" type="number" min="0" step="1" inputmode="numeric"></div>
+        <div class="field"><label for="product-lead">Prazo</label><input class="input" id="product-lead" maxlength="20" placeholder="24h"></div>
+      </div>
+      <div class="field"><label for="product-description">Descrição</label><textarea class="textarea" id="product-description" rows="2" maxlength="180"></textarea></div>
+      <div class="eng-form-actions"><button class="btn" type="submit">Salvar produto</button><span class="small" id="product-feedback" role="status" aria-live="polite"></span></div>
+    </form>
+  </dialog>
+
+  <dialog id="scan-dialog" aria-labelledby="scan-dialog-title">
+    <div class="dialog-card eng-dialog">
+      <div class="dialog-head">
+        <div><p class="pms-top__eyebrow">Catálogo</p><h2 id="scan-dialog-title">Escanear produto</h2></div>
+        <button class="dialog-close" type="button" data-close-scan aria-label="Fechar">×</button>
+      </div>
+      <div class="scan-stage"><video id="scan-video" playsinline muted></video><p class="eng-hint" id="scan-status">Aponte a câmera para o código de barras ou digite o código.</p></div>
+      <div class="eng-form-grid">
+        <div class="field"><label for="scan-code">Código lido</label><input class="input" id="scan-code" maxlength="32" placeholder="7891234500015"></div>
+        <div class="field"><label>&nbsp;</label><button class="pms-btn" type="button" id="scan-start">Ativar câmera</button></div>
+      </div>
+      <div class="scan-result" id="scan-result"></div>
+      <div class="eng-form-actions">
+        <button class="pms-btn" type="button" id="scan-simulate">Simular leitura</button>
+        <button class="pms-btn pms-btn--primary" type="button" id="scan-use">Continuar</button>
+      </div>
+      <p class="eng-hint">Primeira leitura: o código preenche o cadastro. Nas próximas, o mesmo código abre o produto existente para atualizar preço e estoque, sem duplicar.</p>
+    </div>
+  </dialog>
+
+  <dialog id="eng-supplier-dialog" aria-labelledby="eng-supplier-title">
+    <form class="dialog-card eng-dialog" id="eng-supplier-form">
+      <div class="dialog-head">
+        <div><p class="pms-top__eyebrow">Manutenção</p><h2 id="eng-supplier-title">Novo fornecedor</h2></div>
+        <button class="dialog-close" type="button" data-close-eng-supplier aria-label="Fechar">×</button>
+      </div>
+      <div class="eng-form-grid">
+        <div class="field"><label for="eng-supplier-name">Nome</label><input class="input" id="eng-supplier-name" name="name" maxlength="60" required></div>
+        <div class="field"><label for="eng-supplier-category">Categoria</label><input class="input" id="eng-supplier-category" name="category" maxlength="60" placeholder="Ex.: Climatização"></div>
+            </div>
+      <div class="field"><label for="eng-supplier-address">Endereço</label><input class="input" id="eng-supplier-address" name="address" maxlength="80"></div>
+      <div class="eng-form-grid">
+        <div class="field"><label for="eng-supplier-phone">Telefone</label><input class="input" id="eng-supplier-phone" name="phone" maxlength="20"></div>
+        <div class="field"><label for="eng-supplier-whatsapp">WhatsApp</label><input class="input" id="eng-supplier-whatsapp" name="whatsapp" maxlength="20"></div>
+      </div>
+      <div class="field"><label for="eng-supplier-email">E-mail</label><input class="input" id="eng-supplier-email" name="email" type="email" maxlength="60"></div>
+      <div class="field"><label for="eng-supplier-delivery">Entrega</label><input class="input" id="eng-supplier-delivery" name="delivery" maxlength="80" placeholder="Cidades ou prazo"></div>
+      <div class="field"><label for="eng-supplier-note">Observação</label><input class="input" id="eng-supplier-note" name="note" maxlength="120"></div>
+      <div class="eng-form-actions"><button class="btn" type="submit">Salvar fornecedor</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="santuario">
+<head><meta name="publicado-para-ver" content="05/12/2026 14:53 (Brasília), GitHub Pages, commit ec6b13f">
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://raw.githubusercontent.com https://api.github.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chaves · Operação Consagrado</title>
+  <meta name="description" content="Controle de chaves manuais e digitais do Hotel Consagrado: QR, leitor UHF, quadro da recepção e trilha de auditoria.">
+  <meta name="theme-color" content="#14120f">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/cinzel-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/noir.css">
+  <link rel="stylesheet" href="assets/css/noir-motion.css">
+  <link rel="stylesheet" href="assets/css/noir-pms.css">
+  <link rel="stylesheet" href="assets/css/noir-keys.css">
+  <script src="assets/js/shell.js" defer></script>
+  <script src="assets/js/vendor/qrcode.js" defer></script>
+  <script src="assets/js/demo-store.js" defer></script>
+  <script src="assets/js/fullscreen.js" defer></script>
+  <script src="assets/js/motion.js" defer></script>
+  <script src="assets/js/keys.js" defer></script>
+</head>
+<body data-chrome="ops" data-role="recepcao" data-demo="true">
+  <div class="demo-bar-slot" aria-hidden="true"></div>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <main class="chaves-page" id="conteudo">
+    <div class="container">
+      <header class="chaves-head">
+        <div>
+          <p class="pms-top__eyebrow">Recepção · controle de chaves</p>
+          <h1>Chaves</h1>
+          <p class="chaves-sub">80 quartos (informado pelo proprietário; a ficha pública informa 20), chave manual com QR e chave digital. Nesta demonstração, o quadro simula a presença; o scanner confirma a devolução.</p>
+        </div>
+        <div class="chaves-actions">
+          <button class="pms-btn pms-btn--primary" type="button" id="issue-key">Emitir chave</button>
+          <button class="pms-btn" type="button" id="reader-toggle" aria-pressed="false">Ativar leitor</button>
+          <a class="pms-btn" href="pms.html?tenant=consagrado">Painel</a>
+        </div>
+      </header>
+
+      <div class="chaves-stats" id="chaves-stats"></div>
+
+      <div class="chaves-top">
+        <section class="chaves-panel chaves-scanner" aria-labelledby="scanner-title">
+          <div class="chaves-panel__head"><h2 id="scanner-title">Leitor</h2><span id="reader-status">Scanner USB HID · pronto</span></div>
+          <p class="chaves-hint">Aponte o scanner para o QR da chave ou da estadia. O campo recebe o código e dá Enter — sem instalar driver.</p>
+          <form class="scanner-form" id="scanner-form">
+            <label class="sr-only" for="key-scan">Código da chave ou da estadia</label>
+            <input id="key-scan" class="input" type="text" autocomplete="off" placeholder="CG-KEY-304-04 ou GUEST|CG-304|304">
+            <button class="pms-btn pms-btn--primary" type="submit">Registrar</button>
+          </form>
+          <div class="scanner-feedback" id="scanner-feedback" role="status" aria-live="polite"></div>
+          <div class="scanner-actions">
+            <button class="pms-btn" type="button" id="simulate-scan">Simular leitura</button>
+            <button class="pms-btn pms-btn--primary" type="button" id="camera-scan">Escanear plaquinha</button>
+            <span class="chaves-hint">Também aceita o QR do app do hóspede.</span>
+          </div>
+        </section>
+
+        <section class="chaves-panel chaves-sensor" aria-labelledby="sensor-title">
+          <div class="chaves-panel__head"><h2 id="sensor-title">Quadro e sensor</h2><span>UHF RFID · quadro multiplexado · simulado</span></div>
+          <div class="sensor-visual" aria-hidden="true">
+            <span class="sensor-visual__signal"></span>
+            <span class="sensor-visual__label">QUADRO 01</span>
+            <span class="sensor-visual__count" id="sensor-count">80 posições</span>
+          </div>
+          <p class="chaves-hint">Sensor e leitor simulados nesta demonstração. No piloto, cada etiqueta metálica leva um inlay UHF e o quadro confirma a presença sem uma nova leitura de QR.</p>
+          <div class="sensor-last" id="sensor-last">Último evento: chave 104 fora do quadro.</div>
+          <div class="sensor-actions">
+            <button class="pms-btn" type="button" id="simulate-removal">Simular retirada</button>
+            <button class="pms-btn" type="button" id="simulate-return">Simular devolução</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="chaves-panel chaves-board-panel" aria-labelledby="board-title">
+        <div class="chaves-panel__head">
+          <h2 id="board-title">Quadro da recepção</h2>
+          <span id="board-summary">80 chaves</span>
+        </div>
+        <div class="chaves-lookup">
+          <label class="sr-only" for="key-search">Buscar chave por quarto, hóspede ou código</label>
+          <input class="input" id="key-search" type="search" placeholder="Buscar quarto, hóspede ou código">
+          <label class="sr-only" for="key-floor">Filtrar por andar</label>
+          <select class="select" id="key-floor"><option value="all">Todos os andares</option></select>
+        </div>
+        <div class="chaves-filters" id="key-filters"></div>
+        <div class="key-board" id="key-board"></div>
+      </section>
+
+      <div class="chaves-bottom">
+        <section class="chaves-panel" aria-labelledby="detail-title">
+          <div class="chaves-panel__head"><h2 id="detail-title">Chave selecionada</h2><span id="detail-status">—</span></div>
+          <div id="key-detail" class="key-detail"><p class="chaves-hint">Selecione uma posição do quadro.</p></div>
+        </section>
+        <section class="chaves-panel" aria-labelledby="digital-title">
+          <div class="chaves-panel__head"><h2 id="digital-title">Chaves digitais</h2><span id="digital-count">0 ativas</span></div>
+          <div id="digital-list" class="digital-list"></div>
+        </section>
+      </div>
+
+      <section class="chaves-panel chaves-audit-panel" aria-labelledby="audit-title">
+        <div class="chaves-panel__head"><h2 id="audit-title">Trilha de chaves</h2><span id="audit-count">—</span></div>
+        <div id="keys-audit" class="keys-audit" tabindex="0" aria-label="Trilha de chaves"></div>
+      </section>
+
+      <section class="chaves-panel chaves-devices-panel" aria-labelledby="devices-title">
+        <div class="chaves-panel__head">
+          <h2 id="devices-title">Dispositivos</h2>
+          <div class="chaves-devices-toolbar"><span id="device-summary">-</span><button class="pms-btn pms-btn--primary" type="button" id="new-device">Novo dispositivo</button></div>
+        </div>
+        <p class="chaves-hint">Fechaduras, leitores, sensores e gateways do hotel. O cadastro é ilustrativo; nenhum dispositivo real é conectado.</p>
+        <div id="device-list" class="device-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="issue-dialog" aria-labelledby="issue-title">
+    <div class="dialog-card chaves-dialog">
+      <div class="dialog-head">
+        <div><p class="pms-top__eyebrow">Recepção</p><h2 id="issue-title">Emitir chave</h2></div>
+        <button class="dialog-close" type="button" data-close-issue aria-label="Fechar">×</button>
+      </div>
+      <form id="issue-form" class="chaves-form">
+        <div class="field"><label for="issue-room">Quarto</label><select class="select" id="issue-room"></select></div>
+        <div class="field"><label for="issue-type">Tipo</label><select class="select" id="issue-type"><option value="manual">Manual · etiqueta QR</option><option value="digital">Digital · app do hóspede</option></select></div>
+        <div class="field"><label for="issue-holder">Hóspede</label><input class="input" id="issue-holder" placeholder="Nome do hóspede"></div>
+        <div class="chaves-form__actions"><button class="btn" type="submit">Emitir e registrar</button></div>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="tag-dialog" aria-labelledby="tag-title">
+    <div class="dialog-card chaves-dialog">
+      <div class="dialog-head">
+        <div><p class="pms-top__eyebrow">Etiqueta física</p><h2 id="tag-title">Chave manual</h2></div>
+        <button class="dialog-close" type="button" data-close-tag aria-label="Fechar">×</button>
+      </div>
+      <div id="key-tag" class="key-tag"></div>
+      <div class="chaves-form__actions">
+        <button class="btn" type="button" id="print-tag">Imprimir etiqueta</button>
+        <button class="btn btn--ghost" type="button" data-close-tag>Fechar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="camera-dialog" aria-labelledby="camera-title">
+    <div class="dialog-card chaves-dialog camera-dialog">
+      <div class="dialog-head">
+        <div><p class="pms-top__eyebrow">Leitor por c�mera</p><h2 id="camera-title">Escanear plaquinha</h2></div>
+        <button class="dialog-close" type="button" data-close-camera aria-label="Fechar">�</button>
+      </div>
+      <div class="camera-stage">
+        <video id="camera-video" playsinline muted autoplay></video>
+        <div class="camera-stage__frame" aria-hidden="true"></div>
+      </div>
+      <p class="chaves-hint" id="camera-status">Aponte a c�mera para o QR da plaquinha. A leitura acontece no aparelho, sem enviar imagem.</p>
+      <div class="chaves-form__actions">
+        <button class="btn btn--ghost" type="button" data-close-camera>Fechar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="device-dialog" aria-labelledby="device-title">
+    <form method="dialog" class="dialog-card device-dialog" id="device-form">
+      <div class="dialog-head">
+        <div><p class="pms-top__eyebrow">Chaves</p><h2 id="device-title">Novo dispositivo</h2></div>
+        <button class="dialog-close" type="button" data-close-device aria-label="Fechar">×</button>
+      </div>
+      <div class="device-grid">
+        <label class="field"><span>Nome</span><input class="input" name="name" maxlength="60" required placeholder="Fechadura do 101"></label>
+        <label class="field"><span>Tipo</span><select class="select" name="type"><option>Fechadura digital</option><option>Leitor HID</option><option>Sensor UHF</option><option>Gateway</option></select></label>
+        <label class="field"><span>Quarto / área</span><input class="input" name="room" maxlength="30" placeholder="101 ou Recepção"></label>
+        <label class="field"><span>Número de série</span><input class="input" name="serial" maxlength="30" placeholder="LK-101"></label>
+        <label class="field"><span>Status</span><select class="select" name="status"><option value="online">Online</option><option value="offline">Offline</option><option value="manutencao">Manutenção</option></select></label>
+        <label class="field"><span>Observação</span><input class="input" name="note" maxlength="120" placeholder="Opcional"></label>
+      </div>
+      <div class="dialog-foot"><button class="pms-btn" type="button" data-close-device>Cancelar</button><button class="pms-btn pms-btn--primary" type="submit">Salvar dispositivo</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,522 @@
+{
+  "slug": "casa-mare",
+  "demo": true,
+  "status": "published",
+  "vertical": "hotel",
+  "theme": "praia",
+  "brand": {
+    "name": "Casa Maré",
+    "descriptor": "Hotel boutique · Paraty",
+    "tagline": "O mar começa no seu quarto.",
+    "logo": "Casa Maré",
+    "accent": "#D96B4F",
+    "accent2": "#0E3B43",
+    "whatsapp": "5524999990000",
+    "whatsappLabel": "(24) 99999-0000",
+    "email": "reservas@casamare.demo",
+    "phone": "(24) 3331-0000",
+    "instagram": "@casamare",
+    "address": "Praia do Jabaquara, 1200",
+    "city": "Paraty",
+    "state": "RJ",
+    "cep": "23970-000",
+    "lat": -23.219,
+    "lng": -44.727
+  },
+  "hero": {
+    "image": "assets/img/casa-mare-hero.jpg",
+    "kicker": "Paraty, RJ",
+    "title": "O mar começa no seu quarto.",
+    "subtitle": "18 suítes entre a Mata Atlântica e a baía do Jabaquara, a cinco minutos a pé do centro histórico.",
+    "cta": "Reservar agora"
+  },
+  "about": {
+    "title": "Uma casa de praia, não um hotel de passagem.",
+    "text": "A Casa Maré ocupa uma casa de pescador restaurada, com jardins de restinga e uma piscina de borda infinita voltada para a baía. São 18 suítes, um restaurante de praia e um spa de pequeno porte. O serviço é próximo, sem formalidade.",
+    "stats": [
+      {
+        "value": "18",
+        "label": "suítes"
+      },
+      {
+        "value": "5 min",
+        "label": "do centro histórico"
+      },
+      {
+        "value": "4,9",
+        "label": "avaliação dos hóspedes"
+      }
+    ],
+    "images": [
+      "assets/img/casa-mare-pool.jpg",
+      "assets/img/casa-mare-food.jpg"
+    ]
+  },
+  "rooms": [
+    {
+      "id": "suite-mare",
+      "name": "Suíte Maré",
+      "description": "Varanda com rede, vista para o jardim, cama king e café da manhã servido na varanda.",
+      "price": 890,
+      "capacity": 2,
+      "size": 32,
+      "bed": "Cama king",
+      "image": "assets/img/room-02.jpg",
+      "amenities": [
+        "Varanda com rede",
+        "Vista jardim",
+        "Ar-condicionado",
+        "Café da manhã"
+      ],
+      "available": 3
+    },
+    {
+      "id": "suite-jabaquara",
+      "name": "Suíte Jabaquara",
+      "description": "Sala independente, varanda ampla, vista parcial para o mar e banheira de imersão.",
+      "price": 1180,
+      "capacity": 3,
+      "size": 40,
+      "bed": "Cama king + sofá-cama",
+      "image": "assets/img/room-04.jpg",
+      "amenities": [
+        "Sala independente",
+        "Varanda",
+        "Banheira",
+        "Vista mar parcial"
+      ],
+      "available": 2
+    },
+    {
+      "id": "bangalo-piscina",
+      "name": "Bangalô Piscina",
+      "description": "Acesso direto à piscina, deck privativo e duas camas queen. Ideal para famílias.",
+      "price": 1490,
+      "capacity": 4,
+      "size": 46,
+      "bed": "2 camas queen",
+      "image": "assets/img/casa-mare-pool.jpg",
+      "amenities": [
+        "Deck privativo",
+        "Acesso à piscina",
+        "2 ambientes",
+        "Café da manhã"
+      ],
+      "available": 1
+    }
+  ],
+  "experiences": [
+    {
+      "title": "Café da manhã sem pressa",
+      "text": "Frutas da estação, pão de fermentação natural e café coado na hora, servidos na varanda até as 11h.",
+      "image": "assets/img/casa-mare-food.jpg",
+      "tag": "À mesa"
+    },
+    {
+      "title": "Spa de praia",
+      "text": "Massagens com óleos locais e um ritual de banho de mar no fim da tarde.",
+      "image": "assets/img/casa-mare-spa.jpg",
+      "tag": "Bem-estar"
+    },
+    {
+      "title": "Barco para praias secretas",
+      "text": "Saída pela baía com paradas em enseadas vazias e almoço a bordo.",
+      "image": "assets/img/beach.jpg",
+      "tag": "Mar"
+    }
+  ],
+  "dining": [
+    {
+      "title": "Restaurante Maré",
+      "text": "Peixes do dia, vegetais da horta e uma carta curta de vinhos naturais.",
+      "image": "assets/img/casa-mare-food.jpg",
+      "hours": "12h às 22h"
+    }
+  ],
+  "reviews": [
+    {
+      "name": "Camila R.",
+      "origin": "São Paulo",
+      "text": "O quarto abre para o jardim e o mar aparece no café da manhã. Voltamos.",
+      "rating": 5
+    },
+    {
+      "name": "Thomas M.",
+      "origin": "Lisboa",
+      "text": "Serviço discreto, praia vazia e um jantar que merece a viagem.",
+      "rating": 5
+    },
+    {
+      "name": "Juliana P.",
+      "origin": "Belo Horizonte",
+      "text": "A suíte é ainda mais bonita do que nas fotos.",
+      "rating": 5
+    }
+  ],
+  "policies": {
+    "checkin": "15h",
+    "checkout": "12h",
+    "cancel": "Cancelamento gratuito até 7 dias antes da chegada.",
+    "pets": "Pets de até 12 kg são bem-vindos mediante taxa.",
+    "children": "Crianças até 6 anos não pagam na mesma acomodação."
+  },
+  "seo": {
+    "title": "Casa Maré · Hotel boutique em Paraty",
+    "description": "18 suítes entre a Mata Atlântica e a baía do Jabaquara, em Paraty."
+  },
+  "pms": {
+    "occupancy": 78,
+    "adr": 1040,
+    "revpar": 811,
+    "arrivals": 6,
+    "departures": 4,
+    "inHouse": 14,
+    "rooms": [
+      {
+        "number": "101",
+        "type": "Suíte Maré",
+        "status": "ocupado",
+        "guest": "Marina Duarte",
+        "until": "15/12"
+      },
+      {
+        "number": "102",
+        "type": "Suíte Maré",
+        "status": "livre",
+        "guest": "",
+        "until": ""
+      },
+      {
+        "number": "103",
+        "type": "Suíte Jabaquara",
+        "status": "livre",
+        "guest": "",
+        "until": ""
+      },
+      {
+        "number": "104",
+        "type": "Suíte Jabaquara",
+        "status": "ocupado",
+        "guest": "Rafael Nunes",
+        "until": "14/12"
+      },
+      {
+        "number": "201",
+        "type": "Suíte Maré",
+        "status": "livre",
+        "guest": "",
+        "until": ""
+      },
+      {
+        "number": "202",
+        "type": "Suíte Jabaquara",
+        "status": "ocupado",
+        "guest": "Clara Mota",
+        "until": "13/12"
+      },
+      {
+        "number": "203",
+        "type": "Bangalô Piscina",
+        "status": "manutencao",
+        "guest": "",
+        "until": ""
+      },
+      {
+        "number": "204",
+        "type": "Suíte Jabaquara",
+        "status": "ocupado",
+        "guest": "Marina Duarte",
+        "until": "15/12"
+      },
+      {
+        "number": "205",
+        "type": "Suíte Maré",
+        "status": "livre",
+        "guest": "",
+        "until": ""
+      },
+      {
+        "number": "301",
+        "type": "Bangalô Piscina",
+        "status": "ocupado",
+        "guest": "Família Assis",
+        "until": "16/12"
+      },
+      {
+        "number": "302",
+        "type": "Suíte Maré",
+        "status": "limpeza",
+        "guest": "",
+        "until": ""
+      },
+      {
+        "number": "303",
+        "type": "Bangalô Piscina",
+        "status": "livre",
+        "guest": "",
+        "until": ""
+      }
+    ],
+    "arrivalsList": [
+      {
+        "name": "Helena Prado",
+        "room": "104",
+        "time": "14:30",
+        "pax": 2,
+        "channel": "Direto",
+        "balance": 0
+      },
+      {
+        "name": "Bruno Salles",
+        "room": "101",
+        "time": "15:00",
+        "pax": 1,
+        "channel": "Booking.com",
+        "balance": 0
+      },
+      {
+        "name": "Família Assis",
+        "room": "301",
+        "time": "15:30",
+        "pax": 4,
+        "channel": "Direto",
+        "balance": 1490
+      },
+      {
+        "name": "Carla Menezes",
+        "room": "302",
+        "time": "16:00",
+        "pax": 2,
+        "channel": "Expedia",
+        "balance": 0
+      },
+      {
+        "name": "Diego Farias",
+        "room": "204",
+        "time": "18:15",
+        "pax": 2,
+        "channel": "Airbnb",
+        "balance": 320
+      },
+      {
+        "name": "Sofia Klein",
+        "room": "202",
+        "time": "19:00",
+        "pax": 1,
+        "channel": "Direto",
+        "balance": 0
+      }
+    ],
+    "departuresList": [
+      {
+        "name": "Rafael Nunes",
+        "room": "104",
+        "time": "11:00",
+        "status": "Aguardando",
+        "balance": 0
+      },
+      {
+        "name": "Clara Mota",
+        "room": "202",
+        "time": "11:30",
+        "status": "Aguardando",
+        "balance": 180
+      },
+      {
+        "name": "Marina Duarte",
+        "room": "204",
+        "time": "12:00",
+        "status": "Aguardando",
+        "balance": 1240
+      },
+      {
+        "name": "Família Assis",
+        "room": "301",
+        "time": "12:00",
+        "status": "Aguardando",
+        "balance": 0
+      }
+    ],
+    "housekeeping": [
+      {
+        "room": "204",
+        "task": "Limpeza completa",
+        "status": "Atrasada",
+        "priority": "alta",
+        "assignee": "Ana"
+      },
+      {
+        "room": "302",
+        "task": "Troca de roupa",
+        "status": "Em andamento",
+        "priority": "média",
+        "assignee": "Bia"
+      },
+      {
+        "room": "103",
+        "task": "Inspeção",
+        "status": "Pendente",
+        "priority": "média",
+        "assignee": "Carla"
+      },
+      {
+        "room": "203",
+        "task": "Manutenção do ar",
+        "status": "Em andamento",
+        "priority": "alta",
+        "assignee": "Tiago"
+      },
+      {
+        "room": "101",
+        "task": "Amenities",
+        "status": "Concluída",
+        "priority": "baixa",
+        "assignee": "Ana"
+      }
+    ],
+    "channels": [
+      {
+        "name": "Direto",
+        "value": 42
+      },
+      {
+        "name": "Booking.com",
+        "value": 28
+      },
+      {
+        "name": "Expedia",
+        "value": 14
+      },
+      {
+        "name": "Airbnb",
+        "value": 9
+      },
+      {
+        "name": "Outros",
+        "value": 7
+      }
+    ],
+    "alerts": [
+      {
+        "type": "warning",
+        "title": "FNRH pendente",
+        "text": "Hóspede do quarto 204 ainda sem documento."
+      },
+      {
+        "type": "danger",
+        "title": "Limpeza atrasada",
+        "text": "Quarto 204 com chegada prevista para 14h30."
+      },
+      {
+        "type": "info",
+        "title": "Pix a conciliar",
+        "text": "R$ 1.240 recebidos, aguardando vínculo com a reserva."
+      }
+    ],
+    "rates": [
+      {
+        "date": "12/12",
+        "weekday": "Sex",
+        "rate": 890,
+        "occupancy": 72
+      },
+      {
+        "date": "13/12",
+        "weekday": "Sáb",
+        "rate": 1290,
+        "occupancy": 94
+      },
+      {
+        "date": "14/12",
+        "weekday": "Dom",
+        "rate": 990,
+        "occupancy": 81
+      },
+      {
+        "date": "15/12",
+        "weekday": "Seg",
+        "rate": 790,
+        "occupancy": 64
+      },
+      {
+        "date": "16/12",
+        "weekday": "Ter",
+        "rate": 760,
+        "occupancy": 58
+      },
+      {
+        "date": "17/12",
+        "weekday": "Qua",
+        "rate": 780,
+        "occupancy": 61
+      },
+      {
+        "date": "18/12",
+        "weekday": "Qui",
+        "rate": 820,
+        "occupancy": 69
+      }
+    ],
+    "fnrh": {
+      "sent": 12,
+      "pending": 1
+    }
+  },
+  "guest": {
+    "name": "Marina Duarte",
+    "firstName": "Marina",
+    "room": "204",
+    "roomType": "Suíte Jabaquara",
+    "checkin": "12 dez",
+    "checkout": "15 dez",
+    "nights": 3,
+    "balance": 1240,
+    "deposit": 380,
+    "keyCode": "2048",
+    "requests": [
+      {
+        "label": "Toalhas extras",
+        "status": "Em rota"
+      }
+    ],
+    "folio": [
+      {
+        "label": "Diária · 12/12",
+        "value": 1180
+      },
+      {
+        "label": "Restaurante · 12/12",
+        "value": 180
+      },
+      {
+        "label": "Spa · 13/12",
+        "value": 260
+      }
+    ],
+    "upsells": [
+      {
+        "title": "Late check-out",
+        "text": "Saída às 16h no domingo.",
+        "price": 180
+      },
+      {
+        "title": "Café na varanda",
+        "text": "Serviço no quarto às 9h.",
+        "price": 90
+      },
+      {
+        "title": "Transfer para o centro",
+        "text": "Carro privativo às 19h.",
+        "price": 220
+      }
+    ]
+  },
+  "ai": {
+    "greeting": "Olá, Marina. Sou a Maré, concierge digital da Casa Maré. Posso consultar sua estadia, pedir governança ou sugerir experiências. O que você precisa?",
+    "suggestions": [
+      "Quais experiências vocês têm para amanhã?",
+      "Preciso de toalhas extras no quarto 204.",
+      "Qual é o horário do café da manhã?"
+    ]
+  }
+}

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta name="publicado-para-ver" content="05/12/2026 14:53 (Brasília), GitHub Pages, commit ec6b13f">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Benchmark | Hóspede</title>
+  <meta name="description" content="Matriz de PMS, distribuição, revenue management, experiência do hóspede e operação para o mercado hoteleiro brasileiro.">
+  <meta name="theme-color" content="#0f141b">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/motion.css">
+  <link rel="stylesheet" href="assets/backofhouse.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+<!--
+THESIS: Um dossiê de operação hoteleira que se lê como o board da madrugada, não como um site institucional de imobiliária.
+OWN-WORLD: Ardósia #0f141b, papel #f1eadf, âmbar #f0a33a, Barlow Condensed + Archivo; trilho de seções, folio de run sheet, etiquetas de estado e vendor board.
+STORY: O leitor entende que o produto é um PMS local-first com API internacional, vê a evidência e sabe quais decisões faltam.
+FIRST VIEWPORT: Faixa escura com manchete condensada, leitura de escopo em quatro colunas e folio de status em papel; o trilho de seções ancora a navegação.
+FORM: Back of House, sala de operações; seed dbb5c306.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
+-->
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <div class="topline" role="region" aria-label="Status da pesquisa">
+    <div class="container topline__inner">
+      <span>Pesquisa aberta, Fase 0, atualizado <span data-site="updated">28 nov 2026</span></span>
+      <span><a href="metodo.html">Como ler as evidências</a></span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="Hóspede, início">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.4"></circle><path d="M10.6 10.6 20 20"></path><path d="m17 17 2-2"></path><path d="m14.4 14.4 2-2"></path></svg>
+        </span>
+        <span class="brand__text"><span class="brand__name" data-site="brand">Hóspede</span><span class="brand__sub" data-site="descriptor">Ecossistema hoteleiro</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu"><span></span></button>
+      <nav class="nav" id="site-nav" aria-label="Principal">
+        <a href="radar.html" data-nav="radar">Radar 30 dias</a>
+        <a href="benchmark.html" data-nav="benchmark">Benchmark</a>
+        <a href="brasil.html" data-nav="brasil">Brasil</a>
+        <a href="arquitetura.html" data-nav="arquitetura">Arquitetura</a>
+        <a href="escopo.html" data-nav="escopo">Escopo</a>
+        <a href="metodo.html" data-nav="metodo">Método</a>
+        <a href="fontes.html" data-nav="fontes">Fontes</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="section section--tight" data-rail-label="Benchmark">
+      <div class="container">
+        <div class="section-head section-head--page">
+          <div>
+            <span class="index">BENCHMARK, 28/11/2026</span>
+            <h1>O que já existe, o que é commodity e o que ainda é lacuna.</h1>
+          </div>
+          <p class="lede">Não é ranking e não é auditoria contratual. É uma matriz de decisão: capacidades confirmadas, limites, API, preço visível e o que ainda não foi possível verificar.</p>
+        </div>
+
+        <div class="grid grid--3 mb-5">
+          <div class="card"><span class="card__index">CAMADA 1</span><h2>PMS e gestão</h2><p>O núcleo está commoditizado. O lock-in brasileiro vem do pacote ao redor: fiscal, PDV, TEF/Pix e adquirência.</p><div class="card__foot"><span>9 comparados</span><span class="small">Cloudbeds, Mews, Opera…</span></div></div>
+          <div class="card"><span class="card__index">CAMADA 2</span><h2>Distribuição e RMS</h2><p>A homologação é comercial antes de ser técnica. O Booking pausou novos provedores; o Google homologa feed. O tubo certificado virou ativo.</p><div class="card__foot"><span>14 comparados</span><span class="small">Booking, SiteMinder, IDeaS…</span></div></div>
+          <div class="card"><span class="card__index">CAMADA 3</span><h2>Hóspede e operação</h2><p>A camada de experiência e a operação de bastidor são categorias separadas. Quem integra as duas sem perder o dado do PMS ganha.</p><div class="card__foot"><span>20 comparados</span><span class="small">Guest AI, governança, POS, acesso</span></div></div>
+        </div>
+
+        <div class="cluster mb-3">
+          <label class="small" for="benchmark-search">Buscar fornecedor, capacidade ou API</label>
+          <input id="benchmark-search" class="search-input" data-benchmark-search type="search" placeholder="Ex.: webhook, fiscal, Booking">
+          <span class="small" data-benchmark-count aria-live="polite">43 de 43 fornecedores</span>
+        </div>
+        <div class="filter-bar" data-benchmark-filters aria-label="Filtrar benchmark por categoria"></div>
+
+        <div class="table-wrap" data-reveal>
+          <table class="matrix">
+            <caption>Matriz competitiva, leitura de fontes públicas, 28/11/2026</caption>
+            <thead>
+              <tr>
+                <th scope="col">Fornecedor</th>
+                <th scope="col">Origem / Brasil</th>
+                <th scope="col">Capacidades confirmadas</th>
+                <th scope="col">Limitações</th>
+                <th scope="col">API / autenticação</th>
+                <th scope="col">Preço</th>
+                <th scope="col">Evidência</th>
+                <th scope="col">Lacuna</th>
+              </tr>
+            </thead>
+            <tbody data-benchmark></tbody>
+          </table>
+        </div>
+        <noscript><p class="callout mt-4">Ative o JavaScript para filtrar a matriz. O registro de fontes continua acessível em <a href="fontes.html">Fontes</a>.</p></noscript>
+
+        <p class="small mt-4">A matriz será ampliada com as frentes de experiência do hóspede, governança, manutenção, POS e acesso físico. Preços “sob cotação” significam que o fornecedor não publica valor; não são estimativas nossas.</p>
+      </div>
+    </section>
+
+    <section class="section section--paper" data-rail-label="Limites">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="index">LEITURA</span><h2>O que a matriz não responde.</h2></div>
+          <p class="lede">Um benchmark de fontes públicas mostra posicionamento, não qualidade de operação. Estas perguntas só se respondem com demo, contrato ou teste.</p>
+        </div>
+        <div class="grid grid--2">
+          <div class="callout" data-reveal><strong>Preço real e custo de troca</strong>Nenhum dos PMS comparados publica preço; só a Apaleo. O custo de migração, treinamento e perda de histórico não aparece em nenhuma página.</div>
+          <div class="callout" data-reveal><strong>Limites de API e SLA</strong>Nenhum dos dez PMS publica limites de requisição, SLA ou custo de certificação. Para quem vai construir em cima, isso é uma lacuna de contrato.</div>
+          <div class="callout" data-reveal><strong>Profundidade fiscal brasileira</strong>O material público não permite afirmar que um PMS global emite NFS-e, apura ISS ou atende à Reforma Tributária de ponta a ponta. Exige teste.</div>
+          <div class="callout" data-reveal><strong>Qualidade da IA</strong>Anúncio de MCP não é IA útil. A pergunta é taxa de acerto, latência, custo por chamada, fallback e comportamento quando o dado está errado.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.4"></circle><path d="M10.6 10.6 20 20"></path><path d="m17 17 2-2"></path><path d="m14.4 14.4 2-2"></path></svg></span><span class="brand__text"><span class="brand__name" data-site="brand">Hóspede</span><span class="brand__sub">Ecossistema hoteleiro</span></span></a>
+          <p class="small mt-3">Pesquisa e definição de produto. Nome de trabalho; a marca definitiva é uma decisão em aberto.</p>
+        </div>
+        <div><h3>Dossiê</h3><ul><li><a href="radar.html">Radar 30 dias</a></li><li><a href="benchmark.html">Benchmark</a></li><li><a href="brasil.html">Brasil</a></li><li><a href="arquitetura.html">Arquitetura</a></li></ul></div>
+        <div><h3>Operação</h3><ul><li><a href="escopo.html">Escopo e gates</a></li><li><a href="metodo.html">Método e evidências</a></li><li><a href="fontes.html">Registro de fontes</a></li><li><a href="https://github.com/killermk/hospede" target="_blank" rel="noopener">Repositório do site ↗</a></li></ul></div>
+      </div>
+      <div class="site-footer__bottom"><span>© <span data-year>2026</span> Hóspede, pesquisa interna</span><span>Link permanente: <a href="https://killermk.github.io/hospede/">killermk.github.io/hospede</a></span></div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta name="publicado-para-ver" content="05/12/2026 14:53 (Brasília), GitHub Pages, commit ec6b13f">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Método e evidências | Hóspede</title>
+  <meta name="description" content="Como a pesquisa foi conduzida: engenharia reversa autorizada, estados de evidência, janela de 30 dias e limites.">
+  <meta name="theme-color" content="#0f141b">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/motion.css">
+  <link rel="stylesheet" href="assets/backofhouse.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+<!--
+THESIS: Um dossiê de operação hoteleira que se lê como o board da madrugada, não como um site institucional de imobiliária.
+OWN-WORLD: Ardósia #0f141b, papel #f1eadf, âmbar #f0a33a, Barlow Condensed + Archivo; trilho de seções, folio de run sheet, etiquetas de estado e vendor board.
+STORY: O leitor entende que o produto é um PMS local-first com API internacional, vê a evidência e sabe quais decisões faltam.
+FIRST VIEWPORT: Faixa escura com manchete condensada, leitura de escopo em quatro colunas e folio de status em papel; o trilho de seções ancora a navegação.
+FORM: Back of House, sala de operações; seed dbb5c306.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
+-->
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <div class="topline" role="region" aria-label="Status da pesquisa">
+    <div class="container topline__inner">
+      <span>Pesquisa aberta, Fase 0, atualizado <span data-site="updated">28 nov 2026</span></span>
+      <span><a href="fontes.html">Registro de fontes</a></span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="Hóspede, início">
+        <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.4"></circle><path d="M10.6 10.6 20 20"></path><path d="m17 17 2-2"></path><path d="m14.4 14.4 2-2"></path></svg></span>
+        <span class="brand__text"><span class="brand__name" data-site="brand">Hóspede</span><span class="brand__sub" data-site="descriptor">Ecossistema hoteleiro</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu"><span></span></button>
+      <nav class="nav" id="site-nav" aria-label="Principal">
+        <a href="radar.html" data-nav="radar">Radar 30 dias</a>
+        <a href="benchmark.html" data-nav="benchmark">Benchmark</a>
+        <a href="brasil.html" data-nav="brasil">Brasil</a>
+        <a href="arquitetura.html" data-nav="arquitetura">Arquitetura</a>
+        <a href="escopo.html" data-nav="escopo">Escopo</a>
+        <a href="metodo.html" data-nav="metodo">Método</a>
+        <a href="fontes.html" data-nav="fontes">Fontes</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="section section--tight" data-rail-label="Método">
+      <div class="container">
+        <div class="section-head section-head--page">
+          <div>
+            <span class="index">MÉTODO, REA</span>
+            <h1>Pesquisar antes de codar. Provar antes de prometer.</h1>
+          </div>
+          <p class="lede">O método é engenharia reversa autorizada, não cópia. Estudamos comportamento, fluxo, contrato e lacuna para projetar uma implementação original. O que não tem fonte fica marcado como pendente.</p>
+        </div>
+
+        <div class="grid grid--2">
+          <div class="body">
+            <h2 style="font-size: clamp(1.8rem, 3vw, 2.6rem);">O protocolo</h2>
+            <ol class="mt-4">
+              <li>Identificar o produto e o problema que ele resolve.</li>
+              <li>Localizar fontes oficiais, documentação técnica, demonstrações e avaliações independentes.</li>
+              <li>Registrar fluxos observáveis, estados, regras, exceções e comportamentos relevantes.</li>
+              <li>Mapear telas, navegação, componentes, permissões e feedbacks.</li>
+              <li>Investigar APIs, autenticação, webhooks, formatos, limites e condições de acesso.</li>
+              <li>Identificar forças, limitações, lacunas e oportunidades.</li>
+              <li>Comparar com referências independentes.</li>
+              <li>Traduzir em requisitos próprios, critérios verificáveis e decisões documentadas.</li>
+              <li>Projetar uma implementação original que resolva os problemas identificados.</li>
+              <li>Testar contra critérios objetivos e registrar evidências.</li>
+            </ol>
+          </div>
+          <div>
+            <div class="callout callout--copper"><strong>Limites da engenharia reversa</strong>Não contornamos autenticação, controles de acesso ou proteções técnicas. Não extraímos dados pessoais sem autorização. Não copiamos código, credenciais, ativos ou conteúdo protegido. O objetivo é compreender comportamento e projetar uma implementação original.</div>
+            <div class="callout mt-3"><strong>Auditoria antes de editar</strong>Antes de mexer em qualquer projeto existente: examinar a estrutura real, a stack, as dependências, os scripts, a documentação, o estado do repositório e as alterações pendentes. Preservar o que não foi autorizado a mudar.</div>
+            <div class="callout mt-3"><strong>Pesquisa em duas camadas</strong>Horizonte A: janela de 30 dias (29/10 a 28/11/2026). Horizonte B: benchmark histórico, independente da data de publicação. Os dois não se misturam.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--paper">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="index">EVIDÊNCIA</span><h2>Seis estados, nenhuma promessa disfarçada.</h2></div>
+          <p class="lede">O estado aparece em cada afirmação relevante. A diferença entre “o fornecedor diz” e “nós testamos” precisa ser visível para quem decide.</p>
+        </div>
+        <div class="states">
+          <div class="state"><h3><span class="chip chip--confirmed">Confirmado</span></h3><p>Sustentado por documentação ou evidência direta verificável.</p></div>
+          <div class="state"><h3><span class="chip chip--validated">Validado</span></h3><p>Confirmado por teste, reprodução, inspeção técnica ou demonstração documentada.</p></div>
+          <div class="state"><h3><span class="chip chip--proposed">Proposta</span></h3><p>Solução sugerida, ainda não aprovada.</p></div>
+          <div class="state"><h3><span class="chip chip--hypothesis">Hipótese</span></h3><p>Interpretação que exige investigação ou teste.</p></div>
+          <div class="state"><h3><span class="chip chip--pending">Pendente</span></h3><p>Depende de informação, acesso ou decisão ainda não obtida.</p></div>
+          <div class="state"><h3><span class="chip chip--blocked">Bloqueado</span></h3><p>Impedimento técnico, jurídico, contratual ou de acesso comprovado.</p></div>
+        </div>
+
+        <div class="grid grid--2 mt-6">
+          <div class="body">
+            <h3>O que não confundimos</h3>
+            <ul class="mt-3">
+              <li>Alegação comercial com validação independente.</li>
+              <li>Existência de API com acesso irrestrito à API.</li>
+              <li>Disponibilidade em piloto com lançamento geral.</li>
+              <li>Compatibilidade anunciada com integração testada.</li>
+              <li>Opinião de usuário com fato universal.</li>
+              <li>Hipótese de produto com decisão aprovada.</li>
+            </ul>
+          </div>
+          <div class="body">
+            <h3>O que esta rodada não fez</h3>
+            <ul class="mt-3">
+              <li>Não testou nenhum PMS, channel manager ou gateway.</li>
+              <li>Não acessou demo paga, sandbox restrito ou contrato.</li>
+              <li>Não validou preço, SLA, limite de API ou certificação.</li>
+              <li>Não ouviu hoteleiros, recepcionistas ou revenue managers.</li>
+              <li>Não substitui parecer jurídico, contábil ou de segurança.</li>
+              <li>Não fechou escopo, arquitetura ou marca.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="index">JANELA</span><h2>Como os 30 dias foram lidos.</h2></div>
+          <p class="lede">A janela é uma varredura de sinais, não uma prova de tendência. Um anúncio isolado não vira estratégia; três fornecedores independentes com o mesmo movimento merecem atenção.</p>
+        </div>
+        <div class="steps">
+          <div class="step"><h3>Cobertura</h3><p>Imprensa setorial, blogs oficiais, documentação de produto, portais de desenvolvedor e páginas de preço. TikTok e YouTube bloquearam leitura direta; a varredura dessas redes ficou parcial.</p></div>
+          <div class="step"><h3>Classificação</h3><p>Cada item foi marcado como anúncio, piloto, disponibilidade, parceria, go-live, debate ou restrição. A data de publicação e a data de consulta ficam separadas.</p></div>
+          <div class="step"><h3>Triagem</h3><p>O que muda uma decisão de produto entra no radar. O que é apenas movimento de marketing fica no registro, sem virar conclusão.</p></div>
+          <div class="step"><h3>Limite</h3><p>Não houve teste de produto, entrevista com cliente ou acesso a dado proprietário. A pesquisa é uma base de decisão, não um parecer de mercado.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--green" data-rail-label="Próximo passo">
+      <div class="container container--narrow">
+        <h2>A pesquisa só termina quando uma decisão muda.</h2>
+        <p class="lede mt-3" style="color: #e9e2d5;">O próximo ciclo precisa de um hotel-piloto, de uma escolha de recorte e de uma conversa com pelo menos dois fornecedores de distribuição. Sem isso, o dossiê continua bonito e inconclusivo.</p>
+        <p class="mt-4"><a class="btn" href="escopo.html" style="background: #f1eadf; color: #0f141b; border-color: #f1eadf;">Ver escopo e gates</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.4"></circle><path d="M10.6 10.6 20 20"></path><path d="m17 17 2-2"></path><path d="m14.4 14.4 2-2"></path></svg></span><span class="brand__text"><span class="brand__name" data-site="brand">Hóspede</span><span class="brand__sub">Ecossistema hoteleiro</span></span></a>
+          <p class="small mt-3">Pesquisa e definição de produto. Nome de trabalho; a marca definitiva é uma decisão em aberto.</p>
+        </div>
+        <div><h3>Dossiê</h3><ul><li><a href="radar.html">Radar 30 dias</a></li><li><a href="benchmark.html">Benchmark</a></li><li><a href="brasil.html">Brasil</a></li><li><a href="arquitetura.html">Arquitetura</a></li></ul></div>
+        <div><h3>Operação</h3><ul><li><a href="escopo.html">Escopo e gates</a></li><li><a href="metodo.html">Método e evidências</a></li><li><a href="fontes.html">Registro de fontes</a></li><li><a href="https://github.com/killermk/hospede" target="_blank" rel="noopener">Repositório do site ↗</a></li></ul></div>
+      </div>
+      <div class="site-footer__bottom"><span>© <span data-year>2026</span> Hóspede, pesquisa interna</span><span>Link permanente: <a href="https://killermk.github.io/hospede/">killermk.github.io/hospede</a></span></div>
+    </div>
+  </footer>
+</body>
+</html>

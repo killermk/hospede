@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta name="publicado-para-ver" content="05/12/2026 14:53 (Brasília), GitHub Pages, commit ec6b13f">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hóspede: ecossistema hoteleiro | Fase 0</title>
+  <meta name="description" content="Dossiê de pesquisa e definição de um ecossistema hoteleiro completo: PMS próprio, reservas, operação, jornada do hóspede e IA governada. Brasil primeiro.">
+  <meta name="theme-color" content="#0f141b">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="Hóspede: ecossistema hoteleiro">
+  <meta property="og:description" content="Pesquisa e definição de produto. Fase 0, 28 de novembro de 2026.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/motion.css">
+  <link rel="stylesheet" href="assets/backofhouse.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+<!--
+THESIS: Um dossiê de operação hoteleira que se lê como o board da madrugada, não como um site institucional de imobiliária.
+OWN-WORLD: Ardósia #0f141b, papel #f1eadf, âmbar #f0a33a, Barlow Condensed + Archivo; trilho de seções, folio de run sheet, etiquetas de estado e vendor board.
+STORY: O leitor entende que o produto é um PMS local-first com API internacional, vê a evidência e sabe quais decisões faltam.
+FIRST VIEWPORT: Faixa escura com manchete condensada, leitura de escopo em quatro colunas e folio de status em papel; o trilho de seções ancora a navegação.
+FORM: Back of House, sala de operações; seed dbb5c306.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
+-->
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <div class="topline" role="region" aria-label="Status da pesquisa">
+    <div class="container topline__inner">
+      <span>Pesquisa aberta, Fase 0, atualizado <span data-site="updated">28 nov 2026</span></span>
+      <span><a href="metodo.html">Como ler as evidências</a></span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="Hóspede, início">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="8" cy="8" r="3.4"></circle>
+            <path d="M10.6 10.6 20 20"></path>
+            <path d="m17 17 2-2"></path>
+            <path d="m14.4 14.4 2-2"></path>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name" data-site="brand">Hóspede</span>
+          <span class="brand__sub" data-site="descriptor">Ecossistema hoteleiro</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu">
+        <span></span>
+      </button>
+
+      <nav class="nav" id="site-nav" aria-label="Principal">
+        <a href="radar.html" data-nav="radar">Radar 30 dias</a>
+        <a href="benchmark.html" data-nav="benchmark">Benchmark</a>
+        <a href="brasil.html" data-nav="brasil">Brasil</a>
+        <a href="arquitetura.html" data-nav="arquitetura">Arquitetura</a>
+        <a href="escopo.html" data-nav="escopo">Escopo</a>
+        <a href="metodo.html" data-nav="metodo">Método</a>
+        <a href="fontes.html" data-nav="fontes">Fontes</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero">
+      <div class="container">
+        <svg class="hero__plan" viewBox="0 0 800 620" fill="none" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="1">
+            <rect x="60" y="60" width="680" height="500"></rect>
+            <path d="M60 310h680"></path>
+            <path d="M260 60v250M460 60v250M660 60v250"></path>
+            <path d="M160 310v250M360 310v250M560 310v250"></path>
+            <path d="M100 90h120v190H100zM300 90h120v190H300zM500 90h120v190H500z"></path>
+            <path d="M100 350h120v160H100zM300 350h120v160H300zM500 350h120v160H500z"></path>
+            <path d="M700 350h40v160h-40z"></path>
+            <circle cx="160" cy="310" r="4"></circle>
+            <circle cx="360" cy="310" r="4"></circle>
+            <circle cx="560" cy="310" r="4"></circle>
+            <path d="M60 590h680"></path>
+          </g>
+          <g fill="currentColor" font-family="DM Sans, sans-serif" font-size="11" letter-spacing="1">
+            <text x="112" y="130">101</text>
+            <text x="312" y="130">102</text>
+            <text x="512" y="130">103</text>
+            <text x="112" y="390">201</text>
+            <text x="312" y="390">202</text>
+            <text x="512" y="390">203</text>
+            <text x="706" y="390">205</text>
+            <text x="64" y="40">PLANTA BAIXA, 2º PAVIMENTO</text>
+            <text x="64" y="54">ESCALA 1:100, DOCUMENTO CONCEITUAL</text>
+          </g>
+          <g stroke="currentColor" stroke-width="0.6" stroke-dasharray="2 4">
+            <path d="M60 28h680"></path>
+            <path d="M60 28v10M740 28v10"></path>
+          </g>
+        </svg>
+
+        <div class="hero__inner">
+          <div>
+            <h1>O hóspede chega antes do <em>check-in</em>. O sistema precisa chegar junto.</h1>
+            <p class="lede">Pesquisa e arquitetura de um ecossistema hoteleiro completo: site, reservas, PMS, operação, jornada e IA governada para o mercado brasileiro, sem tratar o hotel como um conjunto de telas.</p>
+
+            <div class="hero__meta" aria-label="Escopo da pesquisa">
+              <p><span>Janela</span>29 out a 28 nov 2026</p>
+              <p><span>Benchmark</span><b data-count="vendors">43</b> fornecedores</p>
+              <p><span>Fontes</span><b data-count="sources">56</b> registros</p>
+              <p><span>Decisões abertas</span><b data-count="decisions">10</b></p>
+            </div>
+            <p class="mt-4"><a class="btn" href="demo/index.html">Abrir a demonstração</a></p>
+          </div>
+
+          <aside class="folio" aria-label="Cartão de status da pesquisa">
+            <div class="folio__head">
+              <span>FOLIO 01</span>
+              <span>Status</span>
+            </div>
+            <dl>
+              <div><dt>Fase</dt><dd>Pesquisa</dd></div>
+              <div><dt>Janela</dt><dd data-site="window">29 out a 28 nov 2026</dd></div>
+              <div><dt>Mercado</dt><dd>Brasil</dd></div>
+              <div><dt>Produto</dt><dd>PMS + ecossistema</dd></div>
+              <div><dt>Marca</dt><dd>Provisória</dd></div>
+            </dl>
+            <p class="folio__note">Nenhuma tela de produto é funcional. O código começa depois do diagnóstico, do benchmark e do recorte aprovado.</p>
+            <span class="folio__stamp">Pesquisa em andamento</span>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="index">01 / TESE</span>
+            <h2>A conta do hotel não fecha em um único software.</h2>
+          </div>
+          <p class="lede">O hóspede compra uma experiência. O hotel opera uma cadeia de decisões (inventário, preço, chegada, consumo, saída) que hoje vive em sistemas que não conversam. O produto precisa fechar essa cadeia, não apenas abrir mais uma aba.</p>
+        </div>
+
+        <div class="grid grid--3 ledger-grid">
+          <article class="card" data-reveal>
+            <span class="card__index">01 / DEMANDA</span>
+            <h3>Descobrir, comparar e reservar</h3>
+            <p>Site, motor próprio, disponibilidade em tempo real, tarifas e restrições. O canal direto precisa ser tão confiável quanto a OTA, e soberano sobre o dado.</p>
+            <div class="card__foot"><span>Distribuição</span><span>Radar</span></div>
+          </article>
+          <article class="card" data-reveal>
+            <span class="card__index">02 / OPERAÇÃO</span>
+            <h3>Receber, hospedar e cobrar</h3>
+            <p>PMS com inventário, reservas, folios, pagamentos, governança e auditoria noturna. É o sistema de registro; sem ele, o resto é vitrine.</p>
+            <div class="card__foot"><span>PMS próprio</span><span>Escopo</span></div>
+          </article>
+          <article class="card" data-reveal>
+            <span class="card__index">03 / INTELIGÊNCIA</span>
+            <h3>Entender, decidir e provar</h3>
+            <p>Revenue, relacionamento, reputação e IA com permissão, confirmação e trilha. Inteligência sem auditoria é só um chat com acesso ao hotel.</p>
+            <div class="card__foot"><span>IA governada</span><span>Arquitetura</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--paper">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="index">02 / JANELA</span>
+            <h2>O que os últimos 30 dias mudaram.</h2>
+          </div>
+          <p class="lede">A janela de 29 de outubro a 28 de novembro de 2026 tem um sinal dominante: o PMS virou ponto de conexão para agentes de IA. A corrida agora é por permissão e confiança, não por chatbot.</p>
+        </div>
+
+        <div class="grid grid--3 ledger-grid">
+          <article class="card" data-reveal>
+            <span class="chip chip--confirmed">Confirmado</span>
+            <h3>MCP deixou de ser experimento</h3>
+            <p>Guest Logic, Hostbase, LuxHotel, Nowistay, Frontdesko e HotelGEX anunciaram conectores em novembro. Os melhores já separam leitura de escrita, exigem confirmação e registram cada chamada.</p>
+            <div class="card__foot"><span>Radar, 23 nov</span><a href="radar.html">Ver evidências</a></div>
+          </article>
+          <article class="card" data-reveal>
+            <span class="chip chip--blocked">Restrição</span>
+            <h3>A porta do Booking está fechada</h3>
+            <p>O portal de conectividade do Booking.com declara, em 28/11/2026, que novas integrações de provedores estão pausadas. Um PMS novo não vira parceiro direto hoje; entra por quem já é.</p>
+            <div class="card__foot"><span>Benchmark, distribuição</span><a href="benchmark.html">Ver matriz</a></div>
+          </article>
+          <article class="card" data-reveal>
+            <span class="chip chip--hypothesis">Hipótese</span>
+            <h3>A lacuna é local, não global</h3>
+            <p>FNRH, Pix, NFS-e, WhatsApp, multipropriedade e uma base instalada pouco conectada. O produto que resolve isso com API de padrão internacional tem uma janela que o clone de Cloudbeds não tem.</p>
+            <div class="card__foot"><span>Brasil, operação</span><a href="brasil.html">Ver frente</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="index">03 / MERCADO</span>
+            <h2>Três camadas, três contratos.</h2>
+          </div>
+          <p class="lede">PMS, distribuição e experiência do hóspede não são o mesmo problema. Tratá-los como um único “sistema de hotel” é o erro de escopo mais caro da categoria.</p>
+        </div>
+
+        <div class="diagram" data-reveal>
+          <svg viewBox="0 0 920 330" role="img" aria-labelledby="diagram-title diagram-desc">
+            <title id="diagram-title">Camadas do ecossistema hoteleiro</title>
+            <desc id="diagram-desc">Da descoberta à operação: canais e IA, distribuição, PMS e operação, dados e inteligência.</desc>
+            <rect class="box" x="10" y="20" width="900" height="56" rx="2"></rect>
+            <rect class="box" x="10" y="92" width="900" height="56" rx="2"></rect>
+            <rect class="box box--green" x="10" y="164" width="900" height="56" rx="2"></rect>
+            <rect class="box" x="10" y="236" width="900" height="56" rx="2"></rect>
+
+            <text class="label" x="28" y="44" fill="#11161d">DESCOBERTA</text>
+            <text class="sub" x="28" y="62" fill="#5d605e">Google, OTAs, metabusca, agentes de IA, site do hotel</text>
+
+            <text class="label" x="28" y="116" fill="#11161d">DISTRIBUIÇÃO</text>
+            <text class="sub" x="28" y="134" fill="#5d605e">CRS, channel manager, motor de reservas, tarifas e restrições</text>
+
+            <text class="label" x="28" y="188" fill="#f1eadf">PMS E OPERAÇÃO</text>
+            <text class="sub" x="28" y="206" fill="#e9e2d5">Inventário, reservas, recepção, folios, pagamentos, governança</text>
+
+            <text class="label" x="28" y="260" fill="#11161d">DADOS E INTELIGÊNCIA</text>
+            <text class="sub" x="28" y="278" fill="#5d605e">Revenue, CRM, reputação, BI, IA com permissão e auditoria</text>
+
+            <g class="line">
+              <path d="M760 76v16"></path>
+              <path d="M760 148v16"></path>
+              <path d="M760 220v16"></path>
+              <path d="m754 86 6 6 6-6"></path>
+              <path d="m754 158 6 6 6-6"></path>
+              <path d="m754 230 6 6 6-6"></path>
+            </g>
+            <text class="sub" x="778" y="70" fill="#7a5313">evento</text>
+            <text class="sub" x="778" y="142" fill="#7a5313">reserva</text>
+            <text class="sub" x="778" y="214" fill="#7a5313">consumo</text>
+            <text class="sub" x="778" y="286" fill="#7a5313">decisão</text>
+          </svg>
+        </div>
+
+        <div class="layer-list" aria-label="Camadas do ecossistema hoteleiro">
+          <div><span>01</span><strong>Descoberta</strong><p>Google, OTAs, metabusca, agentes de IA e site do hotel.</p></div>
+          <div><span>02</span><strong>Distribuição</strong><p>CRS, channel manager, motor de reservas, tarifas e restrições.</p></div>
+          <div><span>03</span><strong>PMS e operação</strong><p>Inventário, reservas, recepção, folios, pagamentos e governança.</p></div>
+          <div><span>04</span><strong>Dados e inteligência</strong><p>Revenue, CRM, reputação, BI e IA com permissão e auditoria.</p></div>
+        </div>
+
+        <div class="grid grid--3 mt-5">
+          <div class="callout" data-reveal><strong>Camada 1, commodity</strong>Mensageria ARI, channel manager genérico, booking engine e iCal. Há dezenas de provedores; competir por preço aqui é uma armadilha.</div>
+          <div class="callout" data-reveal><strong>Camada 2, barreira</strong>Certificação, contrato, escala mínima e acesso a inventário. O Booking pausou novos provedores; o Google homologa feed, não PMS.</div>
+          <div class="callout" data-reveal><strong>Camada 3, defesa</strong>Dado proprietário, fluxo operacional, confiança do hoteleiro e permissão. É onde o produto pode ser mais do que uma tela bonita.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--green">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="index">04 / LACUNA</span>
+            <h2>O produto que o Brasil ainda não tem.</h2>
+          </div>
+          <div>
+            <p class="lede" style="color: #e9e2d5;">Não é um PMS mais barato. É um sistema de registro local-first, com API de padrão internacional, que resolve o que o hotel brasileiro faz todo dia e nenhum global resolve de ponta a ponta.</p>
+            <p class="mt-4"><a class="btn" href="escopo.html">Ver a proposta de escopo</a></p>
+          </div>
+        </div>
+        <div class="grid grid--3">
+          <div class="card card--green" data-reveal>
+            <span class="card__index">01</span>
+            <h3>FNRH, Pix, NFS-e e WhatsApp no mesmo fluxo</h3>
+            <p>Obrigação legal e meio de pagamento não são módulos de terceiros desconectados. Precisam estar no caminho da reserva e do check-out.</p>
+          </div>
+          <div class="card card--green" data-reveal>
+            <span class="card__index">02</span>
+            <h3>API de padrão internacional, operação local</h3>
+            <p>OAuth, webhooks assinados, idempotência e sandbox, com fiscal, TEF e LGPD resolvidos no Brasil, não como adaptação posterior.</p>
+          </div>
+          <div class="card card--green" data-reveal>
+            <span class="card__index">03</span>
+            <h3>IA com escopo negativo explícito</h3>
+            <p>O que o agente não pode fazer é parte do contrato. Leitura por papel, escrita em dois passos, revalidação e trilha por tenant.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="index">05 / DECISÕES</span>
+            <h2>O que ainda não pode ser decidido por um agente.</h2>
+          </div>
+          <p class="lede">Dez decisões estão abertas. Estas três travam o resto do projeto e precisam do responsável pelo negócio, não de mais pesquisa.</p>
+        </div>
+
+        <div class="grid grid--3 ledger-grid" data-decisions-preview>
+          <article class="card" data-reveal>
+            <span class="card__index">D-02 / NEGÓCIO</span>
+            <h3>Qual é o primeiro hotel?</h3>
+            <p>Um hotel real ou uma carta de intenção muda o recorte, o preço e a profundidade do MVP. Sem piloto, o dossiê vira tese.</p>
+            <div class="card__foot"><span class="chip chip--pending">Pendente</span><a href="escopo.html">Ver decisões</a></div>
+          </article>
+          <article class="card" data-reveal>
+            <span class="card__index">D-03 / PRODUTO</span>
+            <h3>Qual é o recorte do MVP?</h3>
+            <p>PMS + motor direto, PMS + operação, ou camada de IA sobre PMS existente. A resposta define onde a equipe gasta os primeiros 90 dias.</p>
+            <div class="card__foot"><span class="chip chip--pending">Pendente</span><a href="escopo.html">Ver proposta</a></div>
+          </article>
+          <article class="card" data-reveal>
+            <span class="card__index">D-04 / CANAL</span>
+            <h3>Channel manager próprio ou parceria?</h3>
+            <p>O Booking está fechado para novos provedores. Construir conectividade própria pode ser um poço sem fundo; alugar o tubo acelera, mas cria dependência.</p>
+            <div class="card__foot"><span class="chip chip--pending">Pendente</span><a href="benchmark.html">Ver benchmark</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--paper section--tight">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="index">06 / MÉTODO</span>
+            <h2>Como ler este dossiê.</h2>
+          </div>
+          <p class="lede">Toda afirmação carrega um estado. Nenhuma fonte é tratada como verdade universal; toda lacuna fica visível.</p>
+        </div>
+        <div class="states">
+          <div class="state"><h3><span class="chip chip--confirmed">Confirmado</span></h3><p>Documentação ou evidência direta verificável.</p></div>
+          <div class="state"><h3><span class="chip chip--validated">Validado</span></h3><p>Teste, reprodução, inspeção técnica ou demonstração documentada.</p></div>
+          <div class="state"><h3><span class="chip chip--proposed">Proposta</span></h3><p>Solução sugerida, ainda não aprovada.</p></div>
+          <div class="state"><h3><span class="chip chip--hypothesis">Hipótese</span></h3><p>Interpretação que exige investigação ou teste.</p></div>
+          <div class="state"><h3><span class="chip chip--pending">Pendente</span></h3><p>Depende de informação, acesso ou decisão ainda não obtida.</p></div>
+          <div class="state"><h3><span class="chip chip--blocked">Bloqueado</span></h3><p>Impedimento técnico, jurídico, contratual ou de acesso comprovado.</p></div>
+        </div>
+        <p class="small mt-4">O benchmark é uma leitura de fontes públicas em 28/11/2026. Não é ranking, não é auditoria contratual e não substitui demonstração. Preços “sob cotação” não são estimativas.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <a class="brand" href="index.html">
+            <span class="brand__mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="8" cy="8" r="3.4"></circle>
+                <path d="M10.6 10.6 20 20"></path>
+                <path d="m17 17 2-2"></path>
+                <path d="m14.4 14.4 2-2"></path>
+              </svg>
+            </span>
+            <span class="brand__text">
+              <span class="brand__name" data-site="brand">Hóspede</span>
+              <span class="brand__sub">Ecossistema hoteleiro</span>
+            </span>
+          </a>
+          <p class="small mt-3">Pesquisa e definição de produto. Nome de trabalho; a marca definitiva é uma decisão em aberto.</p>
+        </div>
+        <div>
+          <h3>Dossiê</h3>
+          <ul>
+            <li><a href="radar.html">Radar 30 dias</a></li>
+            <li><a href="benchmark.html">Benchmark</a></li>
+            <li><a href="brasil.html">Brasil</a></li>
+            <li><a href="arquitetura.html">Arquitetura</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Operação</h3>
+          <ul>
+            <li><a href="escopo.html">Escopo e gates</a></li>
+            <li><a href="metodo.html">Método e evidências</a></li>
+            <li><a href="fontes.html">Registro de fontes</a></li>
+            <li><a href="https://github.com/killermk/hospede" target="_blank" rel="noopener">Repositório do site ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <span>© <span data-year>2026</span> Hóspede, pesquisa interna</span>
+        <span>Link permanente: <a href="https://killermk.github.io/hospede/">killermk.github.io/hospede</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

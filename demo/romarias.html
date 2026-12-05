@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="santuario">
+<head><meta name="publicado-para-ver" content="05/12/2026 14:53 (Brasília), GitHub Pages, commit ec6b13f">
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://raw.githubusercontent.com https://api.github.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Romarias · Operação Consagrado</title>
+  <meta name="description" content="Chegada de romarias do Hotel Consagrado: mapa, ETA, motorista, manifesto e check-in de grupo.">
+  <meta name="theme-color" content="#14120f">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/cinzel-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/noir.css">
+  <link rel="stylesheet" href="assets/css/noir-motion.css">
+  <link rel="stylesheet" href="assets/css/noir-pms.css">
+  <link rel="stylesheet" href="assets/css/vendor/leaflet.css">
+  <link rel="stylesheet" href="assets/css/noir-romarias.css">
+  <script src="assets/js/shell.js" defer></script>
+  <script src="assets/js/vendor/qrcode.js" defer></script>
+  <script src="assets/js/demo-store.js" defer></script>
+  <script src="assets/js/vendor/leaflet.js" defer></script>
+  <script src="assets/js/fullscreen.js" defer></script>
+  <script src="assets/js/motion.js" defer></script>
+  <script src="assets/js/romarias.js" defer></script>
+</head>
+<body data-chrome="ops" data-role="recepcao" data-demo="true">
+  <div class="demo-bar-slot" aria-hidden="true"></div>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <main class="romarias-page" id="conteudo">
+    <div class="container">
+      <header class="romarias-head">
+        <div>
+          <p class="pms-top__eyebrow">Chegadas · romarias</p>
+          <h1>Romarias</h1>
+          <p class="romarias-sub">O ônibus, o motorista e a recepção no mesmo mapa. O hóspede vê a mesma chegada no app.</p>
+        </div>
+        <div class="romarias-actions">
+          <button class="pms-btn" type="button" id="simulate-movement">Simular movimento</button>
+          <button class="pms-btn" type="button" id="reset-simulation">Reiniciar</button>
+          <button class="pms-btn" type="button" id="open-charges">Cobranças <span id="charges-count">0</span></button>
+          <a class="pms-btn ops-only" href="rooming.html?tenant=consagrado">Rooming list</a>
+          <a class="pms-btn" href="pms.html?tenant=consagrado">Painel</a>
+        </div>
+      </header>
+
+      <div class="role-switch" role="group" aria-label="Visão da romaria">
+        <button type="button" data-role-view="recepcao" aria-pressed="true">Recepção</button>
+        <button type="button" data-role-view="motorista" aria-pressed="false">Motorista</button>
+        <button type="button" data-role-view="guia" aria-pressed="false">Guia</button>
+        <button type="button" data-role-view="diretoria" aria-pressed="false">Diretoria</button>
+      </div>
+
+      <div class="romarias-stats" id="romarias-stats"></div>
+      <div class="romarias-chargebar" id="romarias-chargebar" hidden></div>
+
+      <div class="romarias-layout">
+        <section class="romarias-map-panel" aria-labelledby="map-title">
+          <div class="romarias-panel__head"><h2 id="map-title">Mapa de chegada</h2><div class="map-head"><span id="map-live">Rotas OSRM · simulação</span><button class="pms-btn" type="button" id="follow-map" aria-pressed="false">Seguir</button></div></div>
+          <div class="map-bus-chips" id="map-bus-chips" aria-label="Ônibus no mapa"></div>
+          <div class="romarias-map" id="romarias-map" role="region" aria-label="Mapa real das romarias em rota até o hotel"></div>
+          <div class="romarias-legend">
+            <span><i class="is-bus"></i>Ônibus em rota</span>
+            <span><i class="is-hotel"></i>Consagrado</span>
+            <span><i class="is-done"></i>No hotel</span>
+          </div>
+        </section>
+
+        <section class="romarias-list-panel" aria-labelledby="list-title">
+          <div class="romarias-panel__head"><h2 id="list-title">Grupos de hoje</h2><span id="groups-count"></span></div>
+          <div class="romaria-filters">
+            <label class="sr-only" for="romaria-search">Buscar grupo, cidade ou guia</label>
+            <input class="input" id="romaria-search" type="search" placeholder="Buscar grupo, cidade ou guia">
+            <div class="romaria-filter-chips" id="romaria-filters"></div>
+          </div>
+          <div class="romarias-groups" id="romarias-groups"></div>
+        </section>
+      </div>
+
+      <section id="view-recepcao" class="romarias-view">
+        <div class="romarias-leads" id="romarias-leads"></div>
+      </section>
+
+      <section id="view-motorista" class="romarias-view" hidden>
+        <header class="driver-head">
+          <div>
+            <p class="pms-top__eyebrow"><span data-brand-name>Hotel</span> · acesso do motorista</p>
+            <h2 class="driver-title" role="heading" aria-level="1">Chegada da romaria</h2>
+            <p class="romarias-sub">Link individual, somente esta romaria.</p>
+          </div>
+          <div class="driver-head__actions">
+            <span class="driver-pill">Demonstração</span>
+            <button class="pms-btn" type="button" id="driver-exit">Voltar à operação</button>
+          </div>
+        </header>
+        <div class="motorista-panel">
+          <div class="motorista-head">
+            <div>
+              <p class="pms-top__eyebrow">Motorista</p>
+              <h2 id="motorista-title">Selecione uma romaria</h2>
+              <p class="romarias-sub" id="motorista-sub">O link do motorista abre esta tela no celular.</p>
+              <p class="motorista-note">Prévia do acesso do motorista. No piloto, o link é individual, tem validade e código por SMS. O guia é quem gere o pessoal, o manifesto e o rooming; o motorista vê apenas a chegada desta romaria.</p>
+            </div>
+            <select class="select" id="motorista-select" aria-label="Selecionar romaria"></select>
+          </div>
+          <div class="motorista-grid" id="motorista-grid"></div>
+        </div>
+      </section>
+
+
+      <section id="view-guia" class="romarias-view" hidden>
+        <header class="driver-head guide-head">
+          <div>
+            <p class="pms-top__eyebrow"><span data-brand-name>Hotel</span> · acesso do guia</p>
+            <h2 class="driver-title" role="heading" aria-level="1">Ordem de desembarque</h2>
+            <p class="romarias-sub">O guia organiza a descida por andar e família; a recepção recebe em blocos, sem fila.</p>
+          </div>
+          <div class="driver-head__actions">
+            <span class="driver-pill">Demonstração</span>
+            <button class="pms-btn" type="button" id="guide-exit">Voltar à operação</button>
+          </div>
+        </header>
+        <div class="guide-payment" id="guide-payment" hidden></div>
+        <div class="motorista-panel guide-panel">
+          <div class="motorista-head">
+            <div>
+              <p class="pms-top__eyebrow">Guia</p>
+              <h2 id="guide-title">Selecione uma romaria</h2>
+              <p class="romarias-sub" id="guide-sub">O guia é o responsável pelo pessoal, manifesto e rooming.</p>
+            </div>
+            <select class="select" id="guide-select" aria-label="Selecionar romaria do guia"></select>
+          </div>
+          <div class="guide-summary" id="guide-summary"></div>
+          <div class="guide-order" id="guide-order" tabindex="0" role="region" aria-label="Ordem de desembarque"></div>
+          <div class="guide-actions">
+            <button class="pms-btn pms-btn--primary" type="button" id="guide-next">Chamar próximo bloco</button>
+            <button class="pms-btn" type="button" id="guide-reset">Reiniciar ordem</button>
+            <a class="pms-btn" id="guide-rooming" href="rooming.html?tenant=consagrado">Gerenciar pessoas</a>
+          </div>
+        </div>
+      </section>
+      <section id="view-diretoria" class="romarias-view" hidden>
+        <div class="diretoria-strip" id="romarias-diretoria"></div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="charges-dialog" aria-labelledby="charges-title" aria-modal="true">
+    <div class="dialog-card charges-card">
+      <div class="dialog-head">
+        <div><p class="pms-top__eyebrow">Recepção · financeiro de grupos</p><h2 id="charges-title">Cobranças de romarias</h2></div>
+        <div class="charges-head-actions"><button class="pms-btn" type="button" id="new-billing">Cadastrar cobrança</button><button class="dialog-close" type="button" data-close-charges aria-label="Fechar">×</button></div>
+      </div>
+      <div class="charges-summary" id="charges-summary"></div>
+      <p class="charges-hint">O check-in só é liberado com o saldo quitado. O guia pode pagar pelo ecossistema ou receber a mensagem pronta no WhatsApp.</p>
+      <div class="charges-list" id="charges-list"></div>
+      <label class="charge-compose" for="charge-message">
+        <span>Mensagem para <b id="charge-recipient">o guia</b></span>
+        <textarea id="charge-message" rows="5" spellcheck="false"></textarea>
+      </label>
+      <p class="charges-meta" id="charges-meta"></p>
+      <div class="dialog-foot charges-actions">
+        <a class="pms-btn pms-btn--primary" id="charge-whatsapp" href="#" target="_blank" rel="noopener">Abrir WhatsApp</a>
+        <button class="pms-btn" type="button" id="charge-all">Enviar a todos pelo ecossistema</button>
+        <button class="pms-btn" type="button" id="charge-copy">Copiar mensagem</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="payment-dialog" aria-labelledby="payment-title" aria-modal="true">
+    <div class="dialog-card payment-card">
+      <div class="dialog-head">
+        <div><p class="pms-top__eyebrow">Romaria · pagamento</p><h2 id="payment-title">Pagamento do grupo</h2></div>
+        <button class="dialog-close" type="button" data-close-payment aria-label="Fechar">×</button>
+      </div>
+      <div id="payment-body"></div>
+      <div class="payment-pix" id="payment-pix"></div>
+      <div class="dialog-foot payment-actions">
+        <button class="pms-btn" type="button" data-close-payment>Fechar</button>
+        <button class="pms-btn" type="button" id="copy-pix">Copiar chave Pix</button>
+        <button class="pms-btn pms-btn--primary" type="button" id="confirm-payment">Confirmar pagamento</button>
+      </div>
+      <p class="payment-note">Demonstração: nenhuma cobrança real é feita. Em produção, o gateway confirma o Pix e libera o check-in automaticamente.</p>
+    </div>
+  </dialog>
+
+  <dialog id="billing-dialog" aria-labelledby="billing-title" aria-modal="true">
+    <form class="dialog-card billing-card" id="billing-form">
+      <div class="dialog-head">
+        <div><p class="pms-top__eyebrow">Recepção · cadastro financeiro</p><h2 id="billing-title">Cadastro de cobrança</h2></div>
+        <button class="dialog-close" type="button" data-close-billing aria-label="Fechar">×</button>
+      </div>
+      <div class="billing-form-grid">
+        <label class="field billing-field--wide"><span>Romaria</span><select class="select" id="billing-group" required></select></label>
+        <label class="field"><span>Total da hospedagem (R$)</span><input class="input" id="billing-total" type="number" min="0.01" step="0.01" required></label>
+        <label class="field"><span>Sinal (R$)</span><input class="input" id="billing-deposit" type="number" min="0" step="0.01"></label>
+        <label class="field"><span>Vencimento do sinal</span><input class="input" id="billing-deposit-due" type="date"></label>
+        <label class="field"><span>Vencimento do saldo</span><input class="input" id="billing-balance-due" type="date" required></label>
+        <label class="field"><span>Parcelas do saldo</span><select class="select" id="billing-installments"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label>
+        <label class="field billing-field--wide"><span>Observação</span><textarea class="textarea" id="billing-notes" maxlength="120" rows="2" placeholder="Ex.: sinal confirmado por Pix; saldo na chegada"></textarea></label>
+      </div>
+      <p class="billing-note">Sinal + parcelas do saldo. O check-in é liberado quando o total estiver quitado. Nenhuma cobrança real é enviada nesta demonstração.</p>
+      <div class="dialog-foot"><button class="pms-btn" type="button" data-close-billing>Cancelar</button><button class="pms-btn pms-btn--primary" type="submit">Salvar cobrança</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="driver-qr-dialog" aria-labelledby="driver-qr-title">
+    <div class="dialog-card driver-qr-card">
+      <div class="dialog-head">
+        <div><p class="pms-top__eyebrow">Link real</p><h2 id="driver-qr-title">Abrir no celular do motorista</h2></div>
+        <button class="dialog-close" type="button" data-close-driver-qr aria-label="Fechar">×</button>
+      </div>
+      <div class="driver-qr-body">
+        <div class="driver-qr" id="driver-qr"></div>
+        <p class="small">Aponte a câmera. O motorista vê a mesma romaria, o ETA e o botão “Cheguei ao hotel”.</p>
+        <a class="app-link" id="driver-link" href="#">Abrir link</a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="transport-dialog" aria-labelledby="transport-title">
+    <form method="dialog" class="dialog-card transport-card" id="transport-form">
+      <div class="dialog-head">
+        <div><p class="pms-top__eyebrow">Cadastro do grupo</p><h2 id="transport-title">Transporte</h2></div>
+        <button class="dialog-close" type="button" data-close-transport aria-label="Fechar">×</button>
+      </div>
+      <p class="small" id="transport-sub">Ônibus, motorista e contato da romaria.</p>
+      <div class="transport-grid">
+        <label class="field"><span>Ônibus</span><input class="input" name="busCount" type="number" min="1" max="20" required></label>
+        <label class="field"><span>Placa</span><input class="input" name="plate" maxlength="10" placeholder="ABC-1D23"></label>
+        <label class="field"><span>Modelo</span><input class="input" name="busModel" maxlength="40" placeholder="Marcopolo Paradiso"></label>
+        <label class="field"><span>Motorista</span><input class="input" name="driver" maxlength="60" placeholder="Nome do motorista"></label>
+        <label class="field"><span>Telefone do motorista</span><input class="input" name="driverPhone" maxlength="20" placeholder="(12) 90000-0000"></label>
+        <label class="field"><span>Guia / responsável</span><input class="input" name="contact" maxlength="60" placeholder="Padre, guia ou líder"></label>
+        <label class="field"><span>Telefone do guia</span><input class="input" name="contactPhone" maxlength="20" placeholder="(12) 90000-0000"></label>
+      </div>
+      <div class="dialog-foot"><button class="pms-btn" type="button" data-close-transport>Cancelar</button><button class="pms-btn pms-btn--primary" type="submit">Salvar transporte</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

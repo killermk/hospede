@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta name="publicado-para-ver" content="05/12/2026 14:53 (Brasília), GitHub Pages, commit ec6b13f">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>App da equipe · Hóspede Demo</title>
+  <meta name="description" content="App simples da governança e manutenção: tarefas designadas, quartos e conclusão da limpeza.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://raw.githubusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <link rel="stylesheet" href="assets/css/noir.css">
+  <link rel="stylesheet" href="assets/css/noir-pms.css">
+  <link rel="stylesheet" href="assets/css/noir-equipe.css">
+</head>
+<body data-chrome="ops" data-role="governanca" data-demo="true">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div class="demo-bar-slot"></div>
+
+  <main class="equipe-page" id="conteudo">
+    <header class="equipe-head">
+      <div>
+        <p class="pms-top__eyebrow">Governança e manutenção</p>
+        <h1>App da equipe</h1>
+        <p class="pms-top__sub">Tarefas designadas, quartos e conclusão em um toque.</p>
+      </div>
+      <a class="pms-btn" id="equipe-back" href="pms.html?tenant=consagrado">Voltar ao PMS</a>
+    </header>
+
+    <section class="equipe-card">
+      <div class="equipe-card__head"><h2>Quem está usando</h2><span id="equipe-mode-label">Celular</span></div>
+      <div class="equipe-modes" role="group" aria-label="Modo de uso">
+        <button type="button" data-equipe-mode="phone" aria-pressed="true">Meu celular</button>
+        <button type="button" data-equipe-mode="tablet" aria-pressed="false">Tablet do almoxarifado</button>
+      </div>
+      <div id="equipe-phone">
+        <label class="equipe-field"><span>Perfil</span><select id="equipe-staff"></select></label>
+        <p class="equipe-note" id="equipe-profile-note"></p>
+      </div>
+      <div id="equipe-tablet" hidden>
+        <label class="equipe-field"><span>Código do tablet</span><input id="equipe-code" inputmode="numeric" autocomplete="off" placeholder="1234"></label>
+        <button class="pms-btn pms-btn--primary" type="button" id="equipe-enter">Entrar no tablet</button>
+        <p class="equipe-note">Demonstração: use o código <strong>1234</strong>. No hotel, o tablet fica fixo no almoxarifado.</p>
+      </div>
+    </section>
+
+    <section class="equipe-card">
+      <div class="equipe-card__head"><h2 id="equipe-list-title">Minhas tarefas</h2><span id="equipe-count"></span></div>
+      <div class="equipe-list" id="equipe-list"></div>
+    </section>
+
+    <section class="equipe-card" id="equipe-done-card" hidden>
+      <div class="equipe-card__head"><h2>Concluídas hoje</h2><span id="equipe-done-count"></span></div>
+      <div class="equipe-list" id="equipe-done-list"></div>
+    </section>
+  </main>
+
+  <div class="room-tooltip" id="room-tooltip" role="tooltip" hidden></div>
+  <script src="assets/js/shell.js" defer></script>
+  <script src="assets/js/demo-store.js" defer></script>
+  <script src="assets/js/fullscreen.js" defer></script>
+  <script src="assets/js/motion.js" defer></script>
+  <script src="assets/js/equipe.js" defer></script>
+</body>
+</html>

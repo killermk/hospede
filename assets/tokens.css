@@ -1,0 +1,81 @@
+/* Hóspede — tokens do dossiê
+   Direção: Guest Ledger — papel quente, verde de portaria, cobre e latão.
+   Tipografia: Cormorant Garamond (display) + DM Sans (texto). */
+
+:root {
+  /* cor */
+  --paper: #f4efe5;
+  --paper-2: #ece5d8;
+  --paper-3: #e3d9c8;
+  --ink: #17211d;
+  --ink-2: #2c3832;
+  --muted: #5f6158;
+  --muted-2: #7a7a6f;
+  --line: #d5cab8;
+  --line-strong: #b9ab95;
+  --green: #173f35;
+  --green-2: #1f5144;
+  --green-3: #2c6a58;
+  --copper: #9a4f35;
+  --copper-2: #b56a4c;
+  --brass: #8a6a2f;
+  --brass-2: #b08a4a;
+  --cream: #fbf8f1;
+  --white: #fffdf8;
+
+  /* estados de evidência */
+  --confirmed: #1f6b4f;
+  --confirmed-bg: #e2efe7;
+  --validated: #2b5d86;
+  --validated-bg: #e3edf5;
+  --proposed: #8a6a2f;
+  --proposed-bg: #f4ecd9;
+  --hypothesis: #7a5a3a;
+  --hypothesis-bg: #efe5d8;
+  --pending: #6a6258;
+  --pending-bg: #e9e4da;
+  --blocked: #8c3b33;
+  --blocked-bg: #f3e2df;
+
+  /* tipografia */
+  --display: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --sans: "DM Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+
+  /* escala */
+  --step--2: 0.68rem;
+  --step--1: 0.78rem;
+  --step-0: 0.95rem;
+  --step-1: 1.12rem;
+  --step-2: 1.34rem;
+  --step-3: 1.7rem;
+  --step-4: 2.2rem;
+  --step-5: 3rem;
+  --step-6: clamp(3.4rem, 8vw, 7rem);
+
+  /* espaço */
+  --space-1: 0.35rem;
+  --space-2: 0.6rem;
+  --space-3: 0.9rem;
+  --space-4: 1.25rem;
+  --space-5: 1.8rem;
+  --space-6: 2.5rem;
+  --space-7: 3.6rem;
+  --space-8: 5rem;
+  --space-9: 7rem;
+
+  /* forma */
+  --radius: 2px;
+  --radius-lg: 4px;
+  --shadow: 0 1px 0 rgba(23, 33, 29, 0.04), 0 12px 40px -24px rgba(23, 33, 29, 0.35);
+  --header-h: 68px;
+  --container: 1280px;
+  --measure: 68ch;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  /* O dossiê é deliberadamente claro: papel é parte da leitura.
+     Não invertemos automaticamente para preservar contraste e impressão. */
+}
