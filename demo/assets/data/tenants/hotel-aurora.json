@@ -1,0 +1,539 @@
+{
+  "slug": "hotel-aurora",
+  "demo": true,
+  "status": "published",
+  "vertical": "hotel",
+  "theme": "cidade",
+  "preferences": {
+    "guestTracking": false,
+    "guestNotifications": false
+  },
+  "brand": {
+    "name": "Hotel Aurora",
+    "descriptor": "Hotel urbano · São Paulo",
+    "tagline": "A cidade no seu ritmo.",
+    "logo": "Aurora",
+    "accent": "#B8863B",
+    "accent2": "#1F2A36",
+    "whatsapp": "5511999990000",
+    "whatsappLabel": "(11) 99999-0000",
+    "email": "reservas@aurora.demo",
+    "phone": "(11) 3030-0000",
+    "instagram": "@hotelaurora",
+    "address": "Rua Pamplona, 800",
+    "city": "São Paulo",
+    "state": "SP",
+    "cep": "01405-001",
+    "lat": -23.561,
+    "lng": -46.652
+  },
+  "hero": {
+    "image": "assets/img/aurora-hero.jpg",
+    "kicker": "Jardins, São Paulo",
+    "title": "A cidade no seu ritmo.",
+    "subtitle": "96 quartos silenciosos a dois quarteirões da Avenida Paulista, com rooftop, estúdio de reuniões e serviço 24h.",
+    "cta": "Reservar agora"
+  },
+  "about": {
+    "title": "Um hotel para quem chega tarde e sai cedo.",
+    "text": "O Aurora fica nos Jardins, a dois quarteirões da Paulista. Os quartos têm blackout, mesa de trabalho e isolamento acústico. No rooftop, a piscina e o bar funcionam até meia-noite. O estúdio de reuniões atende grupos de até 12 pessoas.",
+    "stats": [
+      {
+        "value": "96",
+        "label": "quartos"
+      },
+      {
+        "value": "2 min",
+        "label": "da Paulista"
+      },
+      {
+        "value": "4,7",
+        "label": "avaliação dos hóspedes"
+      }
+    ],
+    "images": [
+      "assets/img/aurora-bar.jpg",
+      "assets/img/aurora-meeting.jpg"
+    ]
+  },
+  "rooms": [
+    {
+      "id": "executive",
+      "name": "Aurora Executive",
+      "description": "Vista cidade, mesa de trabalho, blackout e café da manhã executivo.",
+      "price": 720,
+      "capacity": 2,
+      "size": 28,
+      "bed": "Cama queen",
+      "image": "assets/img/room-03.jpg",
+      "amenities": [
+        "Vista cidade",
+        "Mesa de trabalho",
+        "Blackout",
+        "Café da manhã"
+      ],
+      "available": 6
+    },
+    {
+      "id": "twin",
+      "name": "Aurora Twin",
+      "description": "Duas camas de solteiro, varanda e isolamento acústico para dormir sem a cidade.",
+      "price": 640,
+      "capacity": 2,
+      "size": 26,
+      "bed": "2 camas de solteiro",
+      "image": "assets/img/room-01.jpg",
+      "amenities": [
+        "2 camas",
+        "Varanda",
+        "Blackout",
+        "Café da manhã"
+      ],
+      "available": 4
+    },
+    {
+      "id": "studio",
+      "name": "Studio Aurora",
+      "description": "Sala integrada, cozinha compacta e vista para os Jardins. Ideal para estadias longas.",
+      "price": 980,
+      "capacity": 3,
+      "size": 34,
+      "bed": "Cama queen + sofá-cama",
+      "image": "assets/img/room-06.jpg",
+      "amenities": [
+        "Sala integrada",
+        "Cozinha compacta",
+        "Vista cidade",
+        "Café da manhã"
+      ],
+      "available": 2
+    }
+  ],
+  "experiences": [
+    {
+      "title": "Rooftop Aurora",
+      "text": "Piscina, drinks e vista para o skyline. Aberto até meia-noite, todos os dias.",
+      "image": "assets/img/aurora-bar.jpg",
+      "tag": "Noite"
+    },
+    {
+      "title": "Estúdio de reuniões",
+      "text": "Sala privativa para até 12 pessoas, com tela, café e apoio técnico.",
+      "image": "assets/img/aurora-meeting.jpg",
+      "tag": "Trabalho"
+    },
+    {
+      "title": "Jantar no térreo",
+      "text": "Cozinha contemporânea, menu executivo no almoço e carta de vinhos enxuta.",
+      "image": "assets/img/casa-mare-food.jpg",
+      "tag": "À mesa"
+    }
+  ],
+  "dining": [
+    {
+      "title": "Restaurante Aurora",
+      "text": "Menu executivo no almoço, pratos autorais à noite e café de origem no balcão.",
+      "image": "assets/img/casa-mare-food.jpg",
+      "hours": "6h30 às 23h"
+    }
+  ],
+  "reviews": [
+    {
+      "name": "Renata S.",
+      "origin": "Rio de Janeiro",
+      "text": "Quarto silencioso, cama ótima e rooftop com a melhor vista da Paulista.",
+      "rating": 5
+    },
+    {
+      "name": "Marcos A.",
+      "origin": "Curitiba",
+      "text": "Cheguei às 23h e o check-in levou três minutos.",
+      "rating": 5
+    },
+    {
+      "name": "Livia C.",
+      "origin": "São Paulo",
+      "text": "Usei o estúdio para uma reunião e fiquei para o jantar.",
+      "rating": 4
+    }
+  ],
+  "policies": {
+    "checkin": "14h",
+    "checkout": "12h",
+    "cancel": "Cancelamento gratuito até 24h antes da chegada.",
+    "pets": "Pets de até 10 kg mediante taxa.",
+    "children": "Crianças até 5 anos não pagam na mesma acomodação."
+  },
+  "seo": {
+    "title": "Hotel Aurora · Hotel urbano nos Jardins",
+    "description": "96 quartos silenciosos a dois quarteirões da Avenida Paulista, com rooftop e estúdio de reuniões."
+  },
+  "pms": {
+    "occupancy": 84,
+    "adr": 720,
+    "revpar": 605,
+    "arrivals": 9,
+    "departures": 7,
+    "inHouse": 32,
+    "rooms": [
+      {
+        "number": "1201",
+        "type": "Aurora Executive",
+        "status": "ocupado",
+        "guest": "Rafael Lima",
+        "until": "14/12"
+      },
+      {
+        "number": "1202",
+        "type": "Aurora Twin",
+        "status": "livre",
+        "guest": "",
+        "until": ""
+      },
+      {
+        "number": "1203",
+        "type": "Aurora Executive",
+        "status": "livre",
+        "guest": "",
+        "until": ""
+      },
+      {
+        "number": "1204",
+        "type": "Studio Aurora",
+        "status": "ocupado",
+        "guest": "Ana Beatriz",
+        "until": "16/12"
+      },
+      {
+        "number": "1205",
+        "type": "Aurora Executive",
+        "status": "ocupado",
+        "guest": "Carlos Dias",
+        "until": "13/12"
+      },
+      {
+        "number": "1206",
+        "type": "Aurora Twin",
+        "status": "livre",
+        "guest": "",
+        "until": ""
+      },
+      {
+        "number": "1207",
+        "type": "Aurora Executive",
+        "status": "ocupado",
+        "guest": "Renata Sá",
+        "until": "15/12"
+      },
+      {
+        "number": "1208",
+        "type": "Aurora Executive",
+        "status": "ocupado",
+        "guest": "Rafael Lima",
+        "until": "14/12"
+      },
+      {
+        "number": "1209",
+        "type": "Aurora Twin",
+        "status": "manutencao",
+        "guest": "",
+        "until": ""
+      },
+      {
+        "number": "1210",
+        "type": "Studio Aurora",
+        "status": "livre",
+        "guest": "",
+        "until": ""
+      },
+      {
+        "number": "1211",
+        "type": "Aurora Executive",
+        "status": "limpeza",
+        "guest": "",
+        "until": ""
+      },
+      {
+        "number": "1212",
+        "type": "Aurora Twin",
+        "status": "livre",
+        "guest": "",
+        "until": ""
+      }
+    ],
+    "arrivalsList": [
+      {
+        "name": "Renata Sá",
+        "room": "1207",
+        "time": "13:30",
+        "pax": 2,
+        "channel": "Direto",
+        "balance": 0
+      },
+      {
+        "name": "Carlos Dias",
+        "room": "1205",
+        "time": "14:00",
+        "pax": 1,
+        "channel": "Booking.com",
+        "balance": 0
+      },
+      {
+        "name": "Rafael Lima",
+        "room": "1208",
+        "time": "15:00",
+        "pax": 2,
+        "channel": "Direto",
+        "balance": 980
+      },
+      {
+        "name": "Ana Beatriz",
+        "room": "1204",
+        "time": "16:30",
+        "pax": 2,
+        "channel": "Expedia",
+        "balance": 0
+      },
+      {
+        "name": "Julia Prado",
+        "room": "1201",
+        "time": "21:15",
+        "pax": 2,
+        "channel": "Expedia",
+        "balance": 0
+      }
+    ],
+    "departuresList": [
+      {
+        "name": "Rafael Lima",
+        "room": "1208",
+        "time": "11:00",
+        "status": "Aguardando",
+        "balance": 980
+      },
+      {
+        "name": "Renata Sá",
+        "room": "1207",
+        "time": "11:30",
+        "status": "Aguardando",
+        "balance": 0
+      },
+      {
+        "name": "Carlos Dias",
+        "room": "1205",
+        "time": "12:00",
+        "status": "Aguardando",
+        "balance": 0
+      },
+      {
+        "name": "Ana Beatriz",
+        "room": "1204",
+        "time": "12:00",
+        "status": "Aguardando",
+        "balance": 360
+      },
+      {
+        "name": "Lucas Mota",
+        "room": "1203",
+        "time": "12:00",
+        "status": "Aguardando",
+        "balance": 0
+      },
+      {
+        "name": "Família Prado",
+        "room": "1211",
+        "time": "12:00",
+        "status": "Aguardando",
+        "balance": 0
+      },
+      {
+        "name": "Sofia Klein",
+        "room": "1202",
+        "time": "12:00",
+        "status": "Aguardando",
+        "balance": 0
+      }
+    ],
+    "housekeeping": [
+      {
+        "room": "1203",
+        "task": "Limpeza completa",
+        "status": "Em andamento",
+        "priority": "média",
+        "assignee": "Equipe A"
+      },
+      {
+        "room": "1211",
+        "task": "Inspeção",
+        "status": "Pendente",
+        "priority": "média",
+        "assignee": "Equipe B"
+      },
+      {
+        "room": "1209",
+        "task": "Manutenção do chuveiro",
+        "status": "Em andamento",
+        "priority": "alta",
+        "assignee": "Manutenção"
+      },
+      {
+        "room": "1202",
+        "task": "Amenities",
+        "status": "Concluída",
+        "priority": "baixa",
+        "assignee": "Equipe A"
+      },
+      {
+        "room": "1206",
+        "task": "Troca de roupa",
+        "status": "Pendente",
+        "priority": "baixa",
+        "assignee": "Equipe B"
+      }
+    ],
+    "channels": [
+      {
+        "name": "Direto",
+        "value": 38
+      },
+      {
+        "name": "Booking.com",
+        "value": 31
+      },
+      {
+        "name": "Expedia",
+        "value": 16
+      },
+      {
+        "name": "Airbnb",
+        "value": 8
+      },
+      {
+        "name": "Outros",
+        "value": 7
+      }
+    ],
+    "alerts": [
+      {
+        "type": "info",
+        "title": "Grupo Vega",
+        "text": "4 quartos com chegada às 17h. Bloquear amenities extras."
+      },
+      {
+        "type": "warning",
+        "title": "Cartão expirado",
+        "text": "Reserva 1204 com cartão recusado, aguardando novo link."
+      },
+      {
+        "type": "info",
+        "title": "FNRH em dia",
+        "text": "32 hóspedes transmitidos, nenhuma pendência."
+      }
+    ],
+    "rates": [
+      {
+        "date": "12/12",
+        "weekday": "Sex",
+        "rate": 720,
+        "occupancy": 78
+      },
+      {
+        "date": "13/12",
+        "weekday": "Sáb",
+        "rate": 890,
+        "occupancy": 91
+      },
+      {
+        "date": "14/12",
+        "weekday": "Dom",
+        "rate": 680,
+        "occupancy": 74
+      },
+      {
+        "date": "15/12",
+        "weekday": "Seg",
+        "rate": 640,
+        "occupancy": 66
+      },
+      {
+        "date": "16/12",
+        "weekday": "Ter",
+        "rate": 620,
+        "occupancy": 61
+      },
+      {
+        "date": "17/12",
+        "weekday": "Qua",
+        "rate": 650,
+        "occupancy": 68
+      },
+      {
+        "date": "18/12",
+        "weekday": "Qui",
+        "rate": 690,
+        "occupancy": 72
+      }
+    ],
+    "fnrh": {
+      "sent": 32,
+      "pending": 0
+    }
+  },
+  "guest": {
+    "name": "Rafael Lima",
+    "firstName": "Rafael",
+    "room": "1208",
+    "roomType": "Aurora Executive",
+    "checkin": "12 dez",
+    "checkout": "14 dez",
+    "nights": 2,
+    "balance": 980,
+    "deposit": 220,
+    "keyCode": "1208",
+    "requests": [
+      {
+        "label": "Jornal no quarto",
+        "status": "Entregue"
+      }
+    ],
+    "folio": [
+      {
+        "label": "Diária · 12/12",
+        "value": 720
+      },
+      {
+        "label": "Rooftop · 12/12",
+        "value": 180
+      },
+      {
+        "label": "Estacionamento",
+        "value": 120
+      }
+    ],
+    "upsells": [
+      {
+        "title": "Late check-out",
+        "text": "Saída às 15h.",
+        "price": 140
+      },
+      {
+        "title": "Café executivo",
+        "text": "Serviço no quarto às 7h.",
+        "price": 65
+      },
+      {
+        "title": "Transfer aeroporto",
+        "text": "Carro privativo para Congonhas.",
+        "price": 180
+      }
+    ]
+  },
+  "ai": {
+    "greeting": "Olá, Rafael. Sou a Aurora, concierge digital do hotel. Posso consultar sua conta, pedir um serviço ou resolver o check-out. Como posso ajudar?",
+    "suggestions": [
+      "Qual o horário do café da manhã?",
+      "Preciso de um transfer para Congonhas.",
+      "Quero fazer o check-out agora."
+    ]
+  }
+}

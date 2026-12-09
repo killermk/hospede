@@ -1,0 +1,209 @@
+/* App da equipe: celular e tablet do almoxarifado. */
+.equipe-page {
+  width: min(920px, 100%);
+  margin: 0 auto;
+  padding: 1.1rem 0.9rem 3rem;
+}
+
+.equipe-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.equipe-head h1 {
+  margin: 0.1rem 0 0.2rem;
+  font-family: var(--display);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.equipe-card {
+  margin-top: 0.85rem;
+  padding: 0.9rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  box-shadow: var(--shadow-sm);
+}
+
+.equipe-card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-bottom: 0.65rem;
+}
+
+.equipe-card__head h2 {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.equipe-card__head span {
+  color: var(--muted);
+  font-size: 0.68rem;
+}
+
+.equipe-modes {
+  display: flex;
+  gap: 0.35rem;
+  margin-bottom: 0.75rem;
+}
+
+.equipe-modes button {
+  flex: 1;
+  min-height: 46px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.equipe-modes button[aria-pressed="true"] {
+  background: #14120f;
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+}
+
+.equipe-field {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0.55rem 0;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.equipe-field select,
+.equipe-field input {
+  min-height: 46px;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.8rem;
+}
+
+.equipe-note {
+  margin: 0.45rem 0 0;
+  color: var(--muted);
+  font-size: 0.68rem;
+  line-height: 1.5;
+}
+
+.equipe-list {
+  display: grid;
+  gap: 0;
+}
+
+.equipe-task {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.equipe-task:last-child {
+  border-bottom: 0;
+}
+
+.equipe-task__room {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  font-family: var(--display);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.equipe-task__body strong {
+  display: block;
+  font-size: 0.8rem;
+}
+
+.equipe-task__body span {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--muted);
+  font-size: 0.68rem;
+  line-height: 1.4;
+}
+
+.equipe-task__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  justify-content: flex-end;
+}
+
+.equipe-task__actions .pms-btn {
+  min-height: 44px;
+  padding: 0.45rem 0.7rem;
+  font-size: 0.66rem;
+}
+
+.equipe-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: -0.5rem 0;
+  cursor: pointer;
+}
+
+.equipe-task input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--accent);
+}
+
+.equipe-task.is-done {
+  opacity: 0.55;
+}
+
+.equipe-empty {
+  margin: 0;
+  padding: 0.9rem 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.equipe-bulk {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.6rem;
+}
+
+@media (max-width: 620px) {
+  .equipe-head {
+    flex-direction: column;
+  }
+
+  .equipe-task {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .equipe-task__actions {
+    grid-column: 1 / -1;
+    justify-content: stretch;
+  }
+
+  .equipe-task__actions .pms-btn {
+    flex: 1;
+  }
+}

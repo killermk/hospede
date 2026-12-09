@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta name="publicado-para-ver" content="09/12/2026 00:06 (Brasília), GitHub Pages, commit cce915c">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brasil: FNRH, LGPD, pagamentos e fiscal | Hóspede</title>
+  <meta name="description" content="O que a operação hoteleira brasileira exige de um PMS: FNRH Digital, LGPD, Pix e cartões, NFS-e e IBS/CBS.">
+  <meta name="theme-color" content="#0f141b">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/motion.css">
+  <link rel="stylesheet" href="assets/backofhouse.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+<!--
+THESIS: Um dossiê de operação hoteleira que se lê como o board da madrugada, não como um site institucional de imobiliária.
+OWN-WORLD: Ardósia #0f141b, papel #f1eadf, âmbar #f0a33a, Barlow Condensed + Archivo; trilho de seções, folio de run sheet, etiquetas de estado e vendor board.
+STORY: O leitor entende que o produto é um PMS local-first com API internacional, vê a evidência e sabe quais decisões faltam.
+FIRST VIEWPORT: Faixa escura com manchete condensada, leitura de escopo em quatro colunas e folio de status em papel; o trilho de seções ancora a navegação.
+FORM: Back of House, sala de operações; seed dbb5c306.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
+-->
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <div class="topline" role="region" aria-label="Status da pesquisa">
+    <div class="container topline__inner">
+      <span>Pesquisa aberta, Fase 0, atualizado <span data-site="updated">28 nov 2026</span></span>
+      <span><a href="metodo.html">Como ler as evidências</a></span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="Hóspede, início">
+        <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.4"></circle><path d="M10.6 10.6 20 20"></path><path d="m17 17 2-2"></path><path d="m14.4 14.4 2-2"></path></svg></span>
+        <span class="brand__text"><span class="brand__name" data-site="brand">Hóspede</span><span class="brand__sub" data-site="descriptor">Ecossistema hoteleiro</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu"><span></span></button>
+      <nav class="nav" id="site-nav" aria-label="Principal">
+        <a href="radar.html" data-nav="radar">Radar 30 dias</a>
+        <a href="benchmark.html" data-nav="benchmark">Benchmark</a>
+        <a href="brasil.html" data-nav="brasil">Brasil</a>
+        <a href="arquitetura.html" data-nav="arquitetura">Arquitetura</a>
+        <a href="escopo.html" data-nav="escopo">Escopo</a>
+        <a href="metodo.html" data-nav="metodo">Método</a>
+        <a href="fontes.html" data-nav="fontes">Fontes</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="section section--tight" data-rail-label="Brasil">
+      <div class="container">
+        <div class="section-head section-head--page">
+          <div>
+            <span class="index">BRASIL, REGULAÇÃO E OPERAÇÃO</span>
+            <h1>O Brasil não é um mercado. É um regime.</h1>
+          </div>
+          <p class="lede">FNRH, LGPD, Pix, cartão, NFS-e e IBS/CBS não são “integrações”. São condições de operação. Um PMS que nasce fora disso vira um sistema estrangeiro com tradutor local, e o tradutor sempre atrasa.</p>
+        </div>
+
+        <div class="callout callout--copper mb-5">
+          <strong>Isto não é parecer jurídico nem contábil</strong>
+          A página organiza evidência pública para decisão de produto. Não declara conformidade. Questões de LGPD, contratos, tributos e emissão fiscal precisam de validação profissional e de fonte oficial atualizada.
+        </div>
+
+        <div class="grid grid--4">
+          <div class="card"><span class="card__index">FNRH</span><h2>API 2.4.2</h2><p>Obrigatória desde 20/04/2026. Basic Auth, chave por estabelecimento e versão na URL.</p><div class="card__foot"><span class="chip chip--confirmed">Confirmado</span></div></div>
+          <div class="card"><span class="card__index">LGPD</span><h2>Dado sensível</h2><p>A FNRH coleta raça/etnia e deficiência. O SaaS é operador do hotel e suboperador do MTur.</p><div class="card__foot"><span class="chip chip--hypothesis">Hipótese</span></div></div>
+          <div class="card"><span class="card__index">PAGAMENTOS</span><h2>Tokenização</h2><p>PCI DSS 4.0.1. Guardar PAN aumenta o escopo; tokenizar desde o dia 1 reduz risco e troca de adquirente.</p><div class="card__foot"><span class="chip chip--confirmed">Confirmado</span></div></div>
+          <div class="card"><span class="card__index">FISCAL</span><h2>NFS-e + IBS/CBS</h2><p>Emissão é municipal. 2026 é ano de teste; hotelaria tem redução de 40% e crédito vedado ao adquirente.</p><div class="card__foot"><span class="chip chip--confirmed">Confirmado</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="index">01 / FNRH DIGITAL</span><h2>A restrição mais dura é técnica.</h2></div>
+          <p class="lede">A Ficha Nacional de Registro de Hóspedes deixou de ser formulário e virou API obrigatória. O PMS precisa transmitir estadia, hóspede e ficha, com credencial por estabelecimento e tolerância a mudança de versão.</p>
+        </div>
+
+        <div class="table-wrap" data-reveal>
+          <table class="matrix matrix--compact">
+            <caption>FNRH Digital, evidência oficial, consulta 28/11/2026</caption>
+            <thead><tr><th scope="col">Item</th><th scope="col">O que a fonte diz</th><th scope="col">Estado</th><th scope="col">O que exige do produto</th></tr></thead>
+            <tbody>
+              <tr><td>Versão vigente</td><td>API v2.4.2; v2.4, 2.3 e 2.2 ainda listadas; v1.3 será desativada. A página avisa que as APIs podem mudar.</td><td><span class="chip chip--confirmed">Confirmado</span></td><td>Adaptador versionado, flag por versão e monitoramento de changelog.</td></tr>
+              <tr><td>Autenticação</td><td>HTTP Basic (RFC 7617), chave por estabelecimento, TLS 1.2+, JSON UTF-8, versão na URL (<code>/v2</code>).</td><td><span class="chip chip--confirmed">Confirmado</span></td><td>Cofre de credenciais por tenant; nunca uma chave global.</td></tr>
+              <tr><td>Endpoints</td><td>Domínios; reservas (CRUD, check-in, check-out, no-show, cancelar, vincular); hóspedes; pessoas; fichas.</td><td><span class="chip chip--confirmed">Confirmado</span></td><td>Mapeamento explícito entre o modelo canônico e o schema da FNRH.</td></tr>
+              <tr><td>Homologação</td><td>Staging em <code>hom-lowcode.serpro.gov.br</code> com SSO gov.br; produção em <code>fnrh.turismo.serpro.gov.br</code>.</td><td><span class="chip chip--confirmed">Confirmado</span></td><td>Ambiente de teste com CPF real e trilha de evidência por versão.</td></tr>
+              <tr><td>Erros e paginação</td><td>200/400/401/403/404/500; <code>page_number</code> obrigatório, início em 1, tamanho 200; sem rate limit documentado.</td><td><span class="chip chip--confirmed">Confirmado</span></td><td>Backoff, retry idempotente, reconciliação e DLQ.</td></tr>
+              <tr><td>Prazo de transmissão</td><td>Não está na Portaria; remete ao Manual. Prevê contingência offline com regularização posterior.</td><td><span class="chip chip--pending">Pendente</span></td><td>Não prometer “tempo real” sem confirmar o prazo vigente.</td></tr>
+              <tr><td>Papéis e auditoria</td><td>MTur controlador; hotel operador; trilha de auditoria; ficha “Invalidada” preservada.</td><td><span class="chip chip--confirmed">Confirmado</span></td><td>Log de leitura e transmissão; retenção compatível com a obrigação.</td></tr>
+              <tr><td>Habilitação</td><td>Cadastur regular + CPF do responsável pela FNRH no Cadastur.</td><td><span class="chip chip--confirmed">Confirmado</span></td><td>Onboarding do hotel depende de terceiro; checklist no painel.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid grid--3 mt-5">
+          <div class="callout" data-reveal><strong>Vigência</strong>Portaria 41/2025 previa 90 dias; a Portaria 4/2026 mudou o art. 46 para 150 dias. Obrigatória desde 20/04/2026.</div>
+          <div class="callout" data-reveal><strong>Inconsistências oficiais</strong>A capa do PDF, o changelog e os exemplos cURL divergem em versão, URL base e início de paginação. O adaptador precisa tratar isso, não ignorar.</div>
+          <div class="callout" data-reveal><strong>Consequência de arquitetura</strong>Multi-tenant aqui não é só separar dados: é separar credenciais, estado de sincronização e versão de API por hotel.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--paper">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="index">02 / LGPD</span><h2>O dado sensível entra no check-in.</h2></div>
+          <p class="lede">A FNRH coleta raça/etnia e deficiência. Isso não é um campo opcional de perfil: é tratamento de dado sensível, com base legal específica, acesso restrito e log de leitura.</p>
+        </div>
+
+        <div class="grid grid--2 grid--start">
+          <div class="body">
+            <h3>Cadeia de responsabilidade</h3>
+            <p class="mt-3">A Portaria trata o Ministério do Turismo como controlador e o hotel como operador. O SaaS aparece como operador do hotel e suboperador do MTur. Isso muda o DPA, o canal do titular e quem notifica incidente.</p>
+            <div class="callout mt-3"><strong>Hipótese a validar</strong>O SaaS pode ser suboperador do MTur sem contrato direto com a União? O DPA precisa refletir a cadeia hotel → PMS → MTur.</div>
+            <h3 class="mt-5">O que o produto precisa provar</h3>
+            <ul class="mt-3">
+              <li>Base legal por finalidade, não por sistema.</li>
+              <li>Acesso a dado sensível por perfil, com log de leitura.</li>
+              <li>Retenção e eliminação documentadas, os prazos ainda dependem de norma não localizada.</li>
+              <li>Incidente: ANPD e titulares em até 3 dias úteis; operador informa o controlador.</li>
+              <li>Transferência internacional com cláusulas-padrão ou adequação da UE.</li>
+              <li>Prompt e log de IA com dado de hóspede são tratamento novo; exigem base, contrato e RIPD.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="card" data-reveal>
+              <span class="card__index">RISCO 01</span><h3>PII em WhatsApp</h3><p>Documento, cartão e dado de saúde trafegando em BSP de mensageria. Opt-in, template, retenção e contrato de operador precisam estar no desenho.</p>
+            </div>
+            <div class="card mt-3" data-reveal>
+              <span class="card__index">RISCO 02</span><h3>Token de PMS com escopo amplo</h3><p>Um agente com credencial de PMS pode lançar consumo ou alterar reserva. Escopo por ferramenta, audience por tenant e aprovação humana não são opcionais.</p>
+            </div>
+            <div class="card mt-3" data-reveal>
+              <span class="card__index">RISCO 03</span><h3>Credencial de acesso físico</h3><p>Mobile key tem impacto físico, não digital. Certificação por propriedade e revogação imediata precisam estar no contrato.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="index">03 / PAGAMENTOS</span><h2>O PMS não deve guardar cartão.</h2></div>
+          <p class="lede">A decisão de pagamento é de escopo, não de feature. Tokenizar desde o início reduz o PCI DSS, permite trocar de adquirente e tira o dado sensível do caminho da IA.</p>
+        </div>
+
+        <div class="grid grid--2 grid--start">
+          <div class="table-wrap" data-reveal>
+            <table class="matrix matrix--compact">
+              <caption>Pagamentos, requisitos e riscos</caption>
+              <thead><tr><th scope="col">Tema</th><th scope="col">O que sabemos</th><th scope="col">Decisão de produto</th></tr></thead>
+              <tbody>
+                <tr><td>Pix</td><td>Via PSP participante; Pix Automático obrigatório a quem oferta contas transacionais.</td><td>Suportar Pix e recorrência via PSP; não construir arranjo próprio.</td></tr>
+                <tr><td>Pix no crédito</td><td>Res. BCB 603/2026 exige autorização prévia e janela de 24h; vigência 01/07/2027.</td><td>Não prometer parcelamento em 2026; planejar o fluxo para 2027.</td></tr>
+                <tr><td>PCI DSS</td><td>v4.0.1 é a única versão ativa; 51 requisitos futuros obrigatórios desde 31/03/2025.</td><td>Nunca armazenar CVV ou trilha; PAN só em CDE; preferir tokenização.</td></tr>
+                <tr><td>Split</td><td>Repassar valores a hotéis pode caracterizar participante de arranjo.</td><td>Gateway faz o split contratual; SaaS não vira instituição de pagamento.</td></tr>
+                <tr><td>Conciliação</td><td>Depende do contrato do adquirente; conciliar por PaymentId/TID; pré-autorização.</td><td>Estado “recebido” só com confirmação da integração.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="body">
+            <h3>O erro clássico</h3>
+            <p class="mt-3">Guardar o cartão do hóspede “para garantir o no-show”. Isso coloca o PMS no escopo PCI inteiro, aumenta o custo de auditoria e cria um alvo que não precisa existir. O caminho é token do adquirente, com captura, pré-autorização e estorno no contrato.</p>
+            <div class="callout callout--copper mt-3"><strong>Pergunta que falta responder</strong>Quem absorve chargeback e fraude? Quem faz a conciliação de repasse? O contrato do gateway precisa dizer, não a interface.</div>
+            <h3 class="mt-5">Antifraude</h3>
+            <p class="mt-3">3DS2, indicador de fraude por transação e devolução estão em evolução no arranjo. “Antifraude certificado” é uma promessa que nenhum PMS deveria fazer sozinho.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--paper">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="index">04 / FISCAL</span><h2>2026 é ano de teste. A nota já mudou.</h2></div>
+          <p class="lede">NFS-e é obrigação municipal; o padrão nacional é infraestrutura comum. A NT 009/2026 já inclui IBS/CBS, e hotelaria tem regime próprio. Dizer “o sistema emite nota” sem qualificar é vender o que não se controla.</p>
+        </div>
+
+        <div class="grid grid--3">
+          <div class="card" data-reveal><span class="card__index">NFS-e</span><h3>Emissor é municipal</h3><p>O PMS integra; não substitui a prefeitura. O padrão nacional varia por município e exige adaptador fiscal.</p><div class="card__foot"><span class="chip chip--pending">Pendente</span></div></div>
+          <div class="card" data-reveal><span class="card__index">IBS/CBS</span><h3>Campos novos</h3><p>NT 009/2026 cria <code>gIBSCBS</code>, notas de ajuste, <code>cIndOp</code>, CNPJ alfanumérico e <code>gPgtoVinc</code>.</p><div class="card__foot"><span class="chip chip--confirmed">Confirmado</span></div></div>
+          <div class="card" data-reveal><span class="card__index">HOTELARIA</span><h3>Regime próprio</h3><p>Base = valor da operação; alíquotas −40%; crédito vedado ao adquirente. A&B segue bares e restaurantes.</p><div class="card__foot"><span class="chip chip--confirmed">Confirmado</span></div></div>
+        </div>
+
+        <div class="grid grid--2 mt-5">
+          <div class="callout" data-reveal><strong>2026</strong>IBS 0,1% e CBS 0,9%; recolhimento dispensado se as acessórias estiverem em dia, mantidos PIS/COFINS. Destacar errado gera rejeição.</div>
+          <div class="callout" data-reveal><strong>O que não fechou</strong>Retenções de IR/CSLL/PIS/COFINS/INSS, EFD-Reinf, DCTFWeb e Simples dependem do regime e da natureza. Fechar com contador antes de calcular.</div>
+        </div>
+
+        <div class="callout callout--copper mt-5"><strong>Limite de linguagem</strong>Não afirmamos que o produto “emite NFS-e” até haver integração municipal validada, contrato e teste. O correto nesta fase é “integra com provedor fiscal e com o padrão municipal”, com escopo documentado.</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="index">05 / CHECKLIST</span><h2>O que levar para advogado e contador.</h2></div>
+          <p class="lede">Estas perguntas não se resolvem com pesquisa de produto. Elas precisam de parecer e de contrato.</p>
+        </div>
+
+        <div class="grid grid--2">
+          <div class="body">
+            <h3>LGPD e contratos</h3>
+            <ol class="mt-3">
+              <li>Quem é controlador de cada base: hóspede, conta SaaS, FNRH? O DPA reflete hotel → PMS → MTur?</li>
+              <li>O SaaS pode ser suboperador do MTur sem contrato direto com a União?</li>
+              <li>O art. 7º, II alcança dado sensível via art. 11, II, para raça/etnia e deficiência?</li>
+              <li>Quem responde por incidente, hotel ou SaaS, e como cumprir os 3 dias úteis?</li>
+              <li>Cláusulas-padrão da Res. 19/2024 bastam para nuvem fora do Brasil, ou usar a adequação da UE?</li>
+              <li>Log/prompt de IA com dado de hóspede é tratamento novo? Exige RIPD?</li>
+              <li>Split para hotéis caracteriza o SaaS como participante de arranjo?</li>
+              <li>Podemos usar “FNRH integrado” sem implicar endosso do MTur?</li>
+            </ol>
+          </div>
+          <div class="body">
+            <h3>Fiscal</h3>
+            <ol class="mt-3">
+              <li>Regime do cliente e efeito em NFS-e, retenções e IBS/CBS?</li>
+              <li>O município já aderiu ao padrão nacional e exige os campos de IBS/CBS?</li>
+              <li>Como separar diária, A&amp;B e serviços sem perder a redução de 40%?</li>
+              <li>Que retenções incidem sobre hospedagem e sobre a mensalidade do SaaS?</li>
+              <li>Quais acessórias garantem a dispensa de recolhimento de 2026 (art. 348, §1º)?</li>
+              <li>Locação por temporada até 90 dias entra como hotelaria na nossa vertical?</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div><a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.4"></circle><path d="M10.6 10.6 20 20"></path><path d="m17 17 2-2"></path><path d="m14.4 14.4 2-2"></path></svg></span><span class="brand__text"><span class="brand__name" data-site="brand">Hóspede</span><span class="brand__sub">Ecossistema hoteleiro</span></span></a><p class="small mt-3">Pesquisa e definição de produto. Nome de trabalho; a marca definitiva é uma decisão em aberto.</p></div>
+        <div><h3>Dossiê</h3><ul><li><a href="radar.html">Radar 30 dias</a></li><li><a href="benchmark.html">Benchmark</a></li><li><a href="brasil.html">Brasil</a></li><li><a href="arquitetura.html">Arquitetura</a></li></ul></div>
+        <div><h3>Operação</h3><ul><li><a href="escopo.html">Escopo e gates</a></li><li><a href="metodo.html">Método e evidências</a></li><li><a href="fontes.html">Registro de fontes</a></li><li><a href="https://github.com/killermk/hospede" target="_blank" rel="noopener">Repositório do site ↗</a></li></ul></div>
+      </div>
+      <div class="site-footer__bottom"><span>© <span data-year>2026</span> Hóspede, pesquisa interna</span><span>Link permanente: <a href="https://killermk.github.io/hospede/">killermk.github.io/hospede</a></span></div>
+    </div>
+  </footer>
+</body>
+</html>

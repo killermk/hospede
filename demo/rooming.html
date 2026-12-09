@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="santuario">
+<head><meta name="publicado-para-ver" content="09/12/2026 00:06 (Brasília), GitHub Pages, commit cce915c">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' data: blob: https://raw.githubusercontent.com https://api.github.com https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; worker-src 'self' blob: https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Rooming list · Operação Consagrado</title>
+  <meta name="description" content="Rooming list completa: grupos, pessoas, importação, alocação por família, quartos, realocação e histórico.">
+  <meta name="theme-color" content="#14120f">
+  <link rel="icon" href="assets/img/icon-192.png" type="image/png">
+  <link rel="preload" href="assets/fonts/cinzel-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/noir.css">
+  <link rel="stylesheet" href="assets/css/noir-motion.css">
+  <link rel="stylesheet" href="assets/css/noir-pms.css">
+  <link rel="stylesheet" href="assets/css/noir-rooming.css">
+  <script src="assets/js/shell.js" defer></script>
+  <script src="assets/js/demo-store.js" defer></script>
+  <script src="assets/js/fullscreen.js" defer></script>
+  <script src="assets/js/motion.js" defer></script>
+  <script src="assets/js/rooming.js" defer></script>
+</head>
+<body data-chrome="ops" data-role="recepcao" data-demo="true">
+  <div class="demo-bar-slot" aria-hidden="true"></div>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <main class="rooming-page" id="conteudo">
+    <div class="container">
+      <header class="rooming-head">
+        <div>
+          <p class="pms-top__eyebrow">Romarias · rooming list</p>
+          <h1>Rooming list</h1>
+          <p class="rooming-sub">Grupos, pessoas e quartos na mesma mesa. Importe, revise, aloque por família, realoque e deixe o Guia do hóspede atualizado. Nenhum arquivo sai do navegador.</p>
+        </div>
+        <div class="rooming-actions">
+          <a class="pms-btn" href="romarias.html?tenant=consagrado">Romarias</a>
+          <button class="pms-btn" type="button" id="rm-undo" disabled>Desfazer</button>
+          <button class="pms-btn pms-btn--primary" type="button" id="rm-save">Salvar rooming</button>
+        </div>
+      </header>
+      <div class="rm-statusbar">
+        <div><strong id="rm-group-name">—</strong><span id="rm-group-meta">—</span></div>
+        <span id="rm-version" class="rm-version">—</span>
+        <span id="rm-dirty" class="rm-dirty" hidden>Alterações não salvas</span>
+      </div>
+      <nav class="rm-tabs" role="tablist" aria-label="Rooming list">
+        <button class="rm-tab" type="button" role="tab" id="rm-tab-groups" aria-controls="rm-panel-groups" aria-selected="true" data-rm-tab="groups">Grupos</button>
+        <button class="rm-tab" type="button" role="tab" id="rm-tab-people" aria-controls="rm-panel-people" aria-selected="false" data-rm-tab="people">Pessoas</button>
+        <button class="rm-tab" type="button" role="tab" id="rm-tab-rooms" aria-controls="rm-panel-rooms" aria-selected="false" data-rm-tab="rooms">Quartos</button>
+      </nav>
+      <div id="rm-feedback" class="rm-feedback" role="status" aria-live="polite"></div>
+
+      <section class="rm-panel" id="rm-panel-groups" role="tabpanel" aria-labelledby="rm-tab-groups" data-rm-panel="groups">
+        <div class="rm-toolbar">
+          <label class="rm-search"><span class="sr-only">Buscar grupo</span><input class="input" id="rm-group-search" type="search" placeholder="Buscar grupo, cidade ou contato"></label>
+          <button class="pms-btn pms-btn--primary" type="button" id="new-group">Novo grupo</button>
+        </div>
+        <div id="rm-groups" class="rm-group-grid"></div>
+      </section>
+
+      <section class="rm-panel" id="rm-panel-people" role="tabpanel" aria-labelledby="rm-tab-people" data-rm-panel="people" hidden>
+        <div class="rm-toolbar">
+          <div class="rm-filters">
+            <label class="rm-field"><span>Filtro</span><select class="select" id="rm-filter"><option value="all">Todos</option><option value="unassigned">Sem quarto</option><option value="accessible">Acessibilidade</option></select></label>
+            <label class="rm-field"><span>Família</span><select class="select" id="rm-family-filter"><option value="">Todas</option></select></label>
+          </div>
+          <div class="rm-toolbar__actions">
+            <button class="pms-btn" type="button" id="toggle-import">Importar lista</button>
+            <button class="pms-btn" type="button" id="rm-export">Exportar lista</button>
+            <a class="pms-btn" id="rm-governance-link" href="pms.html?tenant=consagrado&panel=housekeeping">Governança</a>
+            <button class="pms-btn pms-btn--primary" type="button" id="add-person">Adicionar pessoa</button>
+          </div>
+        </div>
+        <div class="rm-people-layout">
+          <div class="rm-people-main">
+            <div id="rm-selected" class="rm-selected" hidden></div>
+            <div id="rm-room-dock" class="rm-room-dock" hidden></div>
+            <div class="rm-table-wrap" role="region" aria-label="Lista de pessoas do grupo" tabindex="0">
+              <table class="rm-table">
+                <thead><tr><th>Pessoa</th><th>Família</th><th>Tipo</th><th>Necessidade</th><th>Quarto</th><th>Status</th><th>Ações</th></tr></thead>
+                <tbody id="rm-people"><tr><td colspan="7" class="rm-empty">Nenhuma pessoa na lista.</td></tr></tbody>
+              </table>
+            </div>
+            <p class="rm-count" id="rm-person-count"></p>
+          </div>
+          <aside class="rm-summary" aria-label="Resumo do grupo">
+            <div class="rm-summary__head"><h2>Resumo</h2><span id="rm-summary-tag">—</span></div>
+            <div id="rm-summary"></div>
+            <div class="rm-summary__head"><h2>Sem quarto</h2><span id="rm-unassigned-count">0</span></div>
+            <div id="rm-unassigned-list" class="rm-unassigned-list"></div>
+            <div class="rm-summary__head"><h2>Famílias</h2><span id="rm-family-count">0</span></div>
+            <div id="rm-family-list" class="rm-family-list"></div>
+            <div class="rm-summary__head"><h2>Histórico</h2><span id="rm-history-count">0</span></div>
+            <div id="rm-history" class="rm-family-list"></div>
+          </aside>
+        </div>
+        <section class="rm-import" id="rm-import-panel" aria-labelledby="rm-import-title" hidden>
+          <div class="rm-import__head"><h2 id="rm-import-title">Importar e revisar</h2><button class="rm-close" type="button" id="close-import" aria-label="Fechar importação">×</button></div>
+          <div class="rm-import__grid">
+            <label class="rm-drop" id="rm-drop" for="rm-file" tabindex="0" role="button">
+              <strong>Arraste a lista ou escolha o arquivo</strong>
+              <span>TXT, MD, CSV, XLSX, DOCX, PDF, PNG ou JPG · até 10 MB</span>
+              <input id="rm-file" type="file" accept=".txt,.md,.csv,.xlsx,.docx,.pdf,.png,.jpg,.jpeg" hidden>
+            </label>
+            <div>
+              <label class="rm-paste-label" for="rm-paste">Ou cole a lista</label>
+              <textarea class="textarea" id="rm-paste" placeholder="nome;familia;tipo;necessidade&#10;Marina Duarte;Duarte;adulto;&#10;João Duarte;Duarte;adulto;"></textarea>
+              <div class="rm-import__actions">
+                <button class="pms-btn" type="button" id="rm-sample">Carregar exemplo</button>
+                <button class="pms-btn" type="button" id="rm-parse">Ler lista</button>
+                <button class="pms-btn" type="button" id="rm-download">Baixar modelo</button>
+                <span id="rm-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </div>
+          <p class="rm-hint">XLSX, DOCX, PDF e OCR usam bibliotecas de CDN e podem falhar offline. PDF escaneado e foto pedem revisão. Use dados fictícios nesta demonstração; o arquivo não é enviado ao servidor.</p>
+          <div class="rm-table-wrap rm-import__preview" role="region" aria-label="Prévia da importação" tabindex="0">
+            <table class="rm-table">
+              <thead><tr><th>Prévia</th><th>Família</th><th>Tipo</th><th>Necessidade</th><th>Aviso</th></tr></thead>
+              <tbody id="rm-import-preview"><tr><td colspan="5" class="rm-empty">Nenhuma lista lida.</td></tr></tbody>
+            </table>
+          </div>
+          <div class="rm-import__foot">
+            <span id="rm-import-count">—</span>
+            <div>
+              <button class="pms-btn" type="button" id="rm-import-add" disabled>Adicionar à lista</button>
+              <button class="pms-btn pms-btn--primary" type="button" id="rm-import-replace" disabled>Substituir lista</button>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="rm-panel" id="rm-panel-rooms" role="tabpanel" aria-labelledby="rm-tab-rooms" data-rm-panel="rooms" hidden>
+        <div class="rm-toolbar">
+          <div class="rm-filters">
+            <span class="rm-field"><span>Bloco</span><strong id="rm-block-count" class="rm-block-count">—</strong></span>
+            <button class="pms-btn" type="button" id="rm-edit-block">Editar bloco</button>
+          </div>
+          <div class="rm-toolbar__actions">
+            <button class="pms-btn" type="button" id="rm-reoptimize">Reotimizar</button>
+            <button class="pms-btn pms-btn--primary" type="button" id="rm-allocate">Alocar automático</button>
+          </div>
+        </div>
+        <p class="rm-room-summary" id="rm-room-summary"></p>
+        <div id="rm-selected-room" class="rm-selected" hidden></div>
+        <div id="rm-floors" class="rm-floors"></div>
+      </section>
+    </div>
+  </main>
+  <dialog class="rm-dialog" id="group-dialog" aria-labelledby="group-dialog-title">
+    <form method="dialog" class="rm-form" id="group-form">
+      <div class="rm-dialog__head"><h2 id="group-dialog-title">Novo grupo</h2><button class="rm-close" type="button" data-close-group aria-label="Fechar">×</button></div>
+      <div class="rm-form__grid">
+        <label class="rm-field rm-field--wide"><span>Nome do grupo</span><input class="input" name="name" required maxlength="70" placeholder="Ex.: Romaria de Taubaté"></label>
+        <label class="rm-field"><span>Paróquia ou organização</span><input class="input" name="parish" maxlength="60"></label>
+        <label class="rm-field"><span>Cidade</span><input class="input" name="city" maxlength="50"></label>
+        <label class="rm-field"><span>Contato</span><input class="input" name="contact" maxlength="60"></label>
+        <label class="rm-field"><span>Telefone</span><input class="input" name="contactPhone" maxlength="20"></label>
+        <label class="rm-field"><span>Check-in</span><input class="input" name="checkin" type="date" required></label>
+        <label class="rm-field"><span>Check-out</span><input class="input" name="checkout" type="date" required></label>
+        <label class="rm-field"><span>Pessoas previstas</span><input class="input" name="pax" type="number" min="0" step="1"></label>
+        <label class="rm-field"><span>Ônibus</span><input class="input" name="busCount" type="number" min="1" step="1"></label>
+        <label class="rm-field"><span>Status</span><select class="select" name="status"><option>Programada</option><option>Pré-reserva</option><option>Solicitação</option><option>Em rota</option><option>No hotel</option><option>Encerrado</option></select></label>
+        <label class="rm-field rm-field--wide"><span>Bloco de quartos</span><input class="input" name="roomNumbers" placeholder="Ex.: 101-116, 201-208, 409-412"><small class="rm-hint">Separe por vírgula; intervalos com hífen.</small></label>
+        <label class="rm-field rm-field--wide"><span>Observações</span><input class="input" name="notes" maxlength="120" placeholder="Opcional"></label>
+      </div>
+      <div class="rm-dialog__foot"><button class="pms-btn" type="button" data-close-group>Cancelar</button><button class="pms-btn pms-btn--primary" type="submit">Salvar grupo</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="rm-dialog" id="person-dialog" aria-labelledby="person-dialog-title">
+    <form method="dialog" class="rm-form" id="person-form">
+      <div class="rm-dialog__head"><h2 id="person-dialog-title">Nova pessoa</h2><button class="rm-close" type="button" data-close-person aria-label="Fechar">×</button></div>
+      <div class="rm-form__grid">
+        <label class="rm-field rm-field--wide"><span>Nome</span><input class="input" name="name" required maxlength="70"></label>
+        <label class="rm-field"><span>Família</span><input class="input" name="family" maxlength="50" placeholder="Sobrenome ou grupo"></label>
+        <label class="rm-field"><span>Tipo</span><select class="select" name="type"><option>adulto</option><option>criança</option><option>idoso</option></select></label>
+        <label class="rm-field"><span>Idade</span><input class="input" name="age" type="number" min="0" max="120"></label>
+        <label class="rm-field"><span>Documento</span><input class="input" name="doc" maxlength="30"></label>
+        <label class="rm-field"><span>Telefone</span><input class="input" name="phone" maxlength="20"></label>
+        <label class="rm-field"><span>Necessidade</span><select class="select" name="need"><option value="">Nenhuma</option><option value="acessível">Acessível</option><option value="berço">Berço</option><option value="camas separadas">Camas separadas</option><option value="andar baixo">Andar baixo</option><option value="observação">Observação</option></select></label>
+        <label class="rm-field"><span>Quarto</span><select class="select" name="room" id="person-room"></select></label>
+        <label class="rm-field"><span>Status</span><select class="select" name="status"><option>Pendente</option><option>Confirmado</option><option>No-show</option><option>Cancelado</option></select></label>
+        <label class="rm-field rm-field--wide"><span>Observação</span><input class="input" name="notes" maxlength="120"></label>
+      </div>
+      <div class="rm-dialog__foot"><button class="pms-btn" type="button" data-close-person>Cancelar</button><button class="pms-btn pms-btn--primary" type="submit">Salvar pessoa</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="rm-dialog" id="block-dialog" aria-labelledby="block-dialog-title">
+    <form method="dialog" class="rm-form" id="block-form">
+      <div class="rm-dialog__head"><h2 id="block-dialog-title">Bloco de quartos</h2><button class="rm-close" type="button" data-close-block aria-label="Fechar">×</button></div>
+      <label class="rm-field"><span>Quartos do grupo</span><textarea class="textarea" name="roomNumbers" rows="4" placeholder="101-116, 201-208, 409-412"></textarea></label>
+      <p class="rm-hint">Use vírgulas e intervalos. Quartos em manutenção ficam fora da alocação.</p>
+      <div class="rm-dialog__foot"><button class="pms-btn" type="button" data-close-block>Cancelar</button><button class="pms-btn pms-btn--primary" type="submit">Salvar bloco</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

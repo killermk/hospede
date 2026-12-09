@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta name="publicado-para-ver" content="09/12/2026 00:06 (Brasília), GitHub Pages, commit cce915c">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Radar 30 dias | Hóspede</title>
+  <meta name="description" content="O que mudou na hotelaria e na tecnologia hoteleira entre 29 de outubro e 28 de novembro de 2026, com evidência e data.">
+  <meta name="theme-color" content="#0f141b">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/motion.css">
+  <link rel="stylesheet" href="assets/backofhouse.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+<!--
+THESIS: Um dossiê de operação hoteleira que se lê como o board da madrugada, não como um site institucional de imobiliária.
+OWN-WORLD: Ardósia #0f141b, papel #f1eadf, âmbar #f0a33a, Barlow Condensed + Archivo; trilho de seções, folio de run sheet, etiquetas de estado e vendor board.
+STORY: O leitor entende que o produto é um PMS local-first com API internacional, vê a evidência e sabe quais decisões faltam.
+FIRST VIEWPORT: Faixa escura com manchete condensada, leitura de escopo em quatro colunas e folio de status em papel; o trilho de seções ancora a navegação.
+FORM: Back of House, sala de operações; seed dbb5c306.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
+-->
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <div class="topline" role="region" aria-label="Status da pesquisa">
+    <div class="container topline__inner">
+      <span>Pesquisa aberta, Fase 0, atualizado <span data-site="updated">28 nov 2026</span></span>
+      <span><a href="metodo.html">Como ler as evidências</a></span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="Hóspede, início">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="8" cy="8" r="3.4"></circle>
+            <path d="M10.6 10.6 20 20"></path>
+            <path d="m17 17 2-2"></path>
+            <path d="m14.4 14.4 2-2"></path>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name" data-site="brand">Hóspede</span>
+          <span class="brand__sub" data-site="descriptor">Ecossistema hoteleiro</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu"><span></span></button>
+      <nav class="nav" id="site-nav" aria-label="Principal">
+        <a href="radar.html" data-nav="radar">Radar 30 dias</a>
+        <a href="benchmark.html" data-nav="benchmark">Benchmark</a>
+        <a href="brasil.html" data-nav="brasil">Brasil</a>
+        <a href="arquitetura.html" data-nav="arquitetura">Arquitetura</a>
+        <a href="escopo.html" data-nav="escopo">Escopo</a>
+        <a href="metodo.html" data-nav="metodo">Método</a>
+        <a href="fontes.html" data-nav="fontes">Fontes</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="section section--tight" data-rail-label="Radar">
+      <div class="container">
+        <div class="section-head section-head--page">
+          <div>
+            <span class="index">RADAR, <span data-site="window">29 out a 28 nov 2026</span></span>
+            <h1>O que mudou em 30 dias.</h1>
+          </div>
+          <p class="lede">Uma leitura datada de anúncios, lançamentos, pilotos, parcerias e mudanças de contrato. O objetivo não é listar notícia: é separar sinal de marketing e identificar o que muda a nossa decisão.</p>
+        </div>
+
+        <div class="callout callout--copper mb-5">
+          <strong>Regra de leitura</strong>
+          “Disponível” significa que o fornecedor declara operação; “piloto” e “anúncio” não são disponibilidade geral. Nenhum item aqui foi testado por nós. A data é a da publicação, não a do acontecimento.
+        </div>
+
+        <div class="cluster mb-3">
+          <span class="small" data-radar-count aria-live="polite">18 sinais</span>
+          <span class="small">Filtre por tema</span>
+        </div>
+        <div class="filter-bar" data-radar-filters aria-label="Filtrar radar por tema"></div>
+        <h2 class="sr-only">Sinais da janela</h2>
+        <div class="radar" data-radar></div>
+        <noscript><p class="callout mt-4">Ative o JavaScript para ver a lista filtrável. Os sinais também estão resumidos na página inicial e no registro de fontes.</p></noscript>
+      </div>
+    </section>
+
+    <section class="section section--paper" data-rail-label="Sinais">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="index">LEITURA</span>
+            <h2>Três sinais que sobrevivem ao ruído.</h2>
+          </div>
+          <p class="lede">A maior parte dos anúncios é incremental. Três movimentos mudam o tabuleiro para quem está construindo um PMS agora.</p>
+        </div> 
+
+        <div class="grid grid--3">
+          <article class="card" data-reveal>
+            <span class="card__index">01 / PERMISSÃO</span>
+            <h3>O conector virou contrato de confiança</h3>
+            <p>Os conectores mais maduros da janela não vendem “IA que faz tudo”. Vendem escopo: leitura por papel, escrita em dois passos, revalidação de disponibilidade, log por chamada e desconexão pelo cliente. Hostbase, Guest Logic e Frontdesko são exemplos melhores do que qualquer demo de chatbot.</p>
+            <div class="card__foot"><span>MCP, governança</span><span class="chip chip--confirmed">Confirmado</span></div>
+          </article>
+          <article class="card" data-reveal>
+            <span class="card__index">02 / DISTRIBUIÇÃO</span>
+            <h3>O canal está fechado para novos provedores</h3>
+            <p>O Booking.com declara novas integrações pausadas. A Expedia aplica caso a caso. O Google homologa feed, não PMS. Para um produto novo, a pergunta não é “qual API implementar”, é “qual parceiro certificado usar” e “qual inventário próprio vale a pena”.</p>
+            <div class="card__foot"><span>OTA, contrato</span><span class="chip chip--blocked">Restrição</span></div>
+          </article>
+          <article class="card" data-reveal>
+            <span class="card__index">03 / OPERAÇÃO</span>
+            <h3>A IA está entrando no fluxo, não na vitrine</h3>
+            <p>Planet (piloto), Newhotel, Septeo e GMS colocam o assistente dentro do PMS para consultar e executar tarefas. A diferença entre um produto sério e um demo é o que acontece quando a ação falha: rollback, confirmação, auditoria e fallback humano.</p>
+            <div class="card__foot"><span>PMS, IA</span><span class="chip chip--hypothesis">Hipótese</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-rail-label="Marcos">
+      <div class="container container--narrow">
+        <span class="index">FORA DA JANELA, REVALIDADO</span>
+        <h2 class="mt-2">Quatro marcos anteriores que continuam importantes.</h2>
+        <p class="lede mt-3">Eles não entram na contagem de 30 dias, mas foram conferidos na fonte e sustentam o diagnóstico.</p>
+
+        <div class="source-list mt-5">
+          <article class="source">
+            <div class="source__date">26/10/2026</div>
+            <div class="source__title"><a href="https://www.hotel-online.com/news/cloudbeds-brings-hotel-outlets-onto-its-unified-platform-with-new-pos" target="_blank" rel="noopener">Cloudbeds POS entra em piloto</a><div class="source__meta">Hotel Online, anúncio, consulta 28/11/2026</div></div>
+            <div class="source__meta">POS mobile nativo para restaurantes, bares, spas e lojas; pedido, pagamento, lançamento no folio e relatório. Disponível como piloto para clientes selecionados, não GA.</div>
+          </article>
+          <article class="source">
+            <div class="source__date">19/10/2026</div>
+            <div class="source__title"><a href="https://www.roommaster.com/news/introducing-roommaster-ai-connector-now-your-ai-assistant-knows-your-hotel" target="_blank" rel="noopener">roommaster AI Connector via MCP</a><div class="source__meta">roommaster, anúncio, consulta 28/11/2026</div></div>
+            <div class="source__meta">Conecta dados do PMS a ChatGPT, Claude, Copilot e Gemini; disponível para hotéis elegíveis na versão reformulada do PMS. Escopo de leitura/escrita não detalhado no anúncio.</div>
+          </article>
+          <article class="source">
+            <div class="source__date">27/10/2026</div>
+            <div class="source__title"><a href="https://www.hotel-online.com/news/avaloras-vaia-agentic-ai-assistant-integrates-with-yipy-to-create-a-centralized-information-database-for-hotels" target="_blank" rel="noopener">Avalora VAIA integra Yipy</a><div class="source__meta">Hotel Online, anúncio, consulta 28/11/2026</div></div>
+            <div class="source__meta">Centraliza padrões operacionais e os distribui por voz, texto, chat, e-mail e WhatsApp. O valor está na fonte única de verdade operacional, não no agente.</div>
+          </article>
+          <article class="source">
+            <div class="source__date">24/09/2026</div>
+            <div class="source__title"><a href="https://www.appsistemas.com.br/noticias/hits-pms-apresenta-conexao-via-mcp-na-equipotel-2026/" target="_blank" rel="noopener">HITS PMS apresenta conexão via MCP</a><div class="source__meta">APP Sistemas, anúncio em feira, consulta 28/11/2026</div></div>
+            <div class="source__meta">Conexão do PMS brasileiro com a IA escolhida pelo hotel, apresentada na Equipotel 2026 (15-18/09). Não há documentação pública de escopos, autenticação ou disponibilidade geral.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <a class="brand" href="index.html">
+            <span class="brand__mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.4"></circle><path d="M10.6 10.6 20 20"></path><path d="m17 17 2-2"></path><path d="m14.4 14.4 2-2"></path></svg>
+            </span>
+            <span class="brand__text"><span class="brand__name" data-site="brand">Hóspede</span><span class="brand__sub">Ecossistema hoteleiro</span></span>
+          </a>
+          <p class="small mt-3">Pesquisa e definição de produto. Nome de trabalho; a marca definitiva é uma decisão em aberto.</p>
+        </div>
+        <div><h3>Dossiê</h3><ul><li><a href="radar.html">Radar 30 dias</a></li><li><a href="benchmark.html">Benchmark</a></li><li><a href="brasil.html">Brasil</a></li><li><a href="arquitetura.html">Arquitetura</a></li></ul></div>
+        <div><h3>Operação</h3><ul><li><a href="escopo.html">Escopo e gates</a></li><li><a href="metodo.html">Método e evidências</a></li><li><a href="fontes.html">Registro de fontes</a></li><li><a href="https://github.com/killermk/hospede" target="_blank" rel="noopener">Repositório do site ↗</a></li></ul></div>
+      </div>
+      <div class="site-footer__bottom"><span>© <span data-year>2026</span> Hóspede, pesquisa interna</span><span>Link permanente: <a href="https://killermk.github.io/hospede/">killermk.github.io/hospede</a></span></div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="santuario">
+<head><meta name="publicado-para-ver" content="09/12/2026 00:06 (Brasília), GitHub Pages, commit cce915c">
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://raw.githubusercontent.com https://api.github.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Hotel Consagrado · Aparecida, SP</title>
+  <meta name="description" content="A 200 metros do Santuário Nacional, operação demonstrativa de 80 quartos (número informado pelo proprietário; a ficha pública informa 20), café da manhã incluso e uma equipe acostumada a receber romarias.">
+  <meta name="theme-color" content="#14120f">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/icon-192.png">
+  <link rel="stylesheet" href="assets/css/noir.css">
+  <link rel="stylesheet" href="assets/css/noir-motion.css">
+  <link rel="stylesheet" href="assets/css/vendor/leaflet.css">
+  <link rel="stylesheet" href="assets/css/noir-hotel.css">
+  <script src="assets/js/shell.js" defer></script>
+  <script src="assets/js/vendor/qrcode.js" defer></script>
+  <script src="assets/js/vendor/leaflet.js" defer></script>
+  <script src="assets/js/demo-store.js" defer></script>
+  <script src="assets/js/fullscreen.js" defer></script>
+  <script src="assets/js/motion.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+</head>
+<body data-chrome="guest" data-demo="true">
+  <div class="demo-bar-slot" aria-hidden="true"></div>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <main id="conteudo">
+    <section class="hotel-hero" id="hotel-hero" style="background-image:url('assets/img/consagrado-deluxe.jpg')">
+      <header class="hotel-header">
+        <div class="container hotel-header__inner">
+          <a class="hotel-brand" href="site.html">
+            <span class="hotel-brand__mark" aria-hidden="true" data-brand-mark>H</span>
+            <span data-brand-name>Hotel Consagrado</span>
+          </a>
+          <nav class="hotel-nav" aria-label="Navegação do hotel">
+            <a href="#acomodacoes">Acomodações</a>
+            <a href="#experiencias">Experiências</a>
+            <a href="#grupos">Grupos</a>
+            <a href="#localizacao">Localização</a>
+            <a href="#avaliacoes">Avaliações</a>
+            <a href="app.html?tenant=consagrado" data-app-link="app">Minha estadia</a>
+          </nav>
+          <a class="btn btn--small hotel-header__cta" href="#reservar" data-open-booking>Reservar</a>
+          <button class="hotel-menu" type="button" aria-label="Abrir menu do hotel" aria-expanded="false" aria-controls="hotel-menu">☰</button>
+        </div>
+        <nav class="hotel-nav hidden" id="hotel-menu" aria-label="Menu do hotel">
+          <a href="#acomodacoes">Acomodações</a>
+          <a href="#experiencias">Experiências</a>
+          <a href="#grupos">Grupos</a>
+          <a href="#localizacao">Localização</a>
+          <a href="#avaliacoes">Avaliações</a>
+          <a href="app.html?tenant=consagrado" data-app-link="app">Minha estadia</a>
+        </nav>
+      </header>
+
+      <div class="container hotel-hero__inner">
+        <p class="hotel-hero__kicker"><span data-brand-descriptor>Hotel em Aparecida · a 200 m do Santuário</span></p>
+        <h1 id="hero-title">A fé chega. O descanso começa aqui.</h1>
+        <p class="lede" id="hero-subtitle">80 quartos, café da manhã farto e uma equipe que recebe como família. O Consagrado fica a poucos passos do Santuário Nacional.</p>
+        <span class="hotel-hero__location" id="hero-location">Aparecida, SP</span>
+
+        <form class="booking-bar" id="search-form" aria-label="Consultar disponibilidade">
+          <div class="field">
+            <label for="search-checkin">Check-in</label>
+            <input class="input" id="search-checkin" name="checkin" type="date" required>
+          </div>
+          <div class="field">
+            <label for="search-checkout">Check-out</label>
+            <input class="input" id="search-checkout" name="checkout" type="date" required>
+          </div>
+          <div class="field">
+            <label for="search-guests">Hóspedes</label>
+            <select class="select" id="search-guests" name="guests">
+              <option value="1">1 hóspede</option>
+              <option value="2" selected>2 hóspedes</option>
+              <option value="3">3 hóspedes</option>
+              <option value="4">4 hóspedes</option>
+            </select>
+          </div>
+          <button class="btn" type="submit">Ver disponibilidade</button>
+        </form>
+        <p class="hotel-hero__note">Operação demonstrativa: 80 quartos informados pelo proprietário, ainda a validar. A ficha pública do hotel informa 20 quartos.</p>
+        <p class="hotel-hero__scroll"><span>Reserva de demonstração</span><span>Disponibilidade ilustrativa</span><span>Sem cobrança real</span></p>
+      </div>
+    </section>
+
+    <section class="hotel-section" id="sobre">
+      <div class="container about-grid">
+        <div class="about-grid__photos" data-reveal>
+          <div class="photo"><img id="about-photo-1" src="assets/img/consagrado-lobby.jpg" alt="Circulação do Hotel Consagrado"></div>
+          <div class="photo"><img id="about-photo-2" src="assets/img/consagrado-breakfast.jpg" alt="Café da manhã do Hotel Consagrado"></div>
+        </div>
+        <div data-reveal>
+          <p class="section-head__note">A casa</p>
+          <h2 id="about-title" class="mt-2">Um hotel de verdade para quem vem em peregrinação.</h2>
+          <p class="body mt-3" id="about-text"></p>
+          <div class="about-stats" id="about-stats"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hotel-section hotel-section--surface" id="acomodacoes">
+      <div class="container">
+        <div class="hotel-section__head">
+          <div>
+            <p class="section-head__note">Acomodações</p>
+            <h2 class="mt-2">Quartos para dormir com a janela aberta.</h2>
+          </div>
+          <p class="lede">Tarifas por noite, café da manhã incluído e condições claras. Valores, metragens e comodidades de demonstração; a disponibilidade é ilustrativa.</p>
+        </div>
+        <div class="rooms-grid" id="rooms-grid"></div>
+      </div>
+    </section>
+
+    <section class="hotel-section" id="experiencias">
+      <div class="container">
+        <div class="hotel-section__head">
+          <div>
+            <p class="section-head__note">Experiências</p>
+            <h2 class="mt-2">O dia não termina no quarto.</h2>
+          </div>
+          <p class="lede">Experiências operadas pelo hotel, com reserva na recepção ou pelo concierge digital.</p>
+        </div>
+        <div class="experiences-grid" id="experiences-grid"></div>
+      </div>
+    </section>
+
+    <section class="hotel-section" id="grupos">
+      <div class="container groups-layout">
+        <div class="groups-copy">
+          <p class="section-head__note">Romarias e grupos</p>
+          <h2 class="mt-2">Um grupo chega. A casa já sabe.</h2>
+          <p class="lede mt-3">Ônibus, quartos e café da manhã tratados com antecedência. A recepção acompanha a chegada e o grupo entra sem fila.</p>
+          <ul class="groups-points">
+            <li><strong>Quartos bloqueados</strong><span>Um bloco por grupo, com rooming list e responsável.</span></li>
+            <li><strong>Chegada acompanhada</strong><span>A recepção vê o ônibus, o motorista e a hora prevista.</span></li>
+            <li><strong>Conta única ou por quarto</strong><span>O grupo escolhe como fechar a conta na saída.</span></li>
+          </ul>
+          <a class="btn btn--ghost mt-4" href="https://wa.me/5512991640872?text=Ol%C3%A1%2C%20quero%20falar%20sobre%20uma%20romaria%20no%20Hotel%20Consagrado." target="_blank" rel="noopener">Falar com a recepção</a>
+        </div>
+        <form class="group-form" id="group-form">
+          <div class="group-form__head"><span>Pedido de proposta</span><span>Demonstração</span></div>
+          <div class="form-grid">
+            <div class="field is-full"><label for="grp-name">Grupo ou paróquia</label><input class="input" id="grp-name" name="name" required></div>
+            <div class="field"><label for="grp-city">Cidade</label><input class="input" id="grp-city" name="city" required></div>
+            <div class="field"><label for="grp-date">Chegada</label><input class="input" id="grp-date" name="date" type="date" required></div>
+            <div class="field"><label for="grp-pax">Pessoas</label><input class="input" id="grp-pax" name="pax" type="number" min="1" value="40" required></div>
+            <div class="field"><label for="grp-rooms">Quartos</label><input class="input" id="grp-rooms" name="rooms" type="number" min="1" value="20" required></div>
+            <div class="field"><label for="grp-buses">Ônibus</label><input class="input" id="grp-buses" name="buses" type="number" min="0" value="1"></div>
+            <div class="field"><label for="grp-contact">Responsável</label><input class="input" id="grp-contact" name="contact" required></div>
+            <div class="field"><label for="grp-phone">WhatsApp</label><input class="input" id="grp-phone" name="phone" type="tel" required placeholder="(12) 90000-0000"></div>
+            <div class="field is-full"><label for="grp-notes">Observações</label><textarea class="textarea" id="grp-notes" name="notes" placeholder="Café da manhã, acessibilidade, chegada de madrugada..."></textarea></div>
+          </div>
+          <div class="group-form__actions">
+            <button class="btn" type="submit">Solicitar proposta</button>
+            <p class="small" id="group-result" role="status" aria-live="polite"></p>
+            <p class="small">Demonstração: não informe CPF, telefone ou dados reais. Nada é enviado ao hotel.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="hotel-section hotel-section--surface" id="localizacao">
+      <div class="container">
+        <div class="hotel-section__head">
+          <div>
+            <p class="section-head__note">Localização</p>
+            <h2 class="mt-2">Perto do que importa. Longe do ruído.</h2>
+          </div>
+          <p class="lede" id="location-note">Um endereço para chegar sem pressa e sair a pé.</p>
+        </div>
+        <div class="location-grid">
+          <div class="location-card" data-reveal>
+            <h3 data-brand-name>Hotel</h3>
+            <p id="location-address"></p>
+            <dl>
+              <div><dt>Reservas</dt><dd id="location-phone"></dd></div>
+              <div><dt>WhatsApp</dt><dd id="location-whatsapp"></dd></div>
+              <div><dt>E-mail</dt><dd id="location-email"></dd></div>
+              <div><dt>Check-in</dt><dd id="location-checkin"></dd></div>
+              <div><dt>Check-out</dt><dd id="location-checkout"></dd></div>
+            </dl>
+            <div class="location-policies" id="location-policies"></div>
+            <a class="btn btn--ghost mt-4" id="location-whatsapp-link" href="#" target="_blank" rel="noopener">Falar no WhatsApp</a>
+          </div>
+          <div class="map-art map-art--real">
+            <div class="site-map" id="hotel-map" role="region" aria-label="Mapa real da localização do hotel"></div>
+            <div class="map-caption">
+              <span><strong data-brand-name>Hotel</strong><small id="map-address">Rua Monte Carmelo, 164 A · Aparecida</small></span>
+              <a id="map-route" href="#" target="_blank" rel="noopener">Abrir rota</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hotel-section" id="avaliacoes">
+      <div class="container">
+        <div class="hotel-section__head">
+          <div>
+            <p class="section-head__note">Depois do check-out</p>
+            <h2 class="mt-2">O que fica depois do check-out.</h2>
+          </div>
+          <p class="lede">8,8/10 em 121 avaliações (Lemes Hotel, 30/11/2026). Depoimentos ilustrativos com os temas mais elogiados: limpeza, café da manhã e atendimento. Outras plataformas podem divergir.</p>
+        </div>
+        <div class="reviews-grid" id="reviews-grid"></div>
+      </div>
+    </section>
+
+    <section class="hotel-section hotel-section--surface" id="reservar">
+      <div class="container booking-cta">
+        <div>
+          <p class="section-head__note">Reserva direta</p>
+          <h2 class="mt-2">Reserve direto. Sem intermediário.</h2>
+          <p class="lede mt-3">Disponibilidade ilustrativa da demonstração, sem cobrança real.</p>
+        </div>
+        <button class="btn" type="button" data-open-booking>Ver disponibilidade</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="hotel-footer">
+    <div class="container">
+      <div class="hotel-footer__grid">
+        <div>
+          <strong class="footer-brand" data-brand-name>Hotel</strong>
+          <p class="small mt-2" data-brand-tagline>Uma estadia para lembrar.</p>
+        </div>
+        <div>
+          <h3>O hotel</h3>
+          <ul>
+            <li><a href="#acomodacoes">Acomodações</a></li>
+            <li><a href="#experiencias">Experiências</a></li>
+            <li><a href="#grupos">Romarias e grupos</a></li>
+            <li><a href="#localizacao">Localização</a></li>
+            <li><a href="#avaliacoes">Avaliações</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Sua estadia</h3>
+          <ul>
+            <li><a href="app.html?tenant=consagrado" data-app-link="app">Minha estadia</a></li>
+            <li><a href="#reservar" data-open-booking>Minha reserva</a></li>
+            <li><a href="pms.html?tenant=consagrado" class="footer-staff">Área da equipe</a></li>
+            <li><a href="https://wa.me/5512991640872" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Contato</h3>
+          <ul>
+            <li id="footer-address"></li>
+            <li id="footer-phone"></li>
+            <li id="footer-email"></li>
+          </ul>
+        </div>
+      </div>
+      <div class="hotel-footer__bottom">
+        <span>© <span data-year>2026</span> <span data-brand-name>Hotel Consagrado</span>. Todos os direitos reservados.</span>
+        <span>Demonstração não oficial · fotos e dados ilustrativos</span>
+        <button class="footer-demo-link" type="button" data-fullscreen>Ver em tela cheia 1:1</button>
+      </div>
+    </div>
+  </footer>
+
+  <button class="concierge-fab" type="button" id="concierge-fab" aria-expanded="false" aria-controls="concierge-panel">Concierge</button>
+  <aside class="concierge-panel" id="concierge-panel" aria-label="Concierge digital">
+    <div class="concierge-panel__head"><span data-brand-name>Hotel</span><button class="concierge-panel__close" type="button" id="concierge-close" aria-label="Fechar concierge">×</button></div>
+    <div class="concierge-panel__body" id="concierge-body"></div>
+    <div class="concierge-suggestions" id="concierge-suggestions"></div>
+    <form class="concierge-form" id="concierge-form">
+      <label class="sr-only" for="concierge-input">Mensagem para o concierge</label>
+      <input id="concierge-input" type="text" placeholder="Pergunte alguma coisa" autocomplete="off">
+      <button type="submit" aria-label="Enviar mensagem">→</button>
+    </form>
+  </aside>
+
+  <dialog id="booking-dialog" aria-labelledby="booking-title">
+    <div class="dialog-card">
+      <div class="dialog-head">
+        <div>
+          <h2 class="booking-title" id="booking-title">Reservar</h2>
+          <p class="booking-sub" id="booking-sub">Escolha as datas e os hóspedes.</p>
+        </div>
+        <button class="dialog-close" type="button" data-close-booking aria-label="Fechar reserva">×</button>
+      </div>
+      <div class="dialog-body">
+        <div class="booking-steps" aria-hidden="true">
+          <span class="booking-step"></span><span class="booking-step"></span><span class="booking-step"></span><span class="booking-step"></span>
+        </div>
+        <div id="booking-step-1"></div>
+        <div id="booking-step-2" class="hidden"></div>
+        <div id="booking-step-3" class="hidden"></div>
+        <div id="booking-step-4" class="hidden"></div>
+        <div id="booking-step-5" class="hidden"></div>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

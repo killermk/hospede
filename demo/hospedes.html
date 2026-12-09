@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="santuario">
+<head><meta name="publicado-para-ver" content="09/12/2026 00:06 (Brasília), GitHub Pages, commit cce915c">
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://raw.githubusercontent.com https://api.github.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Hóspedes — ficha e histórico</title>
+  <meta name="description" content="Ficha única do hóspede: primeira estadia, quarto, histórico, preferências, alertas, notas, consentimentos e auditoria.">
+  <meta name="theme-color" content="#14120f">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/cinzel-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/noir.css">
+  <link rel="stylesheet" href="assets/css/noir-motion.css">
+  <link rel="stylesheet" href="assets/css/noir-pms.css">
+  <link rel="stylesheet" href="assets/css/noir-hospedes.css">
+  <script src="assets/js/shell.js" defer></script>
+  <script src="assets/js/demo-store.js" defer></script>
+  <script src="assets/js/fullscreen.js" defer></script>
+  <script src="assets/js/motion.js" defer></script>
+  <script src="assets/js/hospedes.js" defer></script>
+</head>
+<body data-chrome="ops" data-role="recepcao" data-demo="true">
+  <div class="demo-bar-slot" aria-hidden="true"></div>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <main class="gh-page" id="conteudo">
+    <div class="container">
+      <header class="gh-head">
+        <div>
+          <p class="pms-top__eyebrow">Recepção · ficha do hóspede</p>
+          <h1>Hóspedes</h1>
+          <p class="gh-sub">Uma ficha por pessoa, desde o primeiro contato. Primeira estadia, quarto, preferências, conversas e consentimentos no mesmo lugar.</p>
+        </div>
+        <div class="gh-head__actions">
+          <a class="pms-btn" href="pms.html?tenant=consagrado">Voltar ao PMS</a>
+          <button class="pms-btn" type="button" id="gh-export" hidden>Exportar ficha</button>
+        </div>
+      </header>
+
+      <div class="gh-context">
+        <span class="gh-context__mode" id="gh-mode">Recepção</span>
+        <span id="gh-context-copy">Acesso completo à ficha operacional.</span>
+        <span class="gh-context__note">Demonstração. Em produção, exige autenticação, isolamento por hotel e auditoria no servidor.</span>
+      </div>
+
+      <section class="gh-search" aria-labelledby="gh-search-title">
+        <h2 class="sr-only" id="gh-search-title">Buscar hóspede</h2>
+        <label class="sr-only" for="gh-search-input">Buscar por nome, CPF, telefone, e-mail, reserva ou quarto</label>
+        <input class="input gh-search__input" id="gh-search-input" type="search" placeholder="Nome, CPF, telefone, e-mail, reserva ou quarto" autocomplete="off">
+        <div class="gh-filters" id="gh-filters" aria-label="Filtros de hóspedes">
+          <button class="gh-filter" type="button" data-guest-filter="all" aria-pressed="true">Todos</button>
+          <button class="gh-filter" type="button" data-guest-filter="repeat" aria-pressed="false">Recorrentes</button>
+          <button class="gh-filter" type="button" data-guest-filter="vip" aria-pressed="false">VIP</button>
+          <button class="gh-filter" type="button" data-guest-filter="alert" aria-pressed="false">Com alerta</button>
+          <button class="gh-filter" type="button" data-guest-filter="inactive" aria-pressed="false">Inativos</button>
+        </div>
+        <span class="gh-search__count" id="gh-list-count">-</span>
+      </section>
+
+      <div class="gh-gate" id="gh-gate" hidden>
+        <p class="section-head__note">Acesso restrito</p>
+        <h2>Esta ficha é da recepção e da Diretoria.</h2>
+        <p class="lede">A governança vê apenas alertas operacionais. A manutenção não acessa dados de hóspedes.</p>
+        <a class="pms-btn" href="pms.html?tenant=consagrado">Voltar ao PMS</a>
+      </div>
+
+      <div class="gh-layout" id="gh-layout">
+        <aside class="gh-list-card" aria-labelledby="gh-list-title">
+          <div class="gh-list-card__head">
+            <h2 id="gh-list-title">Fichas</h2>
+            <span id="gh-list-total">-</span>
+          </div>
+          <div class="gh-list" id="gh-list"></div>
+          <div class="gh-duplicates" id="gh-duplicates" hidden></div>
+        </aside>
+
+        <section class="gh-detail-card" aria-labelledby="gh-detail-title">
+          <div class="gh-empty" id="gh-empty">
+            <span class="gh-empty__mark" aria-hidden="true">H</span>
+            <h2>Escolha um hóspede.</h2>
+            <p>Busque pelo nome, documento, telefone, reserva ou quarto. A ficha mostra a primeira estadia, o histórico e o que a equipe precisa saber antes do próximo check-in.</p>
+          </div>
+
+          <div id="gh-detail" hidden>
+            <button class="pms-btn gh-back" type="button" id="gh-back">Voltar à lista</button>
+
+            <header class="gh-profile-head">
+              <div class="gh-avatar" id="gh-avatar">H</div>
+              <div class="gh-profile-head__copy">
+                <div class="gh-profile-head__title">
+                  <h2 id="gh-detail-title">Hóspede</h2>
+                  <span id="gh-profile-tags" class="gh-tags"></span>
+                </div>
+                <p id="gh-profile-sub">-</p>
+                <div class="gh-profile-head__actions">
+                  <button class="pms-btn" type="button" id="gh-merge-open" hidden>Mesclar ficha</button>
+                  <button class="pms-btn gh-btn-danger" type="button" id="gh-anonymize-open" hidden>Anonimizar</button>
+                </div>
+              </div>
+            </header>
+
+            <div class="gh-limited" id="gh-limited" hidden></div>
+
+            <div class="gh-stats" id="gh-stats"></div>
+
+            <div class="gh-first" id="gh-first"></div>
+
+            <nav class="gh-tabs" id="gh-tabs" role="tablist" aria-label="Seções da ficha">
+              <button class="gh-tab" type="button" role="tab" id="gh-tab-overview" aria-controls="gh-panel-overview" aria-selected="true" data-guest-tab="overview">Visão geral</button>
+              <button class="gh-tab" type="button" role="tab" id="gh-tab-stays" aria-controls="gh-panel-stays" aria-selected="false" data-guest-tab="stays">Estadias</button>
+              <button class="gh-tab" type="button" role="tab" id="gh-tab-timeline" aria-controls="gh-panel-timeline" aria-selected="false" data-guest-tab="timeline">Linha do tempo</button>
+              <button class="gh-tab" type="button" role="tab" id="gh-tab-preferences" aria-controls="gh-panel-preferences" aria-selected="false" data-guest-tab="preferences">Preferências e alertas</button>
+              <button class="gh-tab" type="button" role="tab" id="gh-tab-notes" aria-controls="gh-panel-notes" aria-selected="false" data-guest-tab="notes">Notas</button>
+              <button class="gh-tab" type="button" role="tab" id="gh-tab-consents" aria-controls="gh-panel-consents" aria-selected="false" data-guest-tab="consents">Consentimentos</button>
+              <button class="gh-tab" type="button" role="tab" id="gh-tab-audit" aria-controls="gh-panel-audit" aria-selected="false" data-guest-tab="audit">Auditoria</button>
+            </nav>
+
+            <div class="gh-panels">
+              <section class="gh-panel" id="gh-panel-overview" role="tabpanel" aria-labelledby="gh-tab-overview" data-guest-panel="overview">
+                <div class="gh-grid-2">
+                  <div class="gh-block">
+                    <div class="gh-block__head"><h3>Resumo assistido</h3><span class="gh-chip">Fonte: histórico</span></div>
+                    <p class="gh-summary" id="gh-summary"></p>
+                    <div class="gh-summary__sources" id="gh-summary-sources"></div>
+                  </div>
+                  <div class="gh-block">
+                    <div class="gh-block__head"><h3>Antes do próximo check-in</h3><span id="gh-next-label">-</span></div>
+                    <div id="gh-next-stay"></div>
+                  </div>
+                </div>
+                <div class="gh-grid-2 mt-3">
+                  <div class="gh-block">
+                    <div class="gh-block__head"><h3>Preferências</h3><span id="gh-pref-count">-</span></div>
+                    <div class="gh-pref-list" id="gh-pref-preview"></div>
+                  </div>
+                  <div class="gh-block">
+                    <div class="gh-block__head"><h3>Alertas ativos</h3><span id="gh-alert-count">-</span></div>
+                    <div class="gh-alert-list" id="gh-alert-preview"></div>
+                  </div>
+                </div>
+                <div class="gh-block mt-3">
+                  <div class="gh-block__head"><h3>Últimos movimentos</h3><span id="gh-movement-count">-</span></div>
+                  <div class="gh-timeline gh-timeline--compact" id="gh-timeline-preview"></div>
+                </div>
+              </section>
+
+              <section class="gh-panel" id="gh-panel-stays" role="tabpanel" aria-labelledby="gh-tab-stays" data-guest-panel="stays" hidden>
+                <div class="gh-block__head"><h3>Histórico de estadias</h3><span id="gh-stays-count">-</span></div>
+                <div class="gh-stays" id="gh-stays"></div>
+              </section>
+
+              <section class="gh-panel" id="gh-panel-timeline" role="tabpanel" aria-labelledby="gh-tab-timeline" data-guest-panel="timeline" hidden>
+                <div class="gh-block__head"><h3>Linha do tempo</h3><span id="gh-timeline-count">-</span></div>
+                <div class="gh-timeline" id="gh-timeline"></div>
+              </section>
+
+              <section class="gh-panel" id="gh-panel-preferences" role="tabpanel" aria-labelledby="gh-tab-preferences" data-guest-panel="preferences" hidden>
+                <div class="gh-grid-2">
+                  <div class="gh-block">
+                    <div class="gh-block__head"><h3>Preferências</h3><span id="gh-preferences-count">-</span></div>
+                    <div class="gh-pref-list" id="gh-preferences"></div>
+                  </div>
+                  <div class="gh-block">
+                    <div class="gh-block__head"><h3>Alertas</h3><span id="gh-alerts-count">-</span></div>
+                    <div class="gh-alert-list" id="gh-alerts"></div>
+                  </div>
+                </div>
+                <p class="gh-note">Preferência não é fato eterno. Cada item guarda origem, confiança e validade. Alerta sensível aparece só para quem precisa operar o quarto.</p>
+              </section>
+
+              <section class="gh-panel" id="gh-panel-notes" role="tabpanel" aria-labelledby="gh-tab-notes" data-guest-panel="notes" hidden>
+                <form class="gh-note-form" id="gh-note-form">
+                  <label class="field"><span>Nova nota</span><textarea class="textarea" id="gh-note-text" rows="2" maxlength="240" placeholder="Informação operacional, verificável e útil para a próxima estadia." required></textarea></label>
+                  <label class="field"><span>Visibilidade</span><select class="select" id="gh-note-visibility"><option value="recepcao">Recepção</option><option value="governanca">Governança</option><option value="diretoria">Diretoria</option></select></label>
+                  <button class="pms-btn pms-btn--primary" type="submit">Registrar nota</button>
+                </form>
+                <div class="gh-notes" id="gh-notes"></div>
+              </section>
+
+              <section class="gh-panel" id="gh-panel-consents" role="tabpanel" aria-labelledby="gh-tab-consents" data-guest-panel="consents" hidden>
+                <div class="gh-block__head"><h3>Consentimentos por finalidade</h3><span>Demonstração</span></div>
+                <div class="gh-consents" id="gh-consents"></div>
+                <p class="gh-note">Hospedagem e FNRH usam obrigação legal/contrato. Marketing, WhatsApp promocional e pesquisa usam consentimento. A validação jurídica e a retenção por categoria são etapas separadas.</p>
+              </section>
+
+              <section class="gh-panel" id="gh-panel-audit" role="tabpanel" aria-labelledby="gh-tab-audit" data-guest-panel="audit" hidden>
+                <div class="gh-block__head"><h3>Trilha de auditoria</h3><span>Quem viu e quem alterou</span></div>
+                <div class="gh-audit" id="gh-audit"></div>
+              </section>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="gh-merge-dialog" aria-labelledby="gh-merge-title">
+    <div class="dialog-card gh-dialog">
+      <div class="dialog-head">
+        <div><p class="pms-top__eyebrow">Ficha do hóspede</p><h2 id="gh-merge-title">Mesclar perfis</h2></div>
+        <button class="dialog-close" type="button" data-close-merge aria-label="Fechar">×</button>
+      </div>
+      <div class="gh-dialog__body" id="gh-merge-body"></div>
+      <div class="dialog-foot">
+        <button class="pms-btn" type="button" data-close-merge>Cancelar</button>
+        <button class="pms-btn pms-btn--primary" type="button" id="gh-merge-confirm">Confirmar merge</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="gh-anonymize-dialog" aria-labelledby="gh-anonymize-title">
+    <div class="dialog-card gh-dialog">
+      <div class="dialog-head">
+        <div><p class="pms-top__eyebrow">LGPD · Diretoria</p><h2 id="gh-anonymize-title">Anonimizar ficha</h2></div>
+        <button class="dialog-close" type="button" data-close-anonymize aria-label="Fechar">×</button>
+      </div>
+      <div class="gh-dialog__body">
+        <p>Esta ação remove nome, documento, contato, preferências, notas e consentimentos. As estadias permanecem para estatística, sem vínculo pessoal. A ação fica na auditoria.</p>
+        <p class="gh-note">Na demonstração, a ação é local e reversível apenas recarregando a base.</p>
+      </div>
+      <div class="dialog-foot">
+        <button class="pms-btn" type="button" data-close-anonymize>Cancelar</button>
+        <button class="pms-btn gh-btn-danger" type="button" id="gh-anonymize-confirm">Anonimizar</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

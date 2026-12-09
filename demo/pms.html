@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="praia">
+<head><meta name="publicado-para-ver" content="09/12/2026 00:06 (Brasília), GitHub Pages, commit cce915c">
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://raw.githubusercontent.com https://api.github.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Operação · Hotel Consagrado</title>
+  <meta name="description" content="Mesa de operação do Hotel Consagrado: operação demonstrativa de 80 quartos (informado pelo proprietário), chegadas, governança, tarifas, FNRH, chaves e romarias.">
+  <meta name="theme-color" content="#14120f">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/cinzel-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/noir.css">
+  <link rel="stylesheet" href="assets/css/noir-motion.css">
+  <link rel="stylesheet" href="assets/css/noir-pms.css">
+
+  <script src="assets/js/shell.js" defer></script>
+  <script src="assets/js/demo-store.js" defer></script>
+  <script src="assets/js/fullscreen.js" defer></script>
+  <script src="assets/js/motion.js" defer></script>
+  <script src="assets/js/pms.js" defer></script>
+  <script src="assets/js/partidas.js" defer></script>
+  <script src="assets/js/chamados.js" defer></script>
+  <script src="assets/js/solicitacoes.js" defer></script>
+</head>
+<body data-chrome="ops" data-role="recepcao" data-demo="true">
+  <div class="demo-bar-slot" aria-hidden="true"></div>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div class="room-tooltip" id="room-tooltip" role="tooltip" hidden></div>
+
+  <div class="pms-shell">
+    <aside class="pms-side" aria-label="Navegação do PMS">
+      <div class="pms-side__brand">
+        <span class="pms-side__dot" aria-hidden="true"></span>
+        <span><span data-brand-name>Hotel</span><small>PMS · operação</small></span>
+      </div>
+      <div class="pms-property"><strong>Propriedade</strong><span data-property-info>80 quartos · Aparecida, SP</span></div>
+      <div class="pms-side__scroll">
+        <nav class="pms-nav" aria-label="Módulos do PMS">
+          <button type="button" data-panel="overview" aria-current="true"><svg class="pms-nav__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="2" width="6" height="6"></rect><rect x="12" y="2" width="6" height="6"></rect><rect x="2" y="12" width="6" height="6"></rect><rect x="12" y="12" width="6" height="6"></rect></svg>Visão geral</button>
+          <button type="button" data-panel="arrivals"><svg class="pms-nav__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 16V5a2 2 0 0 1 2-2h6v13"></path><path d="M11 8h4a2 2 0 0 1 2 2v6"></path><path d="M2 16h16"></path></svg>Chegadas</button>
+          <button type="button" data-panel="departures"><svg class="pms-nav__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 16h16"></path><path d="M14 3H8v13"></path><path d="M11 8l4 4-4 4"></path></svg>Partidas</button>
+          <button type="button" data-panel="map"><svg class="pms-nav__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="2" width="16" height="16"></rect><path d="M2 9h16M9 2v16"></path></svg>Mapa de quartos</button>
+          <a href="vistorias.html?tenant=consagrado" data-module-link="vistorias"><svg class="pms-nav__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5 3h10v14H5z"></path><path d="M8 3h4v2H8z"></path><path d="m8 12 1.6 1.6L13 10.2"></path></svg>Vistorias</a>
+          <button type="button" data-panel="housekeeping"><svg class="pms-nav__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 17 16 5M4 5l12 12"></path><path d="M2 18h16"></path></svg>Governança</button>
+          <button type="button" data-panel="requests"><svg class="pms-nav__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 3h9l3 3v11H4z"></path><path d="M8 9h4M8 13h4M8 5h2"></path></svg>Solicitações<span class="pms-nav__badge" id="requests-menu-badge" hidden>0</span></button>
+          <button type="button" data-panel="tickets"><svg class="pms-nav__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 3h14v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4V3Z"></path><path d="M8 7h4M8 11h4"></path></svg>Chamados<span class="pms-nav__badge" id="tickets-menu-badge" hidden>0</span></button>
+          <button type="button" data-panel="rates"><svg class="pms-nav__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 17V8M8 17V3M13 17v-6M18 17V6"></path></svg>Tarifas</button>
+          <button type="button" data-panel="fnrh"><svg class="pms-nav__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="2" width="14" height="16"></rect><path d="M7 7h6M7 11h6M7 15h4"></path></svg>FNRH</button>
+        </nav>
+        <div class="pms-side__modules" aria-label="Módulos integrados">
+          <a class="pms-module" href="hospedes.html?tenant=consagrado" data-module-link="hospedes"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="10" cy="6" r="3"></circle><path d="M4 17c0-3.3 2.7-6 6-6s6 2.7 6 6"></path><path d="M14 9h4M16 7v4"></path></svg>Hóspedes</a>
+          <a class="pms-module" href="chaves.html?tenant=consagrado" data-module-link="chaves"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="7" cy="8" r="3"></circle><path d="M10 10l7 7M14 14l2-2M16 16l2-2"></path></svg>Chaves</a>
+          <a class="pms-module" href="romarias.html?tenant=consagrado" data-module-link="romarias"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 14V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8"></path><path d="M3 11h14M6 14v2M14 14v2M6 8h2M12 8h2"></path></svg>Romarias</a>
+          <a class="pms-module" href="financeiro.html?tenant=consagrado" data-module-link="financeiro"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 5h14v12H3zM3 9h14M7 13h2M13 13h1"></path></svg>Financeiro</a>
+          <a class="pms-module" href="diretoria.html?tenant=consagrado" data-module-link="diretoria" data-owner-only><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 17V9M8 17V4M13 17v-5M18 17V7"></path></svg>Diretoria</a>
+          <a class="pms-module" href="manutencao.html?tenant=consagrado" data-module-link="manutencao"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3"><path d="m3 17 5-5M12 3l5 5-7 7-5-5 7-7Z"></path><path d="m11 5 4 4"></path></svg>Manutenção</a>
+        </div>
+      </div>
+      <div class="pms-side__foot">
+        <span>Ambiente de demonstração</span>
+        <small>80 quartos informados pelo proprietário; a ficha pública informa 20.</small>
+        <div class="pms-profile">
+          <button class="pms-side__user" type="button" id="profile-toggle" aria-haspopup="menu" aria-expanded="false" aria-controls="profile-menu">
+            <span class="pms-avatar" id="access-avatar">A</span>
+            <span class="pms-profile__label"><span id="access-name">Ana · Recepção</span><small>Trocar acesso</small></span>
+            <svg class="pms-profile__chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m5 8 5 5 5-5"></path></svg>
+          </button>
+          <div class="pms-profile__menu" id="profile-menu" role="menu" aria-labelledby="profile-toggle" hidden>
+            <p class="pms-profile__title">Acesso de demonstração</p>
+            <button type="button" role="menuitemradio" aria-checked="true" data-profile="recepcao" data-staff="staff-1">
+              <span class="pms-avatar">A</span>
+              <span class="pms-profile__copy"><strong>Ana</strong><small>Recepção · caixa, vistorias e operação</small></span>
+              <span class="pms-profile__now" aria-hidden="true">Atual</span>
+            </button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-profile="governanca" data-staff="staff-2">
+              <span class="pms-avatar">B</span>
+              <span class="pms-profile__copy"><strong>Bia</strong><small>Governança · manhã e vistorias</small></span>
+              <span class="pms-profile__now" aria-hidden="true">Atual</span>
+            </button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-profile="governanca" data-staff="staff-6">
+              <span class="pms-avatar">C</span>
+              <span class="pms-profile__copy"><strong>Carla</strong><small>Governança · tarde</small></span>
+              <span class="pms-profile__now" aria-hidden="true">Atual</span>
+            </button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-profile="manutencao" data-staff="staff-3">
+              <span class="pms-avatar">T</span>
+              <span class="pms-profile__copy"><strong>Tiago</strong><small>Manutenção · chamados e reparos</small></span>
+              <span class="pms-profile__now" aria-hidden="true">Atual</span>
+            </button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-profile="diretoria" data-staff="staff-5">
+              <span class="pms-avatar pms-avatar--owner">C</span>
+              <span class="pms-profile__copy"><strong>Camila</strong><small>Diretoria · aprovações e orçamento</small></span>
+              <span class="pms-profile__now" aria-hidden="true">Atual</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="pms-main" id="conteudo">
+      <div class="pms-top">
+        <div>
+          <p class="pms-top__eyebrow">Mesa de operação</p>
+          <h1 id="pms-title" tabindex="-1">Visão geral</h1>
+          <span class="pms-top__sub">Cenário de 12 de dezembro de 2026 · ambiente de demonstração</span>
+        </div>
+        <div class="pms-top__actions">
+          <span class="pms-live">Ao vivo</span>
+          <a class="pms-btn" href="chaves.html?tenant=consagrado" data-module-link="chaves">Chaves</a>
+          <a class="pms-btn" href="romarias.html?tenant=consagrado" data-module-link="romarias">Romarias</a>
+        </div>
+      </div>
+
+      <div class="pms-content">
+        <section class="pms-panel is-active" id="panel-overview" aria-labelledby="pms-title">
+          <div class="pms-grid pms-grid--kpi" id="pms-kpis"></div>
+          <div class="pms-grid pms-grid--2 mt-3">
+            <div class="pms-card">
+              <div class="pms-card__head"><h2>Chegadas de hoje</h2><span id="arrivals-count"></span></div>
+              <div class="pms-list" id="arrivals-preview"></div>
+            </div>
+            <div class="pms-card">
+              <div class="pms-card__head"><h2>Alertas</h2><span id="alerts-count"></span></div>
+              <div class="alert-list" id="alerts-list" tabindex="0" role="region" aria-label="Alertas do dia"></div>
+            </div>
+          </div>
+          <div class="pms-grid pms-grid--2 mt-3">
+            <div class="pms-card">
+              <div class="pms-card__head"><h2>Mapa rápido</h2><span id="map-count"></span></div>
+              <div class="quick-map" id="room-map-mini"></div>
+              <div class="room-legend"><span><i style="background:#c7dec9"></i>Livre</span><span><i style="background:#ebcfc5"></i>Ocupado</span><span><i style="background:#d9c6e8"></i>Vistoria</span><span><i style="background:#ead9af"></i>Limpeza</span><span><i style="background:#c4d5df"></i>Manutenção</span></div>
+            </div>
+            <div class="pms-card">
+              <div class="pms-card__head"><h2>Canais de venda</h2><span>Últimos 30 dias</span></div>
+              <div class="channel-bars" id="channel-bars"></div>
+              <div class="pms-card__head mt-4"><h2>FNRH</h2><span>Hoje</span></div>
+              <div id="fnrh-mini"></div>
+            </div>
+          </div>
+          <div class="pms-card mt-3">
+            <div class="pms-card__head"><h2>Movimento de hoje</h2><span id="pms-events-count"></span></div>
+            <div class="pms-event-strip" id="pms-keys"></div>
+            <div class="pms-events" id="pms-events" tabindex="0" role="region" aria-label="Movimento de hoje"></div>
+          </div>
+        </section>
+
+        <section class="pms-panel" id="panel-arrivals" aria-label="Chegadas">
+          <div class="pms-card pms-card--flush">
+            <div class="pms-card__head pms-card__head--flush"><h2>Chegadas de hoje</h2><span id="arrivals-total"></span></div>
+            <div class="pms-filterbar">
+              <label class="sr-only" for="arrivals-search">Buscar chegada por hóspede, quarto ou código</label>
+              <input class="input pms-filterbar__search" id="arrivals-search" type="search" placeholder="Buscar hóspede, quarto ou código">
+              <div class="chamados-filters" id="arrivals-filters" aria-label="Filtros de chegadas"></div>
+            </div>
+            <div class="pms-card__body" id="arrivals-table"></div>
+          </div>
+        </section>
+
+        <section class="pms-panel" id="panel-departures" aria-label="Partidas">
+          <div class="pms-card pms-card--flush">
+            <div class="pms-card__head pms-card__head--flush"><h2>Partidas de hoje</h2><span id="departures-total"></span></div>
+            <div class="pms-filterbar">
+              <label class="sr-only" for="departures-search">Buscar partida por hóspede, quarto ou código</label>
+              <input class="input pms-filterbar__search" id="departures-search" type="search" placeholder="Buscar hóspede, quarto ou código">
+              <div class="chamados-filters" id="departures-filters" aria-label="Filtros de partidas"></div>
+            </div>
+            <div class="pms-card__body" id="departures-list"></div>
+          </div>
+          <div class="pms-grid pms-grid--2 mt-3">
+            <div class="pms-card">
+              <div class="pms-card__head"><h2>Vistorias da recepção</h2><span id="inspections-count"></span></div>
+              <div class="pms-list" id="inspections-list"></div>
+            </div>
+            <div class="pms-card">
+              <div class="pms-card__head"><h2>Em limpeza ou manutenção</h2><span id="turnover-count"></span></div>
+              <div class="pms-list" id="turnover-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="pms-panel" id="panel-map" aria-label="Mapa de quartos">
+          <div class="pms-card pms-card--map">
+            <div class="pms-card__head"><h2>Mapa de quartos</h2><span id="map-summary"></span></div>
+            <div class="map-topline">
+              <div class="room-filters" id="room-filters"></div>
+              <div class="room-legend room-legend--top"><span><i style="background:#c7dec9"></i>Livre</span><span><i style="background:#ebcfc5"></i>Ocupado</span><span><i style="background:#d9c6e8"></i>Vistoria</span><span><i style="background:#ead9af"></i>Limpeza</span><span><i style="background:#c4d5df"></i>Manutenção</span></div>
+            </div>
+            <div class="floor-filters" id="floor-filters"></div>
+            <div class="room-map-scroll"><div class="room-map room-map--dense" id="room-map"></div></div>
+          </div>
+        </section>
+
+        <section class="pms-panel" id="panel-housekeeping" aria-label="Governança">
+          <div class="pms-card pms-card--flush">
+            <div class="pms-subtabs-row">
+              <div class="pms-subtabs" role="tablist" aria-label="Governança">
+                <button class="pms-subtab" type="button" role="tab" aria-selected="true" data-house-tab="tasks">Tarefas</button>
+                <button class="pms-subtab" type="button" role="tab" aria-selected="false" data-house-tab="team">Equipe</button>
+              </div>
+              <span id="tasks-summary" class="pms-subtabs__summary"></span>
+            </div>
+            <div id="house-tasks-view">
+              <div class="pms-task-toolbar"><button class="pms-btn" type="button" id="my-tasks-toggle" aria-pressed="false">Minhas tarefas</button><a class="pms-btn" id="equipe-app-link" href="equipe.html?tenant=consagrado">App da equipe</a><span id="my-tasks-note"></span></div>
+              <div class="pms-notice" id="my-tasks-banner" hidden></div>
+              <div class="pms-rooming" id="pms-group-rooming" hidden></div>
+              <div class="pms-card__body" id="tasks-list"></div>
+            </div>
+            <div id="house-team-view" hidden>
+              <div class="pms-team-toolbar"><span id="team-summary"></span><button class="pms-btn pms-btn--primary" type="button" id="new-staff">Nova pessoa</button></div>
+              <div class="pms-table-wrap" tabindex="0" role="region" aria-label="Equipe de governança"><table class="pms-team-table"><thead><tr><th>Nome</th><th>Função</th><th>Turno</th><th>Contato</th><th>Status</th><th>Ações</th></tr></thead><tbody id="team-table"></tbody></table></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="pms-panel" id="panel-requests" aria-label="Solicitações">
+          <div class="pms-grid pms-grid--2 solicitacoes-grid">
+            <div class="pms-card pms-card--flush">
+              <div class="pms-card__head pms-card__head--flush"><h2>Solicitações</h2><span id="requests-count"></span></div>
+              <div class="chamados-toolbar">
+                <span id="requests-profile-note"></span>
+                <button class="pms-btn" type="button" id="new-request">Nova solicitação</button>
+              </div>
+              <div class="chamados-filters" id="requests-filters"></div>
+              <div class="ticket-inbox" id="requests-list"></div>
+            </div>
+            <div class="pms-card">
+              <div class="pms-card__head"><h2 id="request-detail-title">Solicitação</h2><span id="request-detail-code">-</span></div>
+              <div class="ticket-detail" id="request-detail" tabindex="-1"><p class="pms-empty">Selecione uma solicitação.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="pms-panel" id="panel-tickets" aria-label="Chamados">
+          <div class="pms-grid pms-grid--2 chamados-grid">
+            <div class="pms-card pms-card--flush">
+              <div class="pms-card__head pms-card__head--flush"><h2>Chamados</h2><span id="tickets-count"></span></div>
+              <div class="chamados-toolbar">
+                <span id="tickets-profile-note"></span>
+                <button class="pms-btn" type="button" id="tickets-notifications">Notificações <strong id="tickets-unread">0</strong></button>
+              </div>
+              <div class="chamados-filters" id="tickets-filters"></div>
+              <div class="ticket-inbox" id="tickets-list"></div>
+            </div>
+            <div class="pms-card">
+              <div class="pms-card__head"><h2 id="ticket-detail-title">Chamado</h2><span id="ticket-detail-code">-</span></div>
+              <div class="ticket-detail" id="ticket-detail" tabindex="-1"><p class="pms-empty">Selecione um chamado.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="pms-panel" id="panel-rates" aria-label="Tarifas">
+          <div class="pms-card">
+            <div class="pms-card__head"><h2>Calendário de tarifas</h2><span>Próximos 7 dias</span></div>
+            <div class="rate-grid" id="rate-grid"></div>
+          </div>
+          <div class="pms-grid pms-grid--2 mt-3">
+            <div class="pms-card">
+              <div class="pms-card__head"><h2>Recomendação</h2><span>Revenue assistido</span></div>
+              <div class="recommendation" id="recommendation"></div>
+            </div>
+            <div class="pms-card">
+              <div class="pms-card__head"><h2>Mix de canais</h2><span>Últimos 30 dias</span></div>
+              <div class="channel-bars" id="channel-bars-2"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="pms-panel" id="panel-fnrh" aria-label="FNRH">
+          <div class="pms-card">
+            <div class="pms-card__head"><h2>FNRH Digital</h2><div class="pms-head-actions"><span>API 2.4.2 · ambiente de demonstração</span><button class="pms-info-btn" type="button" id="fnrh-info" aria-label="O que é o FNRH Digital" title="O que é o FNRH Digital">!</button></div></div>
+            <div class="fnrh-numbers" id="fnrh-numbers"></div>
+            <div class="pms-card__head"><h2>Pendências de transmissão</h2><span id="fnrh-pending-count"></span></div>
+            <div id="fnrh-pending" tabindex="0" role="region" aria-label="Pendências de transmissão da FNRH"></div>
+            <div class="cluster mt-3"><button class="pms-btn pms-btn--primary" type="button" id="fnrh-send">Transmitir pendentes</button><span class="small">Nenhum dado real é enviado ao Ministério do Turismo.</span></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <dialog class="pms-dialog" id="checkout-dialog" aria-labelledby="checkout-dialog-title">
+    <div class="dialog-card">
+      <div class="dialog-head">
+        <div><p class="pms-top__eyebrow">Partidas</p><h2 id="checkout-dialog-title">Confirmar check-out</h2></div>
+        <button class="dialog-close" type="button" data-close-checkout aria-label="Fechar">×</button>
+      </div>
+      <div class="checkout-dialog__body">
+        <dl class="room-dialog__facts" id="checkout-dialog-facts"></dl>
+        <p class="room-dialog__warning" id="checkout-dialog-warning" hidden></p>
+        <p class="small">O quarto vai para vistoria da recepção e a chave manual volta ao quadro.</p>
+      </div>
+      <div class="dialog-foot">
+        <button class="pms-btn" type="button" data-close-checkout>Cancelar</button>
+        <button class="pms-btn pms-btn--primary" type="button" id="checkout-dialog-save">Fazer check-out</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="pms-dialog" id="room-dialog" aria-labelledby="room-dialog-title">
+    <div class="dialog-card room-dialog">
+      <div class="dialog-head">
+        <div><p class="pms-top__eyebrow">Mapa de quartos</p><h2 id="room-dialog-title">Quarto</h2></div>
+        <button class="dialog-close" type="button" data-close-room aria-label="Fechar">×</button>
+      </div>
+      <div class="room-dialog__body">
+        <dl class="room-dialog__facts" id="room-dialog-facts"></dl>
+        <fieldset class="room-dialog__fieldset">
+          <legend>Situação do quarto</legend>
+          <div class="room-dialog__options" id="room-dialog-options"></div>
+        </fieldset>
+        <p class="room-dialog__warning" id="room-dialog-warning" hidden></p>
+        <label class="room-dialog__confirm" id="room-dialog-confirm-wrap" hidden>
+          <input type="checkbox" id="room-dialog-confirm">
+          <span>Confirmo que o hóspede deixou o quarto e o check-out foi tratado.</span>
+        </label>
+      </div>
+      <div class="dialog-foot">
+        <button class="pms-btn" type="button" data-close-room>Cancelar</button>
+        <button class="pms-btn pms-btn--primary" type="button" id="room-dialog-save">Salvar situação</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="pms-dialog" id="fnrh-info-dialog" aria-labelledby="fnrh-info-title">
+    <div class="dialog-card">
+      <div class="dialog-head">
+        <div><p class="pms-top__eyebrow">FNRH Digital</p><h2 id="fnrh-info-title">O que é a FNRH?</h2></div>
+        <button class="dialog-close" type="button" data-close-fnrh-info aria-label="Fechar">×</button>
+      </div>
+      <div class="fnrh-info-copy">
+        <p><strong>FNRH</strong> é a Ficha Nacional de Registro de Hóspedes. Ela reúne os dados do hóspede e da estadia para o registro obrigatório no Ministério do Turismo.</p>
+        <ul>
+          <li>Identifica o hóspede e o meio de hospedagem.</li>
+          <li>Registra chegada, saída, procedência e motivo da viagem.</li>
+          <li>Ajuda o poder público a dimensionar o turismo e a segurança.</li>
+          <li>Deve ser preenchida com dados corretos e mantida conforme a legislação.</li>
+        </ul>
+        <p class="small">Nesta demonstração, nada é enviado ao Ministério do Turismo. Os dados são sintéticos e servem apenas para mostrar o fluxo.</p>
+      </div>
+      <div class="dialog-foot"><button class="pms-btn pms-btn--primary" type="button" data-close-fnrh-info>Entendi</button></div>
+    </div>
+  </dialog>
+
+  <dialog class="pms-dialog" id="request-dialog" aria-labelledby="request-dialog-title">
+    <form class="dialog-card pms-form" id="request-form">
+      <div class="dialog-head">
+        <div><p class="pms-top__eyebrow">Central de solicitações</p><h2 id="request-dialog-title">Nova solicitação</h2></div>
+        <button class="dialog-close" type="button" data-close-request aria-label="Fechar">×</button>
+      </div>
+      <div class="pms-form__grid">
+        <label class="field"><span>Quarto</span><input class="input" name="room" id="request-room" maxlength="10" required placeholder="304"></label>
+        <label class="field"><span>Hóspede</span><input class="input" name="guest" maxlength="80" placeholder="Nome do hóspede"></label>
+        <label class="field"><span>Categoria</span><select class="select" name="category" id="request-category-input"><option>Enxoval</option><option>Climatização</option><option>Manutenção</option><option>Alimentação</option><option>Recepção</option><option>Outros</option></select></label>
+        <label class="field"><span>Prioridade</span><select class="select" name="priority"><option value="normal">Normal</option><option value="alta">Alta</option><option value="crítica">Crítica</option></select></label>
+        <label class="field"><span>Equipe sugerida</span><select class="select" name="assignedTeam"><option value="recepcao">Recepção</option><option value="governanca">Governança</option><option value="manutencao">Manutenção</option></select></label>
+        <label class="field"><span>SLA</span><input class="input" name="sla" value="15 min" maxlength="20"></label>
+        <label class="field" style="grid-column: 1 / -1;"><span>Título</span><input class="input" name="title" maxlength="80" required placeholder="Ex.: toalhas extras"></label>
+        <label class="field" style="grid-column: 1 / -1;"><span>Descrição</span><textarea class="textarea" name="description" rows="2" maxlength="240" placeholder="O que o hóspede pediu?"></textarea></label>
+      </div>
+      <div class="dialog-foot"><button class="pms-btn" type="button" data-close-request>Cancelar</button><button class="pms-btn pms-btn--primary" type="submit">Registrar solicitação</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="pms-dialog critical-dialog" id="critical-ticket-dialog" aria-labelledby="critical-ticket-title">
+    <div class="dialog-card critical-card">
+      <div class="critical-card__flag"><span>Prioridade crítica</span><span id="critical-ticket-sla">SLA 2h</span></div>
+      <div class="dialog-head">
+        <div><p class="pms-top__eyebrow">Chamado crítico</p><h2 id="critical-ticket-title">Chamado</h2></div>
+        <button class="dialog-close" type="button" data-critical-dismiss aria-label="Fechar">×</button>
+      </div>
+      <div class="critical-card__body">
+        <strong class="critical-card__room" id="critical-ticket-room">Quarto</strong>
+        <p id="critical-ticket-description"></p>
+        <dl class="critical-card__meta">
+          <div><dt>Origem</dt><dd id="critical-ticket-source">-</dd></div>
+          <div><dt>Responsável</dt><dd id="critical-ticket-assignee">-</dd></div>
+          <div><dt>Abertura</dt><dd id="critical-ticket-time">-</dd></div>
+        </dl>
+      </div>
+      <div class="dialog-foot">
+        <button class="pms-btn" type="button" data-critical-dismiss>Agora não</button>
+        <button class="pms-btn pms-btn--primary" type="button" data-critical-open>Abrir chamado</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="pms-dialog notifications-dialog" id="notifications-dialog" aria-labelledby="notifications-title">
+    <div class="dialog-card">
+      <div class="dialog-head">
+        <div><p class="pms-top__eyebrow">Chamados</p><h2 id="notifications-title">Notificações</h2></div>
+        <button class="dialog-close" type="button" data-close-notifications aria-label="Fechar">×</button>
+      </div>
+      <div class="tickets-notification-list" id="notifications-dialog-list"></div>
+      <div class="dialog-foot">
+        <button class="pms-btn" type="button" id="mark-all-notifications">Marcar todas como lidas</button>
+        <button class="pms-btn" type="button" data-close-notifications>Fechar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="pms-dialog" id="staff-dialog" aria-labelledby="staff-dialog-title">
+    <form method="dialog" class="pms-form" id="staff-form">
+      <div class="pms-dialog__head"><h2 id="staff-dialog-title">Nova pessoa</h2><button class="pms-dialog__close" type="button" data-close-staff aria-label="Fechar">×</button></div>
+      <div class="pms-form__grid">
+        <label class="field field--wide"><span>Nome</span><input class="input" name="name" required maxlength="60"></label>
+        <label class="field"><span>Função</span><select class="select" name="role"><option>Recepção</option><option>Governança</option><option>Manutenção</option><option>Reservas</option><option>Diretoria</option><option>Equipe</option></select></label>
+        <label class="field"><span>Turno</span><select class="select" name="shift"><option>Manhã</option><option>Tarde</option><option>Noite</option><option>Diretoria</option></select></label>
+        <label class="field"><span>Telefone</span><input class="input" name="phone" maxlength="20"></label>
+        <label class="field"><span>E-mail</span><input class="input" type="email" name="email" maxlength="60"></label>
+        <label class="field"><span>Status</span><select class="select" name="status"><option>Ativo</option><option>Afastado</option><option>Férias</option><option>Desligado</option></select></label>
+        <label class="field field--wide"><span>Observação</span><input class="input" name="notes" maxlength="100"></label>
+      </div>
+      <div class="pms-dialog__foot"><button class="pms-btn" type="button" data-close-staff>Cancelar</button><button class="pms-btn pms-btn--primary" type="submit">Salvar</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

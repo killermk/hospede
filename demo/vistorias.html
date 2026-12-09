@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="santuario">
+<head><meta name="publicado-para-ver" content="09/12/2026 00:06 (Brasília), GitHub Pages, commit cce915c">
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://raw.githubusercontent.com https://api.github.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Vistorias · Operação Consagrado</title>
+  <meta name="description" content="Vistoria de quarto por rota física: V0 de entrada, V1 pós check-out e V2 de liberação, com foto no item reprovado e laudo imprimível.">
+  <meta name="theme-color" content="#14120f">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/cinzel-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/noir.css">
+  <link rel="stylesheet" href="assets/css/noir-motion.css">
+  <link rel="stylesheet" href="assets/css/noir-pms.css">
+  <link rel="stylesheet" href="assets/css/noir-vistorias.css">
+  <script src="assets/js/shell.js" defer></script>
+  <script src="assets/js/demo-store.js" defer></script>
+  <script src="assets/js/fullscreen.js" defer></script>
+  <script src="assets/js/motion.js" defer></script>
+  <script src="assets/js/vistorias-data.js" defer></script>
+  <script src="assets/js/vistorias.js" defer></script>
+</head>
+<body data-chrome="ops" data-role="recepcao" data-demo="true">
+  <div class="demo-bar-slot" aria-hidden="true"></div>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <main class="vst-page" id="conteudo">
+    <div class="container">
+      <header class="vst-head">
+        <div>
+          <p class="pms-top__eyebrow">Operação · Consagrado</p>
+          <h1>Vistorias</h1>
+          <p class="vst-sub">Checklist por rota física, três respostas por item e laudo com foto. V1 só abre depois do check-out ou de marcação manual.</p>
+        </div>
+        <div class="vst-head__actions">
+          <a class="pms-btn" href="pms.html?tenant=consagrado">Voltar ao PMS</a>
+        </div>
+      </header>
+
+      <section class="vst-card" aria-labelledby="vst-setup-title">
+        <div class="vst-card__head"><h2 id="vst-setup-title">Quarto e tipo</h2><span id="vst-progress">—</span></div>
+        <div class="vst-setup">
+          <label class="field"><span>Quarto</span><select class="select" id="vst-room"></select></label>
+          <label class="field"><span>Tipo de vistoria</span><select class="select" id="vst-type"></select></label>
+          <button class="pms-btn" type="button" id="vst-flag">Marcar quarto para vistoria</button>
+          <!-- BOTÃO DE TESTE: remover antes da apresentação. Só aparece com ?teste=1 -->
+          <button class="pms-btn vst-test-btn" type="button" id="vst-fill-test" hidden>Marcar tudo · teste</button>
+        </div>
+        <p class="vst-hint">A vistoria aparece quando o quarto entra em <strong>vistoria</strong> por check-out ou por marcação manual da recepção.</p>
+      </section>
+
+      <p class="vst-gate" id="vst-gate">Escolha um quarto liberado para vistoria para habilitar o checklist.</p>
+
+      <section class="vst-card" id="vst-check-card" aria-labelledby="vst-check-title">
+        <div class="vst-card__head"><h2 id="vst-check-title">Checklist</h2><span id="vst-check-count">—</span></div>
+        <div id="vst-checklist" class="vst-checklist"></div>
+        <div class="vst-footer">
+          <button class="pms-btn pms-btn--primary" type="button" id="vst-finish" disabled>Concluir vistoria</button>
+        </div>
+      </section>
+
+      <section class="vst-card" id="vst-areas-card" aria-labelledby="vst-areas-title">
+        <div class="vst-card__head"><h2 id="vst-areas-title">Áreas adicionais</h2><span>opcional</span></div>
+        <div class="vst-areas" id="vst-areas"></div>
+        <p class="vst-hint">Marque só o que foi vistoriado. Área não marcada não entra no laudo.</p>
+      </section>
+
+      <section class="vst-card" id="vst-extra" hidden aria-labelledby="vst-extra-title">
+        <div class="vst-card__head"><h2 id="vst-extra-title">Checklist adicional</h2><span id="vst-extra-count">0 avarias</span></div>
+        <div id="vst-extra-list" class="vst-extra-sections"></div>
+      </section>
+
+      <section class="vst-card" id="vst-report" aria-live="polite"></section>
+    </div>
+  </main>
+
+  <dialog id="vst-dialog" aria-labelledby="vst-dialog-title">
+    <div class="dialog-card">
+      <div class="pms-top">
+        <div><p class="pms-top__eyebrow">Fim da vistoria</p><h2 id="vst-dialog-title">Gerar chamado para a manutenção?</h2></div>
+        <button class="dialog-close" type="button" data-close-dialog aria-label="Fechar">×</button>
+      </div>
+      <p>O sistema encontrou itens com falha. Nada vai para a manutenção sem a sua confirmação.</p>
+      <p class="vst-hint">Se escolher não, a recepção encaminha manualmente pela lista de chamados.</p>
+      <div class="vst-dialog__actions">
+        <button class="pms-btn pms-btn--primary" type="button" id="vst-dialog-yes">Sim, gerar chamado</button>
+        <button class="pms-btn" type="button" id="vst-dialog-no">Não, eu encaminho</button>
+      </div>
+    </div>
+  <dialog id="photo-dialog" aria-labelledby="photo-title" hidden>
+    <div class="dialog-card vst-photo-dialog">
+      <div class="pms-top">
+        <div><p class="pms-top__eyebrow">Foto da falha</p><h2 id="photo-title">Adicionar foto</h2></div>
+        <button class="dialog-close" type="button" data-close-photo aria-label="Fechar">×</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

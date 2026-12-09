@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta name="publicado-para-ver" content="09/12/2026 00:06 (Brasília), GitHub Pages, commit cce915c">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arquitetura e invariantes | Hóspede</title>
+  <meta name="description" content="Monólito modular, multi-tenancy, disponibilidade sem overbooking, APIs, eventos, DR e IA com permissão para um PMS hoteleiro.">
+  <meta name="theme-color" content="#0f141b">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/motion.css">
+  <link rel="stylesheet" href="assets/backofhouse.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+<!--
+THESIS: Um dossiê de operação hoteleira que se lê como o board da madrugada, não como um site institucional de imobiliária.
+OWN-WORLD: Ardósia #0f141b, papel #f1eadf, âmbar #f0a33a, Barlow Condensed + Archivo; trilho de seções, folio de run sheet, etiquetas de estado e vendor board.
+STORY: O leitor entende que o produto é um PMS local-first com API internacional, vê a evidência e sabe quais decisões faltam.
+FIRST VIEWPORT: Faixa escura com manchete condensada, leitura de escopo em quatro colunas e folio de status em papel; o trilho de seções ancora a navegação.
+FORM: Back of House, sala de operações; seed dbb5c306.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
+-->
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <div class="topline" role="region" aria-label="Status da pesquisa">
+    <div class="container topline__inner">
+      <span>Pesquisa aberta, Fase 0, atualizado <span data-site="updated">28 nov 2026</span></span>
+      <span><a href="metodo.html">Como ler as evidências</a></span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="Hóspede, início">
+        <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.4"></circle><path d="M10.6 10.6 20 20"></path><path d="m17 17 2-2"></path><path d="m14.4 14.4 2-2"></path></svg></span>
+        <span class="brand__text"><span class="brand__name" data-site="brand">Hóspede</span><span class="brand__sub" data-site="descriptor">Ecossistema hoteleiro</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu"><span></span></button>
+      <nav class="nav" id="site-nav" aria-label="Principal">
+        <a href="radar.html" data-nav="radar">Radar 30 dias</a>
+        <a href="benchmark.html" data-nav="benchmark">Benchmark</a>
+        <a href="brasil.html" data-nav="brasil">Brasil</a>
+        <a href="arquitetura.html" data-nav="arquitetura">Arquitetura</a>
+        <a href="escopo.html" data-nav="escopo">Escopo</a>
+        <a href="metodo.html" data-nav="metodo">Método</a>
+        <a href="fontes.html" data-nav="fontes">Fontes</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="section section--tight" data-rail-label="Arquitetura">
+      <div class="container">
+        <div class="section-head section-head--page">
+          <div>
+            <span class="index">ARQUITETURA, PROPOSTA</span>
+            <h1>A arquitetura não é a stack. É o que o sistema não deixa acontecer.</h1>
+          </div>
+          <p class="lede">Overbooking, vazamento entre hotéis, cobrança duplicada e agente com acesso amplo não se resolvem com disciplina de time. Resolvem-se com invariantes no banco, no contrato e na permissão.</p>
+        </div>
+
+        <div class="callout callout--copper mb-5"><strong>Proposta, não decisão</strong>As escolhas desta página são um desenho provisório para discussão. O Prompt Master exige validação antes da implementação. Nenhuma stack está fechada.</div>
+
+        <div class="grid grid--3">
+          <div class="card"><span class="card__index">NÚCLEO</span><h2>Monólito modular</h2><p>Um deploy, módulos com fronteiras e um banco. Extrair apenas canal/OTA, fiscal e IA quando houver motivo operacional.</p><div class="card__foot"><span class="chip chip--proposed">Proposta</span></div></div>
+          <div class="card"><span class="card__index">DADOS</span><h2>PostgreSQL é a verdade</h2><p>Disponibilidade transacional; Redis só cache. <code>tenant_id</code> em tudo, RLS forçada e teste de vazamento.</p><div class="card__foot"><span class="chip chip--proposed">Proposta</span></div></div>
+          <div class="card"><span class="card__index">IA</span><h2>Gateway separado</h2><p>MCP fora do núcleo, leitura por padrão, escrita com aprovação humana, audience por tenant e auditoria.</p><div class="card__foot"><span class="chip chip--proposed">Proposta</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="index">01 / FORMA</span><h2>Monólito primeiro, extrações depois.</h2></div>
+          <p class="lede">Microserviços em greenfield costumam terminar em problema sério: deploy, monitoração, consistência eventual e on-call chegam antes da escala. O caminho de menor risco é um núcleo ACID com fronteiras claras e extrações pontuais.</p>
+        </div>
+
+        <div class="table-wrap" data-reveal>
+          <table class="matrix">
+            <caption>Comparação de forma arquitetural</caption>
+            <thead><tr><th scope="col">Opção</th><th scope="col">Como funciona</th><th scope="col">Vantagens</th><th scope="col">Custos e riscos</th><th scope="col">Quando faz sentido</th></tr></thead>
+            <tbody>
+              <tr><td>Monólito modular</td><td>Um deploy, módulos com fronteiras e um banco.</td><td>ACID local, um pipeline, depuração simples.</td><td>Fronteiras vazam; escala acoplada.</td><td>Início e domínio em descoberta.</td></tr>
+              <tr><td>Serviços por domínio</td><td>Serviços independentes, banco por serviço.</td><td>Deploy e escala independentes; times autônomos.</td><td>Prêmio operacional; consistência eventual; 2PC inviável.</td><td>Muitos times e domínio estável.</td></tr>
+              <tr><td>Monólito + extrações</td><td>Núcleo monolítico; canal/OTA, fiscal e IA à parte.</td><td>Preserva ACID; isola integrações instáveis.</td><td>Dois modos de operar; tracing na fronteira.</td><td>Integrações externas e IA.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="diagram mt-5" data-reveal>
+          <svg viewBox="0 0 920 300" role="img" aria-labelledby="arch-title arch-desc">
+            <title id="arch-title">Núcleo modular e extrações</title>
+            <desc id="arch-desc">Reservas, tarifas, hóspedes, contas e identidade no núcleo; canal, fiscal e IA como adaptadores.</desc>
+            <rect class="box box--green" x="230" y="30" width="460" height="220" rx="2"></rect>
+            <text class="label" x="250" y="58" fill="#f1eadf">NÚCLEO TRANSACIONAL</text>
+            <text class="sub" x="250" y="76" fill="#e9e2d5">um deploy, um banco, ACID</text>
+
+            <rect class="box" x="250" y="94" width="130" height="50" rx="2"></rect>
+            <text class="label" x="262" y="116" fill="#11161d">Reservas</text>
+            <text class="sub" x="262" y="132" fill="#5d605e">inventário</text>
+
+            <rect class="box" x="395" y="94" width="130" height="50" rx="2"></rect>
+            <text class="label" x="407" y="116" fill="#11161d">Tarifas</text>
+            <text class="sub" x="407" y="132" fill="#5d605e">planos e regras</text>
+
+            <rect class="box" x="540" y="94" width="130" height="50" rx="2"></rect>
+            <text class="label" x="552" y="116" fill="#11161d">Hóspedes</text>
+            <text class="sub" x="552" y="132" fill="#5d605e">perfil e consentimento</text>
+
+            <rect class="box" x="250" y="158" width="130" height="50" rx="2"></rect>
+            <text class="label" x="262" y="180" fill="#11161d">Contas</text>
+            <text class="sub" x="262" y="196" fill="#5d605e">folio e fiscal</text>
+
+            <rect class="box" x="395" y="158" width="130" height="50" rx="2"></rect>
+            <text class="label" x="407" y="180" fill="#11161d">Identidade</text>
+            <text class="sub" x="407" y="196" fill="#5d605e">tenant e permissão</text>
+
+            <rect class="box" x="540" y="158" width="130" height="50" rx="2"></rect>
+            <text class="label" x="552" y="180" fill="#11161d">Eventos</text>
+            <text class="sub" x="552" y="196" fill="#5d605e">outbox</text>
+
+            <rect class="box" x="30" y="70" width="150" height="60" rx="2"></rect>
+            <text class="label" x="44" y="94" fill="#11161d">CANAL / OTA</text>
+            <text class="sub" x="44" y="112" fill="#5d605e">adaptador</text>
+
+            <rect class="box" x="30" y="160" width="150" height="60" rx="2"></rect>
+            <text class="label" x="44" y="184" fill="#11161d">FISCAL</text>
+            <text class="sub" x="44" y="202" fill="#5d605e">NFS-e por país</text>
+
+            <rect class="box" x="740" y="70" width="150" height="60" rx="2"></rect>
+            <text class="label" x="754" y="94" fill="#11161d">MCP / IA</text>
+            <text class="sub" x="754" y="112" fill="#5d605e">gateway</text>
+
+            <rect class="box" x="740" y="160" width="150" height="60" rx="2"></rect>
+            <text class="label" x="754" y="184" fill="#11161d">WEBHOOKS</text>
+            <text class="sub" x="754" y="202" fill="#5d605e">assinados</text>
+
+            <g class="line">
+              <path d="M180 100h50"></path>
+              <path d="M180 190h50"></path>
+              <path d="M690 100h50"></path>
+              <path d="M690 190h50"></path>
+            </g>
+          </svg>
+        </div>
+        <div class="layer-list" aria-label="Módulos do núcleo e adaptadores">
+          <div><span>01</span><strong>Núcleo transacional</strong><p>Reservas, tarifas, hóspedes, contas, identidade e eventos, em um deploy e um banco.</p></div>
+          <div><span>02</span><strong>Adaptadores</strong><p>Canal/OTA, fiscal, MCP/IA e webhooks fora do núcleo.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--paper">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="index">02 / ISOLAMENTO</span><h2>Multi-tenant é uma decisão de risco.</h2></div>
+          <p class="lede">Banco compartilhado com <code>tenant_id</code> é o default de custo. Banco dedicado é exceção para enterprise. O que não pode existir é consulta sem tenant, RLS desligada ou restore que não sabe separar cliente.</p>
+        </div>
+
+        <div class="table-wrap" data-reveal>
+          <table class="matrix">
+            <caption>Opções de multi-tenancy</caption>
+            <thead><tr><th scope="col">Opção</th><th scope="col">Como funciona</th><th scope="col">Vantagens</th><th scope="col">Custos e riscos</th><th scope="col">Quando faz sentido</th></tr></thead>
+            <tbody>
+              <tr><td>Banco compartilhado + RLS</td><td>Uma base; tenant em toda tabela; políticas RLS.</td><td>Densidade e custo; uma migração.</td><td>Vizinho ruidoso; restore por tenant difícil; erro de escopo vaza dados.</td><td>Maioria dos tenants.</td></tr>
+              <tr><td>Schema por tenant</td><td>Um schema por tenant; <code>search_path</code> por conexão.</td><td>Isolamento lógico; backup por schema.</td><td>Migrar N schemas; catálogo e conexões inflam.</td><td>Dezenas ou centenas de tenants.</td></tr>
+              <tr><td>Banco por tenant</td><td>Banco dedicado, roteado por tenant.</td><td>Isolamento forte; chave e restore por cliente.</td><td>Custo por banco; frota e automação.</td><td>Enterprise, regulado, chave própria.</td></tr>
+              <tr><td>Híbrido (pool + silo)</td><td>Maioria em pool; crítico em dedicado, atrás de roteador.</td><td>Equilíbrio custo/isolamento.</td><td>Duas rotas e dois runbooks.</td><td>Transição.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid grid--2 mt-5">
+          <div class="callout" data-reveal><strong>O detalhe que quebra</strong>No PostgreSQL, o dono da tabela ignora RLS salvo <code>FORCE ROW LEVEL SECURITY</code>; integridade referencial também ignora RLS. Sem teste de vazamento, o isolamento é uma intenção.</div>
+          <div class="callout" data-reveal><strong>O que a AWS chama de grave</strong>Travessia de tenant é um evento “significant and potentially unrecoverable”. O desenho precisa assumir que o erro vai acontecer e detectá-lo.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="index">03 / DISPONIBILIDADE</span><h2>Overbooking não se resolve na tela.</h2></div>
+          <p class="lede">A garantia precisa estar no banco: uma constraint que rejeite sobreposição, uma chave de idempotência em toda mutação e uma reconciliação diária contra cada canal. O resto é promessa.</p>
+        </div>
+
+        <div class="grid grid--2">
+          <div class="body">
+            <h3>Modelo canônico proposto</h3>
+            <ul class="mt-3">
+              <li><code>Reservation</code> com tenant, propriedade, <code>external_ref</code>, status, estadia, tipo, plano, hóspedes e total.</li>
+              <li><code>RoomType</code> / <code>Room</code>; disponibilidade por tipo e data.</li>
+              <li><code>RatePlan</code> / <code>RateCalendar</code>; cancelamento, pensão e mínimos.</li>
+              <li><code>Block</code> para manutenção, house use e allotment.</li>
+              <li><code>Folio</code> / <code>Charge</code> separados da reserva.</li>
+              <li>Estadia em <code>[check_in, check_out)</code>; overbooking é limite configurável.</li>
+            </ul>
+          </div>
+          <div class="body">
+            <h3>As três defesas</h3>
+            <ol class="mt-3">
+              <li><strong>ACID + exclusion constraint:</strong> <code>EXCLUDE USING GIST (room WITH =, during WITH &amp;&amp;)</code> rejeita sobreposição atomicamente.</li>
+              <li><strong>Idempotência:</strong> <code>Idempotency-Key</code> por tenant; 409 em andamento, 422 em payload divergente.</li>
+              <li><strong>Reconciliação:</strong> comparar reservas externas e internas todo dia; retry de canal nunca é reserva nova.</li>
+            </ol>
+            <div class="callout mt-4"><strong>O que não fazer</strong>Saldo materializado sem reconciliação, lock longo no balcão, retry sem chave e confirmação de OTA sem <code>external_ref</code> único.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--paper">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="index">04 / CONTRATOS</span><h2>API é contrato, não endpoint.</h2></div>
+          <p class="lede">OpenAPI 3.2, erros <code>problem+json</code>, depreciação com data, webhooks assinados e idempotência. Sem isso, cada integração vira projeto sob medida e cada parceiro vira dívida.</p>
+        </div>
+
+        <div class="grid grid--2">
+          <div class="card" data-reveal><span class="card__index">HTTP</span><h3>Contrato explícito</h3><p>OpenAPI 3.2, major na URL, <code>Deprecation</code> e <code>Sunset</code>, RFC 9457 para erro. Sandbox e changelog públicos.</p><div class="card__foot"><span class="chip chip--confirmed">Padrão</span><span class="small">OpenAPI, IETF</span></div></div>
+          <div class="card" data-reveal><span class="card__index">WEBHOOKS</span><h3>Assinatura e replay</h3><p>Standard Webhooks: HMAC-SHA256 sobre <code>id.timestamp.payload</code>, janela de replay, <code>webhook-id</code> como idempotência e DLQ.</p><div class="card__foot"><span class="chip chip--confirmed">Padrão</span><span class="small">Standard Webhooks 1.0</span></div></div>
+          <div class="card" data-reveal><span class="card__index">EVENTOS</span><h3>Outbox transacional</h3><p>O evento nasce na mesma transação; o relay publica só no commit. Consumidor deduplica por <code>event_id</code>; CloudEvents 1.0 como envelope.</p><div class="card__foot"><span class="chip chip--proposed">Proposta</span></div></div>
+          <div class="card" data-reveal><span class="card__index">FILA</span><h3>Comando versus analytics</h3><p>Fila para comandos e tarefas; stream só para analytics e replay. Ordenação por <code>tenant:property:room_type</code>.</p><div class="card__foot"><span class="chip chip--proposed">Proposta</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="index">05 / IA</span><h2>O agente não recebe a chave do hotel.</h2></div>
+          <p class="lede">MCP é uma camada de ferramentas, não uma conta com superpoderes. O tenant e a propriedade vêm do token, não do prompt. Escrita exige aprovação humana, revalidação e auditoria.</p>
+        </div>
+
+        <div class="grid grid--2">
+          <div class="body">
+            <h3>Controles mínimos</h3>
+            <ul class="mt-3">
+              <li>Tools escopadas por tenant e propriedade; nunca uma tool genérica que aceita qualquer ID.</li>
+              <li><code>audience</code> do token amarrada ao tenant (RFC 8707); token não vale em outro hotel.</li>
+              <li>Leitura automática; escrita em dois passos com prévia e confirmação.</li>
+              <li>Revalidação de disponibilidade e preço imediatamente antes de gravar.</li>
+              <li>Log de ferramenta, entrada, aprovador e resultado; PII minimizada.</li>
+              <li>Conteúdo de página, e-mail e documento é dado, nunca instrução.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="callout callout--copper" data-reveal><strong>Prompt injection indireta</strong>Um e-mail de hóspede ou uma página de OTA pode tentar instruir o agente. O gateway precisa tratar todo conteúdo como não confiável e nunca deixar o modelo escolher o tenant.</div>
+            <div class="callout mt-3" data-reveal><strong>O que o mercado já faz</strong>Hostbase separa leitura de escrita em dois passos; Guest Logic limita chamadas e proíbe dinheiro; Frontdesko começa read-only. A régua de 2027 não é “tem MCP”, é “tem escopo, log e revogação”.</div>
+            <div class="callout mt-3" data-reveal><strong>OWASP LLM</strong>LLM01 (prompt injection), LLM02 (vazamento de dado sensível), LLM06 (agência excessiva) e LLM08 (vetores de embedding) são os riscos mais diretos.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--green">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="index">06 / INVARIANTES</span><h2>Dez coisas que não podem depender de disciplina.</h2></div>
+          <p class="lede" style="color: #e9e2d5;">Se uma delas falhar, o produto perde a confiança do hotel. Elas precisam de teste automatizado, não de checklist manual.</p>
+        </div>
+        <div class="steps">
+          <div class="step" style="border-color: rgba(233,226,213,.22);"><h3 style="color:#f1eadf;">Tenant em tudo</h3><p style="color:#c9c2b4;">Nenhuma query de domínio sem <code>tenant_id</code>; RLS forçada e teste de vazamento.</p></div>
+          <div class="step" style="border-color: rgba(233,226,213,.22);"><h3 style="color:#f1eadf;">Disponibilidade sem lost update</h3><p style="color:#c9c2b4;">Mutação transacional com escopo por tipo e data; constraint como última defesa.</p></div>
+          <div class="step" style="border-color: rgba(233,226,213,.22);"><h3 style="color:#f1eadf;">Idempotência em toda mutação</h3><p style="color:#c9c2b4;"><code>Idempotency-Key</code> única por tenant, com fingerprint do payload.</p></div>
+          <div class="step" style="border-color: rgba(233,226,213,.22);"><h3 style="color:#f1eadf;">Evento só publica se commitou</h3><p style="color:#c9c2b4;">Outbox transacional; consumidor deduplica por <code>event_id</code>.</p></div>
+          <div class="step" style="border-color: rgba(233,226,213,.22);"><h3 style="color:#f1eadf;">Toda reserva tem origem e referência externa</h3><p style="color:#c9c2b4;">Reconciliação diária por canal; retry nunca vira reserva nova.</p></div>
+          <div class="step" style="border-color: rgba(233,226,213,.22);"><h3 style="color:#f1eadf;">Dinheiro em unidade mínima</h3><p style="color:#c9c2b4;">Inteiro + ISO 4217; proibido float e soma entre moedas.</p></div>
+          <div class="step" style="border-color: rgba(233,226,213,.22);"><h3 style="color:#f1eadf;">Tempo em UTC, regra no fuso da propriedade</h3><p style="color:#c9c2b4;">Estadia em intervalo semiaberto; evita dia perdido e DST.</p></div>
+          <div class="step" style="border-color: rgba(233,226,213,.22);"><h3 style="color:#f1eadf;">PITR testado, restore por tenant documentado</h3><p style="color:#c9c2b4;">Backup não é DR. RPO e RTO propostos: ≤5 min e ≤1 h no núcleo.</p></div>
+          <div class="step" style="border-color: rgba(233,226,213,.22);"><h3 style="color:#f1eadf;">IA que escreve exige aprovação</h3><p style="color:#c9c2b4;">Escopo do tenant, prévia, confirmação e auditoria.</p></div>
+          <div class="step" style="border-color: rgba(233,226,213,.22);"><h3 style="color:#f1eadf;">Contrato versionado</h3><p style="color:#c9c2b4;">Depreciação com data; breaking change só em major.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--paper">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="index">07 / PERGUNTAS</span><h2>O que só se responde com teste ou decisão.</h2></div>
+          <p class="lede">A arquitetura proposta fica incompleta até estas respostas. Nenhuma delas é técnica isolada; todas envolvem negócio ou operação.</p>
+        </div>
+        <div class="grid grid--2">
+          <div class="body">
+            <ol>
+              <li>Volume inicial: propriedades, quartos, reservas/dia e pico por hora?</li>
+              <li>Um tenant pode ter várias propriedades e marcas? Isolamento por organização ou propriedade?</li>
+              <li>Overbooking é permitido? Com qual limite, por tipo e data?</li>
+              <li>Qual SLA/RTO/RPO por segmento, econômico, luxo, rede?</li>
+              <li>Algum cliente exige banco dedicado, chave própria ou residência de dados no Brasil?</li>
+              <li>Quais OTAs entram primeiro e qual latência de sincronização é aceitável?</li>
+            </ol>
+          </div>
+          <div class="body">
+            <ol start="7">
+              <li>O MVP precisa emitir NF-e/NFS-e? Quem emite e qual a contingência?</li>
+              <li>Preço e cobrança só em BRL ou multi-moeda desde o início?</li>
+              <li>Quais ações a IA executa sozinha e quem aprova as demais?</li>
+              <li>Qual PMS legado migrar, com qual coexistência e volume histórico?</li>
+              <li>Quantos desenvolvedores, com qual experiência em distribuídos e qual orçamento de infra?</li>
+              <li>Qual custo-alvo por propriedade/mês para o multi-tenant fechar margem?</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div><a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.4"></circle><path d="M10.6 10.6 20 20"></path><path d="m17 17 2-2"></path><path d="m14.4 14.4 2-2"></path></svg></span><span class="brand__text"><span class="brand__name" data-site="brand">Hóspede</span><span class="brand__sub">Ecossistema hoteleiro</span></span></a><p class="small mt-3">Pesquisa e definição de produto. Nome de trabalho; a marca definitiva é uma decisão em aberto.</p></div>
+        <div><h3>Dossiê</h3><ul><li><a href="radar.html">Radar 30 dias</a></li><li><a href="benchmark.html">Benchmark</a></li><li><a href="brasil.html">Brasil</a></li><li><a href="arquitetura.html">Arquitetura</a></li></ul></div>
+        <div><h3>Operação</h3><ul><li><a href="escopo.html">Escopo e gates</a></li><li><a href="metodo.html">Método e evidências</a></li><li><a href="fontes.html">Registro de fontes</a></li><li><a href="https://github.com/killermk/hospede" target="_blank" rel="noopener">Repositório do site ↗</a></li></ul></div>
+      </div>
+      <div class="site-footer__bottom"><span>© <span data-year>2026</span> Hóspede, pesquisa interna</span><span>Link permanente: <a href="https://killermk.github.io/hospede/">killermk.github.io/hospede</a></span></div>
+    </div>
+  </footer>
+</body>
+</html>

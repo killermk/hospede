@@ -1,0 +1,29 @@
+{
+  "premise": "Proposta de recorte, não decisão aprovada. O Prompt Master exige diagnóstico, benchmark e validação antes de implementação integral.", "wedge": {
+    "title": "O primeiro produto é o núcleo que o hotel não consegue terceirizar: inventário, reserva, recepção e caixa.", "text": "O site e o motor de reservas são a vitrine; o PMS é o sistema de registro. Começar pelo núcleo operacional permite substituir planilhas e sistemas legados sem prometer uma plataforma inteira no primeiro dia. Channel manager, RMS, POS e IA entram por contrato e por fase.", "not": [
+      "Não é um site de hotel com formulário de reserva.", "Não é um PMS de telas CRUD sem regra de disponibilidade.", "Não é uma camada de IA sobre um PMS que não controla o inventário.", "Não é um clone de Cloudbeds ou Mews."
+    ]
+  }, "phases": [
+    {
+      "num": "01", "title": "Núcleo operacional", "window": "Primeiro ciclo", "scope": "Propriedade, quartos, tarifas, inventário, reservas, recepção, folios, pagamentos, governança, FNRH, relatórios essenciais, permissões e auditoria.", "gate": "Um hotel-piloto consegue operar um dia inteiro sem planilha paralela.", "state": "Proposta"
+    }, {
+      "num": "02", "title": "Reserva direta e distribuição", "window": "Segundo ciclo", "scope": "Motor de reservas próprio, site do hotel por tenant, cupons e pacotes, channel manager por parceria, mapeamento de tarifas e reconciliação de overbooking.", "gate": "Reserva direta e reserva de OTA chegam ao mesmo inventário sem double-booking.", "state": "Proposta"
+    }, {
+      "num": "03", "title": "Receita e relacionamento", "window": "Terceiro ciclo", "scope": "RMS assistido, grupos e eventos, CRM, jornada pré/pós-estadia, reputação, campanhas e segmentação.", "gate": "O hotel consegue precificar melhor e reconhecer o hóspede sem exportar dados.", "state": "Proposta"
+    }, {
+      "num": "04", "title": "Operação estendida e IA", "window": "Depois da validação", "scope": "POS, manutenção, compras, spa, acesso físico, agentes de IA com escopo, MCP e integrações assíncronas.", "gate": "Cada agente tem permissão, limite, confirmação e trilha; cada integração tem contrato e fallback.", "state": "Proposta"
+    }
+  ], "outOfScope": [
+    "Marketplace de hospedagem ou operadora de viagens.", "Emissão de passagens, transfers e pacotes turísticos.", "Sistema fiscal completo; a NFS-e entra por integração com provedor especializado.", "Aplicativo nativo antes de o PWA provar necessidade.", "Expansão internacional simultânea; a arquitetura prepara, mas o mercado inicial é o Brasil."
+  ], "gates": [
+    {
+      "title": "Gate 1, Evidência", "text": "Benchmark, regulação e arquitetura com fontes rastreáveis e lacunas explícitas.", "status": "Em andamento"
+    }, {
+      "title": "Gate 2, Piloto", "text": "Um hotel real comprometido com acesso a dados, rotina e validação; ou um ambiente de demonstração com dados sintéticos.", "status": "Pendente"
+    }, {
+      "title": "Gate 3, Recorte", "text": "MVP aprovado com escopo negativo, critérios de aceite e métricas de sucesso.", "status": "Pendente"
+    }, {
+      "title": "Gate 4, Arquitetura", "text": "Invariantes de disponibilidade, isolamento, idempotência e auditoria testados antes do código de produto.", "status": "Pendente"
+    }
+  ]
+}

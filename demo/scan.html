@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="santuario">
+<head><meta name="publicado-para-ver" content="09/12/2026 00:06 (Brasília), GitHub Pages, commit cce915c">
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://raw.githubusercontent.com https://api.github.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <title>Leitor de chaves · Hotel Consagrado</title>
+  <meta name="description" content="Modo leitor do quadro de chaves: aponte a câmera para o QR da chave e registre a devolução na hora.">
+  <meta name="theme-color" content="#14120f">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/cinzel-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/noir.css">
+  <link rel="stylesheet" href="assets/css/noir-scan.css">
+  <script src="assets/js/shell.js" defer></script>
+  <script src="assets/js/vendor/jsQR.js" defer></script>
+  <script src="assets/js/demo-store.js" defer></script>
+  <script src="assets/js/scan.js" defer></script>
+</head>
+<body data-chrome="guest" data-scan="true">
+  <main class="scan-shell" id="conteudo">
+    <header class="scan-head">
+      <a class="scan-head__back" href="chaves.html?tenant=consagrado" id="scan-board-link">← Quadro</a>
+      <span class="scan-head__brand"><span data-brand-name>Hotel</span><small>Leitor de chaves</small></span>
+      <span class="scan-head__badge">Demo</span>
+    </header>
+
+    <section class="scan-stage" aria-labelledby="scan-title">
+      <div class="scan-copy">
+        <p class="scan-kicker">Modo leitor</p>
+        <h1 id="scan-title">Escaneie a chave.</h1>
+        <p>Aponte a câmera para o QR da plaqueta. O sistema identifica a chave e registra a devolução na hora.</p>
+        <p class="small">Demonstração: qualquer código é aceito. Em produção, o leitor exige sessão autenticada e QR assinado.</p>
+      </div>
+
+      <div class="scan-camera" id="scan-camera">
+        <video id="scan-video" playsinline muted autoplay aria-label="Câmera do leitor de chaves"></video>
+        <div class="scan-frame" aria-hidden="true"><span></span></div>
+        <div class="scan-state" id="scan-state" role="status" aria-live="polite">Toque em Ativar câmera para começar.</div>
+      </div>
+
+      <div class="scan-result" id="scan-result" hidden aria-live="polite"></div>
+
+      <div class="scan-actions">
+        <button class="scan-btn scan-btn--primary" type="button" id="scan-start">Ativar câmera</button>
+        <button class="scan-btn" type="button" id="scan-again" hidden>Escanear outra</button>
+        <button class="scan-btn" type="button" id="scan-simulate">Simular chave</button>
+      </div>
+
+      <form class="scan-form" id="scan-form">
+        <label for="scan-code">Ou digite o código da chave</label>
+        <div class="scan-form__row">
+          <input id="scan-code" class="input" type="text" autocomplete="off" placeholder="CG-KEY-304-04">
+          <button class="scan-btn scan-btn--primary" type="submit">Registrar</button>
+        </div>
+      </form>
+
+      <p class="scan-note">A leitura acontece no aparelho; nenhuma imagem é enviada. Este modo também aceita o QR do app do hóspede.</p>
+      <a class="scan-board" id="scan-board" href="chaves.html?tenant=consagrado">Abrir quadro completo de chaves</a>
+    </section>
+  </main>
+</body>
+</html>

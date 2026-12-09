@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta name="publicado-para-ver" content="09/12/2026 00:06 (Brasília), GitHub Pages, commit cce915c">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Escopo e gates | Hóspede</title>
+  <meta name="description" content="Proposta de recorte do MVP, fases, exclusões e decisões abertas do ecossistema hoteleiro.">
+  <meta name="theme-color" content="#0f141b">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/motion.css">
+  <link rel="stylesheet" href="assets/backofhouse.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+<!--
+THESIS: Um dossiê de operação hoteleira que se lê como o board da madrugada, não como um site institucional de imobiliária.
+OWN-WORLD: Ardósia #0f141b, papel #f1eadf, âmbar #f0a33a, Barlow Condensed + Archivo; trilho de seções, folio de run sheet, etiquetas de estado e vendor board.
+STORY: O leitor entende que o produto é um PMS local-first com API internacional, vê a evidência e sabe quais decisões faltam.
+FIRST VIEWPORT: Faixa escura com manchete condensada, leitura de escopo em quatro colunas e folio de status em papel; o trilho de seções ancora a navegação.
+FORM: Back of House, sala de operações; seed dbb5c306.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
+-->
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <div class="topline" role="region" aria-label="Status da pesquisa">
+    <div class="container topline__inner">
+      <span>Pesquisa aberta, Fase 0, atualizado <span data-site="updated">28 nov 2026</span></span>
+      <span><a href="metodo.html">Como ler as evidências</a></span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="Hóspede, início">
+        <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.4"></circle><path d="M10.6 10.6 20 20"></path><path d="m17 17 2-2"></path><path d="m14.4 14.4 2-2"></path></svg></span>
+        <span class="brand__text"><span class="brand__name" data-site="brand">Hóspede</span><span class="brand__sub" data-site="descriptor">Ecossistema hoteleiro</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu"><span></span></button>
+      <nav class="nav" id="site-nav" aria-label="Principal">
+        <a href="radar.html" data-nav="radar">Radar 30 dias</a>
+        <a href="benchmark.html" data-nav="benchmark">Benchmark</a>
+        <a href="brasil.html" data-nav="brasil">Brasil</a>
+        <a href="arquitetura.html" data-nav="arquitetura">Arquitetura</a>
+        <a href="escopo.html" data-nav="escopo">Escopo</a>
+        <a href="metodo.html" data-nav="metodo">Método</a>
+        <a href="fontes.html" data-nav="fontes">Fontes</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="section section--tight" data-rail-label="Escopo">
+      <div class="container">
+        <div class="section-head section-head--page">
+          <div>
+            <span class="index">ESCOPO, PROPOSTA PARA DECISÃO</span>
+            <h1>O primeiro produto não é o ecossistema inteiro.</h1>
+          </div>
+          <p class="lede">É o núcleo que o hotel não consegue terceirizar: inventário, reserva, recepção e caixa. Tudo o mais entra por contrato, parceria ou fase, depois que esse núcleo provar que opera um dia inteiro sem planilha paralela.</p>
+        </div>
+
+        <div class="callout callout--copper mb-5">
+          <strong>Isto não é uma decisão aprovada</strong>
+          O Prompt Master exige diagnóstico, benchmark e validação antes da implementação integral. As fases abaixo são uma <strong>proposta</strong> para discussão, não um compromisso de cronograma.
+        </div>
+
+        <div data-wedge></div>
+
+        <div class="section-head mt-6">
+          <div><span class="index">FASES</span><h2>Quatro ciclos, quatro gates.</h2></div>
+          <p class="lede">Cada fase só começa quando o gate anterior tem evidência. O gate não é uma data; é uma condição verificável.</p>
+        </div>
+        <div class="timeline" data-phases></div>
+
+        <div class="grid grid--2 mt-6">
+          <div>
+            <span class="index">FORA DO ESCOPO</span>
+            <h2 class="mt-2" style="font-size: clamp(1.8rem, 3vw, 2.6rem);">O que não vamos construir.</h2>
+            <p class="lede mt-3">Dizer não é parte do escopo. Estas frentes não entram no primeiro produto e não devem aparecer em proposta comercial como se estivessem prontas.</p>
+            <ul class="body mt-4" data-out-of-scope></ul>
+          </div>
+          <div>
+            <span class="index">GATES</span>
+            <h2 class="mt-2" style="font-size: clamp(1.8rem, 3vw, 2.6rem);">Antes do código de produto.</h2>
+            <p class="lede mt-3">Quatro condições precisam estar verdadeiras. Nenhuma delas é “ter uma opinião”.</p>
+            <div class="states states--2 mt-4" data-gates></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--paper" data-rail-label="Fases">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="index">DECISÕES ABERTAS</span><h2>Dez decisões, três bloqueios.</h2></div>
+          <p class="lede">As decisões D-02, D-03 e D-04 travam o restante. As outras podem ser pesquisadas em paralelo, mas não substituem a escolha do negócio.</p>
+        </div>
+
+        <div class="grid grid--2" data-decisions></div>
+        <noscript><p class="callout mt-4">Ative o JavaScript para ver as decisões detalhadas. O resumo está na página inicial.</p></noscript>
+      </div>
+    </section>
+
+    <section class="section section--green" data-rail-label="Próximo passo">
+      <div class="container container--narrow">
+        <h2>Três respostas destravam a próxima fase.</h2>
+        <div class="steps mt-5">
+          <div class="step" style="border-color: rgba(233,226,213,.22);">
+            <h3>Qual hotel ou grupo aceita ser piloto?</h3>
+            <p style="color: #c9c2b4;">Um contato real, uma carta de intenção ou acesso a uma operação. Sem isso, o recorte é uma hipótese e o produto não pode ser validado.</p>
+          </div>
+          <div class="step" style="border-color: rgba(233,226,213,.22);">
+            <h3>Qual é o recorte: núcleo, operação ou IA?</h3>
+            <p style="color: #c9c2b4;">PMS + motor direto; PMS + operação; ou camada de IA sobre PMS existente. A escolha define time, prazo e o que fica de fora.</p>
+          </div>
+          <div class="step" style="border-color: rgba(233,226,213,.22);">
+            <h3>Qual é o capital e o horizonte?</h3>
+            <p style="color: #c9c2b4;">O ecossistema completo é um programa de anos, não um MVP de semanas. O tamanho do primeiro ciclo precisa caber no caixa e na equipe disponível.</p>
+          </div>
+        </div>
+        <p class="mt-5"><a class="btn" href="metodo.html" style="background: #f1eadf; color: #0f141b; border-color: #f1eadf;">Ver como a pesquisa foi feita</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.4"></circle><path d="M10.6 10.6 20 20"></path><path d="m17 17 2-2"></path><path d="m14.4 14.4 2-2"></path></svg></span><span class="brand__text"><span class="brand__name" data-site="brand">Hóspede</span><span class="brand__sub">Ecossistema hoteleiro</span></span></a>
+          <p class="small mt-3">Pesquisa e definição de produto. Nome de trabalho; a marca definitiva é uma decisão em aberto.</p>
+        </div>
+        <div><h3>Dossiê</h3><ul><li><a href="radar.html">Radar 30 dias</a></li><li><a href="benchmark.html">Benchmark</a></li><li><a href="brasil.html">Brasil</a></li><li><a href="arquitetura.html">Arquitetura</a></li></ul></div>
+        <div><h3>Operação</h3><ul><li><a href="escopo.html">Escopo e gates</a></li><li><a href="metodo.html">Método e evidências</a></li><li><a href="fontes.html">Registro de fontes</a></li><li><a href="https://github.com/killermk/hospede" target="_blank" rel="noopener">Repositório do site ↗</a></li></ul></div>
+      </div>
+      <div class="site-footer__bottom"><span>© <span data-year>2026</span> Hóspede, pesquisa interna</span><span>Link permanente: <a href="https://killermk.github.io/hospede/">killermk.github.io/hospede</a></span></div>
+    </div>
+  </footer>
+</body>
+</html>

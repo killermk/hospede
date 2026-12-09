@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="santuario">
+<head><meta name="publicado-para-ver" content="09/12/2026 00:06 (Brasília), GitHub Pages, commit cce915c">
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://raw.githubusercontent.com https://api.github.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Diretoria · Grupo Consagrado</title>
+  <meta name="description" content="Painel da diretoria do Hotel Consagrado e da FC Engenharia: ocupação, receita, aprovações, romarias e manutenção.">
+  <meta name="theme-color" content="#14120f">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/cinzel-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/noir.css">
+  <link rel="stylesheet" href="assets/css/noir-motion.css">
+  <link rel="stylesheet" href="assets/css/noir-pms.css">
+  <link rel="stylesheet" href="assets/css/noir-diretoria.css">
+  <script src="assets/js/shell.js" defer></script>
+  <script src="assets/js/demo-store.js" defer></script>
+  <script src="assets/js/fullscreen.js" defer></script>
+  <script src="assets/js/motion.js" defer></script>
+  <script src="assets/js/diretoria.js" defer></script>
+</head>
+<body data-chrome="ops" data-role="recepcao" data-demo="true">
+  <div class="demo-bar-slot" aria-hidden="true"></div>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <main class="dir-page" id="conteudo">
+    <div class="container">
+      <section class="guard-note" id="dir-gate" aria-labelledby="dir-gate-title">
+        <p class="section-head__note">Acesso restrito</p>
+        <h2 id="dir-gate-title" role="heading" aria-level="1">A Diretoria é visível apenas no acesso da Camila.</h2>
+        <p class="lede mt-3">A recepção usa o Financeiro para o dia a dia. Abra o <a href="pms.html?tenant=consagrado&role=diretoria">Painel</a> e entre como Diretoria pelo perfil no rodapé do Painel.</p>
+      </section>
+      <div id="dir-dashboard" hidden>
+      <header class="dir-head">
+        <div>
+          <p class="pms-top__eyebrow">Diretoria · Grupo Consagrado</p>
+          <h1>Diretoria</h1>
+          <p class="dir-sub">Camila, a manhã inteira em uma tela: ocupação, romarias, chaves, manutenção e as compras que esperam a sua aprovação.</p>
+        </div>
+        <div class="dir-actions">
+          <a class="pms-btn" href="pms.html?tenant=consagrado&role=diretoria">Painel</a>
+          <a class="pms-btn" href="romarias.html?tenant=consagrado&role=diretoria">Romarias</a>
+          <a class="pms-btn" href="manutencao.html?tenant=consagrado&role=diretoria">Manutenção</a>
+          <a class="pms-btn" href="financeiro.html?tenant=consagrado&role=diretoria">Financeiro</a>
+        </div>
+      </header>
+
+      <div class="dir-stats" id="dir-stats"></div>
+
+      <div class="dir-grid">
+        <section class="dir-panel" aria-labelledby="approvals-title">
+          <div class="dir-panel__head"><h2 id="approvals-title">Aprovações</h2><span id="approvals-count">—</span></div>
+          <div id="approvals" class="dir-approvals"></div>
+        </section>
+
+        <section class="dir-panel" aria-labelledby="day-title">
+          <div class="dir-panel__head"><h2 id="day-title">Hoje no Consagrado</h2><span id="day-count">—</span></div>
+          <div id="day-events" class="dir-events" tabindex="0" role="region" aria-label="Eventos do dia"></div>
+        </section>
+      </div>
+
+      <div class="dir-grid dir-grid--bottom">
+        <section class="dir-panel" aria-labelledby="occupancy-title">
+          <div class="dir-panel__head"><h2 id="occupancy-title">Ocupação da semana</h2><span>Hotel Consagrado</span></div>
+          <div id="occupancy-chart" class="occupancy-chart"></div>
+        </section>
+
+        <section class="dir-panel" aria-labelledby="group-title">
+          <div class="dir-panel__head"><h2 id="group-title">Consolidado do grupo</h2><span>Hotel + FC Engenharia</span></div>
+          <div id="group-summary" class="group-summary"></div>
+        </section>
+      </div>
+
+      <section class="dir-panel dir-limits" aria-labelledby="limits-title">
+        <div class="dir-panel__head"><h2 id="limits-title">Alçadas de aprovação</h2><button class="pms-btn pms-btn--primary" type="button" id="new-limit">Nova alçada</button></div>
+        <div id="approval-limits" class="dir-limits__list"></div>
+      </section>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="approval-dialog" aria-labelledby="approval-dialog-title">
+    <div class="dialog-card limit-card">
+      <div class="dialog-head">
+        <div><p class="pms-top__eyebrow">Compras</p><h2 id="approval-dialog-title">Decidir orçamento</h2></div>
+        <button class="dialog-close" type="button" data-close-approval aria-label="Fechar">×</button>
+      </div>
+      <div class="limit-grid">
+        <div class="approval-dialog__summary" id="approval-dialog-summary"></div>
+        <p class="small" id="approval-dialog-limit"></p>
+        <p class="field-error" id="approval-dialog-error" role="alert" hidden></p>
+        <label class="field"><span>Motivo da rejeição (opcional)</span><input class="input" id="approval-dialog-note" maxlength="120" placeholder="Ex.: prazo acima do necessário"></label>
+      </div>
+      <div class="dialog-foot">
+        <button class="pms-btn" type="button" data-close-approval>Cancelar</button>
+        <button class="pms-btn" type="button" id="approval-reject">Rejeitar</button>
+        <button class="pms-btn pms-btn--primary" type="button" id="approval-confirm">Aprovar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="limit-dialog" aria-labelledby="limit-title">
+    <form method="dialog" class="dialog-card limit-card" id="limit-form">
+      <div class="dialog-head">
+        <div><p class="pms-top__eyebrow">Diretoria</p><h2 id="limit-title">Nova alçada</h2></div>
+        <button class="dialog-close" type="button" data-close-limit aria-label="Fechar">×</button>
+      </div>
+      <div class="limit-grid">
+        <label class="field"><span>Nome</span><input class="input" name="label" maxlength="60" required placeholder="Compras operacionais"></label>
+        <label class="field"><span>Limite (R$)</span><input class="input" name="limit" type="number" min="0" step="1" placeholder="0 = sem limite"></label>
+        <label class="field"><span>Aprovador</span><input class="input" name="approver" maxlength="60" placeholder="Camila · Diretoria"></label>
+        <label class="field"><span>Observação</span><input class="input" name="note" maxlength="120" placeholder="Opcional"></label>
+        <p class="field-error" id="limit-error" role="alert" hidden></p>
+      </div>
+      <div class="dialog-foot"><button class="pms-btn" type="button" data-close-limit>Cancelar</button><button class="pms-btn pms-btn--primary" type="submit">Salvar alçada</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
